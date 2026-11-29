@@ -172,6 +172,8 @@ def cmd_imag_vs_real(a):
         rend.unwrapped.set_state(np.concatenate([[xw], o_real_units[:n]]), o_real_units[n:n + u.model.nv])
         imag_frames.append(render(rend))
 
+    if a.clean:
+        return write_clean([imag_frames, real_frames], ["imagination", "reality"], a.out)
     sec = lambda t: f"{t * u.dt:4.1f}s"
     frames = title_card(a.title or "Imagination vs. reality", a.subtitle, 45, 2 * W)
     for t in range(a.steps):
@@ -195,6 +197,8 @@ def cmd_real_vs_real(a):
         kind = kind_of(wa["train"])
         fr, rw, fell = real_rollout(ac, norm, kind, a.seed, a.steps)
         panels.append((label, fr, rw, fell)); last = gym.make(ENV_IDS[kind]).unwrapped.dt
+    if a.clean:
+        return write_clean([pn[1] for pn in panels], ["left", "right"], a.out)
     frames = title_card(a.title or "Real robot, two policies", a.subtitle, 45, 2 * W)
     colors = [(140, 140, 140), (0, 138, 23)]
     for t in range(a.steps):
@@ -205,6 +209,22 @@ def cmd_real_vs_real(a):
                                color=c, banner="FELL" if fell is not None and t >= fell else None))
         frames.append(np.concatenate([out[0], np.full((TOP + H + BOT, 4, 3), 255, np.uint8), out[1]], 1)[:, :2 * W])
     write(frames, a.out)
+
+
+def write_clean(panels, names, out):
+    """No text at all: one video per panel plus a side-by-side version (and a GIF of it)."""
+    out = Path(out); out.parent.mkdir(parents=True, exist_ok=True)
+    for fr, nm in zip(panels, names):
+        imageio.mimwrite(out.with_name(f"{out.stem}_{nm}.mp4"), fr, fps=30, codec="libx264", quality=8,
+                         macro_block_size=8)
+    gap = np.full((H, 6, 3), 255, np.uint8)
+    both = [np.concatenate([panels[0][t], gap, panels[1][t]], 1) for t in range(len(panels[0]))]
+    imageio.mimwrite(out.with_name(f"{out.stem}_side_by_side.mp4"), both, fps=30, codec="libx264", quality=8,
+                     macro_block_size=2)
+    imageio.mimwrite(out.with_name(f"{out.stem}_side_by_side.gif"),
+                     [Image.fromarray(f).resize((f.shape[1] // 2, f.shape[0] // 2)) for f in both[::2]],
+                     duration=1 / 15, loop=0)
+    print("wrote", out.parent)
 
 
 def write(frames, out):
@@ -227,6 +247,7 @@ def main(argv=None):
     p.add_argument("--seed", type=int, default=0)
     p.add_argument("--title", default="")
     p.add_argument("--subtitle", default="")
+    p.add_argument("--clean", action="store_true", help="no text: separate panel videos + side-by-side")
     p.add_argument("--out", required=True)
     a = p.parse_args(argv)
     (cmd_imag_vs_real if a.mode == "imag-vs-real" else cmd_real_vs_real)(a)
