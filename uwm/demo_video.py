@@ -67,33 +67,58 @@ def act(ac, norm, o):
         return ac.pi(x).clamp(-1, 1).numpy()
 
 
+TOP, BOT = 34, 54
+
+
 def caption(frame, title, lines, color=(25, 25, 25), banner=None):
-    img = Image.fromarray(frame)
+    """Frame with a title strip above and text lines below (text never covers the robot)."""
+    img = Image.new("RGB", (W, TOP + H + BOT), (255, 255, 255))
+    img.paste(Image.fromarray(frame), (0, TOP))
     d = ImageDraw.Draw(img)
-    d.rectangle([0, 0, W, 30], fill=(255, 255, 255))
-    d.text((10, 6), title, fill=color, font=font(17, bold=True))
-    y = H - 22 * len(lines) - 8
-    d.rectangle([0, y - 4, W, H], fill=(255, 255, 255))
+    d.text((10, 8), title, fill=color, font=font(17, bold=True))
     for i, s in enumerate(lines):
-        d.text((10, y + 22 * i), s, fill=(25, 25, 25), font=font(15))
+        d.text((10, TOP + H + 6 + 22 * i), s, fill=(25, 25, 25), font=font(15))
     if banner:
-        d.rectangle([W // 2 - 90, H // 2 - 22, W // 2 + 90, H // 2 + 22], fill=(236, 70, 71))
-        d.text((W // 2, H // 2), banner, fill="white", font=font(22, bold=True), anchor="mm")
+        cy = TOP + 34
+        d.rectangle([W // 2 - 90, cy - 22, W // 2 + 90, cy + 22], fill=(236, 70, 71))
+        d.text((W // 2, cy), banner, fill="white", font=font(22, bold=True), anchor="mm")
     return np.asarray(img)
 
 
 def title_card(text, sub, n_frames, width):
-    img = Image.new("RGB", (width, H), (255, 255, 255))
+    img = Image.new("RGB", (width, TOP + H + BOT), (255, 255, 255))
     d = ImageDraw.Draw(img)
-    d.text((width // 2, H // 2 - 22), text, fill=(25, 25, 25), font=font(26, bold=True), anchor="mm")
+    d.text((width // 2, (TOP + H + BOT) // 2 - 22), text, fill=(25, 25, 25), font=font(26, bold=True), anchor="mm")
     for i, s in enumerate(sub.split("\n")):
-        d.text((width // 2, H // 2 + 20 + 24 * i), s, fill=(90, 90, 90), font=font(17), anchor="mm")
+        d.text((width // 2, (TOP + H + BOT) // 2 + 20 + 24 * i), s, fill=(90, 90, 90), font=font(17), anchor="mm")
     return [np.asarray(img)] * n_frames
+
+
+def make_env(kind, seed):
+    """Render env whose camera follows the robot's torso."""
+    import mujoco
+    env = gym.make(ENV_IDS[kind], render_mode="rgb_array", width=W, height=H)
+    env.reset(seed=seed); env.render()
+    cam = env.unwrapped.mujoco_renderer._get_viewer("rgb_array").cam
+    cam.type = mujoco.mjtCamera.mjCAMERA_FREE
+    cam.distance = 4.0 if kind == "halfcheetah" else 3.5
+    cam.elevation = -15.0
+    cam.azimuth = 90.0
+    return env
+
+
+def render(env):
+    """Render with the camera centred on the torso (set by hand every frame)."""
+    u = env.unwrapped
+    cam = u.mujoco_renderer._get_viewer("rgb_array").cam
+    p = u.data.body("torso").xpos
+    cam.lookat[:] = [p[0], 0.0, 0.6 if p[2] < 2 else p[2]]
+    return env.render()
 
 
 def real_rollout(ac, norm, kind, seed, steps, warm=None):
     """Run a policy in the real env; returns frames, per-step rewards and the fall step (or None)."""
-    env = gym.make(ENV_IDS[kind], render_mode="rgb_array", width=W, height=H)
+    env = make_env(kind, seed)
     o, _ = env.reset(seed=seed)
     if warm is not None:
         env.unwrapped.set_state(*warm); o = env.unwrapped._get_obs()
@@ -103,7 +128,7 @@ def real_rollout(ac, norm, kind, seed, steps, warm=None):
             o, r, term, _, _ = env.step(act(ac, norm, o)); rews.append(r)
             if term:
                 fell = t
-        frames.append(env.render())
+        frames.append(render(env))
     return frames, rews, fell
 
 
@@ -125,8 +150,12 @@ def cmd_imag_vs_real(a):
     img = Imagination(model)
     on = lambda x: torch.as_tensor(np.clip(norm.obs(np.asarray(x)), -OBS_CLIP, OBS_CLIP), dtype=torch.float32)
     img.reset(on(obs)[None], torch.as_tensor(np.asarray(acts), dtype=torch.float32)[None])
-    rend = gym.make(ENV_IDS[kind], render_mode="rgb_array", width=W, height=H); rend.reset(seed=a.seed)
+    rend = make_env(kind, a.seed)
     x, n = float(branch[0][0]), NQ_SKIP[kind]
+    import mujoco
+    mm = rend.unwrapped.model
+    g = mujoco.mj_name2id(mm, mujoco.mjtObj.mjOBJ_GEOM, "floor")
+    L = 12 * 2 * mm.geom_size[g][0] / mm.mat_texrepeat[mm.geom_matid[g]][0]
     mean, std = torch.as_tensor(norm.mean), torch.as_tensor(norm.std)
     imag_frames, imag_r, imag_u, imag_fell = [], [], [], None
     for t in range(a.steps):
@@ -139,8 +168,9 @@ def cmd_imag_vs_real(a):
         if imag_fell is None and terminated(kind, torch.as_tensor(o_real_units)[None])[0]:
             imag_fell = t
         x += float(o_real_units[n]) * u.dt                    # obs omits x; integrate forward velocity
-        rend.unwrapped.set_state(np.concatenate([[x], o_real_units[:n]]), o_real_units[n:n + u.model.nv])
-        imag_frames.append(rend.render())
+        xw = (x + L / 2) % L - L / 2                          # wrap by whole floor-texture periods: stays on the floor, looks seamless
+        rend.unwrapped.set_state(np.concatenate([[xw], o_real_units[:n]]), o_real_units[n:n + u.model.nv])
+        imag_frames.append(render(rend))
 
     sec = lambda t: f"{t * u.dt:4.1f}s"
     frames = title_card(a.title or "Imagination vs. reality", a.subtitle, 45, 2 * W)
@@ -153,7 +183,7 @@ def cmd_imag_vs_real(a):
                        banner="model: fell" if imag_fell is not None and t >= imag_fell else None)
         right = caption(real_frames[t], "What really happens", lr, color=(244, 114, 48),
                         banner="FELL" if real_fell is not None and t >= real_fell else None)
-        frames.append(np.concatenate([left, np.full((H, 4, 3), 255, np.uint8), right], 1)[:, :2 * W])
+        frames.append(np.concatenate([left, np.full((TOP + H + BOT, 4, 3), 255, np.uint8), right], 1)[:, :2 * W])
     write(frames, a.out)
 
 
@@ -173,7 +203,7 @@ def cmd_real_vs_real(a):
             k = min(t + 1, len(rw))
             out.append(caption(fr[t], label, [f"real reward so far: {sum(rw[:k]):7.0f}", f"t = {t * last:4.1f}s"],
                                color=c, banner="FELL" if fell is not None and t >= fell else None))
-        frames.append(np.concatenate([out[0], np.full((H, 4, 3), 255, np.uint8), out[1]], 1)[:, :2 * W])
+        frames.append(np.concatenate([out[0], np.full((TOP + H + BOT, 4, 3), 255, np.uint8), out[1]], 1)[:, :2 * W])
     write(frames, a.out)
 
 
