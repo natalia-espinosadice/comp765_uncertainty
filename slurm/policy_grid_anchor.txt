@@ -1,0 +1,108 @@
+halfcheetah_shared_none_bc_only_s0|halfcheetah_shared_none_s0|--iters 0 --init-bc --penalty none --seed 0
+halfcheetah_shared_none_anchor_none_s0|halfcheetah_shared_none_s0|--init-bc --init-log-std -1.6 --critic-warmup 50 --horizon 100 --batch 1024 --penalty none --seed 0
+halfcheetah_shared_none_anchor_epi_raw_s0|halfcheetah_shared_none_s0|--init-bc --init-log-std -1.6 --critic-warmup 50 --horizon 100 --batch 1024 --penalty epi --lam 1 --raw --seed 0
+halfcheetah_shared_none_anchor_epi_lam3_s0|halfcheetah_shared_none_s0|--init-bc --init-log-std -1.6 --critic-warmup 50 --horizon 100 --batch 1024 --penalty epi --lam 3 --seed 0
+halfcheetah_shared_none_anchor_epi_lam10_s0|halfcheetah_shared_none_s0|--init-bc --init-log-std -1.6 --critic-warmup 50 --horizon 100 --batch 1024 --penalty epi --lam 10 --seed 0
+halfcheetah_shared_none_anchor_epi_lam30_s0|halfcheetah_shared_none_s0|--init-bc --init-log-std -1.6 --critic-warmup 50 --horizon 100 --batch 1024 --penalty epi --lam 30 --seed 0
+halfcheetah_shared_none_bc_only_s1|halfcheetah_shared_none_s1|--iters 0 --init-bc --penalty none --seed 1
+halfcheetah_shared_none_anchor_none_s1|halfcheetah_shared_none_s1|--init-bc --init-log-std -1.6 --critic-warmup 50 --horizon 100 --batch 1024 --penalty none --seed 1
+halfcheetah_shared_none_anchor_epi_raw_s1|halfcheetah_shared_none_s1|--init-bc --init-log-std -1.6 --critic-warmup 50 --horizon 100 --batch 1024 --penalty epi --lam 1 --raw --seed 1
+halfcheetah_shared_none_anchor_epi_lam3_s1|halfcheetah_shared_none_s1|--init-bc --init-log-std -1.6 --critic-warmup 50 --horizon 100 --batch 1024 --penalty epi --lam 3 --seed 1
+halfcheetah_shared_none_anchor_epi_lam10_s1|halfcheetah_shared_none_s1|--init-bc --init-log-std -1.6 --critic-warmup 50 --horizon 100 --batch 1024 --penalty epi --lam 10 --seed 1
+halfcheetah_shared_none_anchor_epi_lam30_s1|halfcheetah_shared_none_s1|--init-bc --init-log-std -1.6 --critic-warmup 50 --horizon 100 --batch 1024 --penalty epi --lam 30 --seed 1
+halfcheetah_shared_none_bc_only_s2|halfcheetah_shared_none_s2|--iters 0 --init-bc --penalty none --seed 2
+halfcheetah_shared_none_anchor_none_s2|halfcheetah_shared_none_s2|--init-bc --init-log-std -1.6 --critic-warmup 50 --horizon 100 --batch 1024 --penalty none --seed 2
+halfcheetah_shared_none_anchor_epi_raw_s2|halfcheetah_shared_none_s2|--init-bc --init-log-std -1.6 --critic-warmup 50 --horizon 100 --batch 1024 --penalty epi --lam 1 --raw --seed 2
+halfcheetah_shared_none_anchor_epi_lam3_s2|halfcheetah_shared_none_s2|--init-bc --init-log-std -1.6 --critic-warmup 50 --horizon 100 --batch 1024 --penalty epi --lam 3 --seed 2
+halfcheetah_shared_none_anchor_epi_lam10_s2|halfcheetah_shared_none_s2|--init-bc --init-log-std -1.6 --critic-warmup 50 --horizon 100 --batch 1024 --penalty epi --lam 10 --seed 2
+halfcheetah_shared_none_anchor_epi_lam30_s2|halfcheetah_shared_none_s2|--init-bc --init-log-std -1.6 --critic-warmup 50 --horizon 100 --batch 1024 --penalty epi --lam 30 --seed 2
+halfcheetah_independent_none_bc_only_s0|halfcheetah_independent_none_s0|--iters 0 --init-bc --penalty none --seed 0
+halfcheetah_independent_none_anchor_none_s0|halfcheetah_independent_none_s0|--init-bc --init-log-std -1.6 --critic-warmup 50 --horizon 100 --batch 1024 --penalty none --seed 0
+halfcheetah_independent_none_anchor_epi_raw_s0|halfcheetah_independent_none_s0|--init-bc --init-log-std -1.6 --critic-warmup 50 --horizon 100 --batch 1024 --penalty epi --lam 1 --raw --seed 0
+halfcheetah_independent_none_anchor_epi_lam3_s0|halfcheetah_independent_none_s0|--init-bc --init-log-std -1.6 --critic-warmup 50 --horizon 100 --batch 1024 --penalty epi --lam 3 --seed 0
+halfcheetah_independent_none_anchor_epi_lam10_s0|halfcheetah_independent_none_s0|--init-bc --init-log-std -1.6 --critic-warmup 50 --horizon 100 --batch 1024 --penalty epi --lam 10 --seed 0
+halfcheetah_independent_none_anchor_epi_lam30_s0|halfcheetah_independent_none_s0|--init-bc --init-log-std -1.6 --critic-warmup 50 --horizon 100 --batch 1024 --penalty epi --lam 30 --seed 0
+halfcheetah_independent_none_bc_only_s1|halfcheetah_independent_none_s1|--iters 0 --init-bc --penalty none --seed 1
+halfcheetah_independent_none_anchor_none_s1|halfcheetah_independent_none_s1|--init-bc --init-log-std -1.6 --critic-warmup 50 --horizon 100 --batch 1024 --penalty none --seed 1
+halfcheetah_independent_none_anchor_epi_raw_s1|halfcheetah_independent_none_s1|--init-bc --init-log-std -1.6 --critic-warmup 50 --horizon 100 --batch 1024 --penalty epi --lam 1 --raw --seed 1
+halfcheetah_independent_none_anchor_epi_lam3_s1|halfcheetah_independent_none_s1|--init-bc --init-log-std -1.6 --critic-warmup 50 --horizon 100 --batch 1024 --penalty epi --lam 3 --seed 1
+halfcheetah_independent_none_anchor_epi_lam10_s1|halfcheetah_independent_none_s1|--init-bc --init-log-std -1.6 --critic-warmup 50 --horizon 100 --batch 1024 --penalty epi --lam 10 --seed 1
+halfcheetah_independent_none_anchor_epi_lam30_s1|halfcheetah_independent_none_s1|--init-bc --init-log-std -1.6 --critic-warmup 50 --horizon 100 --batch 1024 --penalty epi --lam 30 --seed 1
+halfcheetah_independent_none_bc_only_s2|halfcheetah_independent_none_s2|--iters 0 --init-bc --penalty none --seed 2
+halfcheetah_independent_none_anchor_none_s2|halfcheetah_independent_none_s2|--init-bc --init-log-std -1.6 --critic-warmup 50 --horizon 100 --batch 1024 --penalty none --seed 2
+halfcheetah_independent_none_anchor_epi_raw_s2|halfcheetah_independent_none_s2|--init-bc --init-log-std -1.6 --critic-warmup 50 --horizon 100 --batch 1024 --penalty epi --lam 1 --raw --seed 2
+halfcheetah_independent_none_anchor_epi_lam3_s2|halfcheetah_independent_none_s2|--init-bc --init-log-std -1.6 --critic-warmup 50 --horizon 100 --batch 1024 --penalty epi --lam 3 --seed 2
+halfcheetah_independent_none_anchor_epi_lam10_s2|halfcheetah_independent_none_s2|--init-bc --init-log-std -1.6 --critic-warmup 50 --horizon 100 --batch 1024 --penalty epi --lam 10 --seed 2
+halfcheetah_independent_none_anchor_epi_lam30_s2|halfcheetah_independent_none_s2|--init-bc --init-log-std -1.6 --critic-warmup 50 --horizon 100 --batch 1024 --penalty epi --lam 30 --seed 2
+hopper_shared_none_bc_only_s0|hopper_shared_none_s0|--iters 0 --init-bc --penalty none --seed 0
+hopper_shared_none_anchor_none_s0|hopper_shared_none_s0|--init-bc --init-log-std -1.6 --critic-warmup 50 --horizon 100 --batch 1024 --penalty none --seed 0
+hopper_shared_none_anchor_epi_raw_s0|hopper_shared_none_s0|--init-bc --init-log-std -1.6 --critic-warmup 50 --horizon 100 --batch 1024 --penalty epi --lam 1 --raw --seed 0
+hopper_shared_none_anchor_epi_lam3_s0|hopper_shared_none_s0|--init-bc --init-log-std -1.6 --critic-warmup 50 --horizon 100 --batch 1024 --penalty epi --lam 3 --seed 0
+hopper_shared_none_anchor_epi_lam10_s0|hopper_shared_none_s0|--init-bc --init-log-std -1.6 --critic-warmup 50 --horizon 100 --batch 1024 --penalty epi --lam 10 --seed 0
+hopper_shared_none_anchor_epi_lam30_s0|hopper_shared_none_s0|--init-bc --init-log-std -1.6 --critic-warmup 50 --horizon 100 --batch 1024 --penalty epi --lam 30 --seed 0
+hopper_shared_none_bc_only_s1|hopper_shared_none_s1|--iters 0 --init-bc --penalty none --seed 1
+hopper_shared_none_anchor_none_s1|hopper_shared_none_s1|--init-bc --init-log-std -1.6 --critic-warmup 50 --horizon 100 --batch 1024 --penalty none --seed 1
+hopper_shared_none_anchor_epi_raw_s1|hopper_shared_none_s1|--init-bc --init-log-std -1.6 --critic-warmup 50 --horizon 100 --batch 1024 --penalty epi --lam 1 --raw --seed 1
+hopper_shared_none_anchor_epi_lam3_s1|hopper_shared_none_s1|--init-bc --init-log-std -1.6 --critic-warmup 50 --horizon 100 --batch 1024 --penalty epi --lam 3 --seed 1
+hopper_shared_none_anchor_epi_lam10_s1|hopper_shared_none_s1|--init-bc --init-log-std -1.6 --critic-warmup 50 --horizon 100 --batch 1024 --penalty epi --lam 10 --seed 1
+hopper_shared_none_anchor_epi_lam30_s1|hopper_shared_none_s1|--init-bc --init-log-std -1.6 --critic-warmup 50 --horizon 100 --batch 1024 --penalty epi --lam 30 --seed 1
+hopper_shared_none_bc_only_s2|hopper_shared_none_s2|--iters 0 --init-bc --penalty none --seed 2
+hopper_shared_none_anchor_none_s2|hopper_shared_none_s2|--init-bc --init-log-std -1.6 --critic-warmup 50 --horizon 100 --batch 1024 --penalty none --seed 2
+hopper_shared_none_anchor_epi_raw_s2|hopper_shared_none_s2|--init-bc --init-log-std -1.6 --critic-warmup 50 --horizon 100 --batch 1024 --penalty epi --lam 1 --raw --seed 2
+hopper_shared_none_anchor_epi_lam3_s2|hopper_shared_none_s2|--init-bc --init-log-std -1.6 --critic-warmup 50 --horizon 100 --batch 1024 --penalty epi --lam 3 --seed 2
+hopper_shared_none_anchor_epi_lam10_s2|hopper_shared_none_s2|--init-bc --init-log-std -1.6 --critic-warmup 50 --horizon 100 --batch 1024 --penalty epi --lam 10 --seed 2
+hopper_shared_none_anchor_epi_lam30_s2|hopper_shared_none_s2|--init-bc --init-log-std -1.6 --critic-warmup 50 --horizon 100 --batch 1024 --penalty epi --lam 30 --seed 2
+hopper_independent_none_bc_only_s0|hopper_independent_none_s0|--iters 0 --init-bc --penalty none --seed 0
+hopper_independent_none_anchor_none_s0|hopper_independent_none_s0|--init-bc --init-log-std -1.6 --critic-warmup 50 --horizon 100 --batch 1024 --penalty none --seed 0
+hopper_independent_none_anchor_epi_raw_s0|hopper_independent_none_s0|--init-bc --init-log-std -1.6 --critic-warmup 50 --horizon 100 --batch 1024 --penalty epi --lam 1 --raw --seed 0
+hopper_independent_none_anchor_epi_lam3_s0|hopper_independent_none_s0|--init-bc --init-log-std -1.6 --critic-warmup 50 --horizon 100 --batch 1024 --penalty epi --lam 3 --seed 0
+hopper_independent_none_anchor_epi_lam10_s0|hopper_independent_none_s0|--init-bc --init-log-std -1.6 --critic-warmup 50 --horizon 100 --batch 1024 --penalty epi --lam 10 --seed 0
+hopper_independent_none_anchor_epi_lam30_s0|hopper_independent_none_s0|--init-bc --init-log-std -1.6 --critic-warmup 50 --horizon 100 --batch 1024 --penalty epi --lam 30 --seed 0
+hopper_independent_none_bc_only_s1|hopper_independent_none_s1|--iters 0 --init-bc --penalty none --seed 1
+hopper_independent_none_anchor_none_s1|hopper_independent_none_s1|--init-bc --init-log-std -1.6 --critic-warmup 50 --horizon 100 --batch 1024 --penalty none --seed 1
+hopper_independent_none_anchor_epi_raw_s1|hopper_independent_none_s1|--init-bc --init-log-std -1.6 --critic-warmup 50 --horizon 100 --batch 1024 --penalty epi --lam 1 --raw --seed 1
+hopper_independent_none_anchor_epi_lam3_s1|hopper_independent_none_s1|--init-bc --init-log-std -1.6 --critic-warmup 50 --horizon 100 --batch 1024 --penalty epi --lam 3 --seed 1
+hopper_independent_none_anchor_epi_lam10_s1|hopper_independent_none_s1|--init-bc --init-log-std -1.6 --critic-warmup 50 --horizon 100 --batch 1024 --penalty epi --lam 10 --seed 1
+hopper_independent_none_anchor_epi_lam30_s1|hopper_independent_none_s1|--init-bc --init-log-std -1.6 --critic-warmup 50 --horizon 100 --batch 1024 --penalty epi --lam 30 --seed 1
+hopper_independent_none_bc_only_s2|hopper_independent_none_s2|--iters 0 --init-bc --penalty none --seed 2
+hopper_independent_none_anchor_none_s2|hopper_independent_none_s2|--init-bc --init-log-std -1.6 --critic-warmup 50 --horizon 100 --batch 1024 --penalty none --seed 2
+hopper_independent_none_anchor_epi_raw_s2|hopper_independent_none_s2|--init-bc --init-log-std -1.6 --critic-warmup 50 --horizon 100 --batch 1024 --penalty epi --lam 1 --raw --seed 2
+hopper_independent_none_anchor_epi_lam3_s2|hopper_independent_none_s2|--init-bc --init-log-std -1.6 --critic-warmup 50 --horizon 100 --batch 1024 --penalty epi --lam 3 --seed 2
+hopper_independent_none_anchor_epi_lam10_s2|hopper_independent_none_s2|--init-bc --init-log-std -1.6 --critic-warmup 50 --horizon 100 --batch 1024 --penalty epi --lam 10 --seed 2
+hopper_independent_none_anchor_epi_lam30_s2|hopper_independent_none_s2|--init-bc --init-log-std -1.6 --critic-warmup 50 --horizon 100 --batch 1024 --penalty epi --lam 30 --seed 2
+walker2d_shared_none_bc_only_s0|walker2d_shared_none_s0|--iters 0 --init-bc --penalty none --seed 0
+walker2d_shared_none_anchor_none_s0|walker2d_shared_none_s0|--init-bc --init-log-std -1.6 --critic-warmup 50 --horizon 100 --batch 1024 --penalty none --seed 0
+walker2d_shared_none_anchor_epi_raw_s0|walker2d_shared_none_s0|--init-bc --init-log-std -1.6 --critic-warmup 50 --horizon 100 --batch 1024 --penalty epi --lam 1 --raw --seed 0
+walker2d_shared_none_anchor_epi_lam3_s0|walker2d_shared_none_s0|--init-bc --init-log-std -1.6 --critic-warmup 50 --horizon 100 --batch 1024 --penalty epi --lam 3 --seed 0
+walker2d_shared_none_anchor_epi_lam10_s0|walker2d_shared_none_s0|--init-bc --init-log-std -1.6 --critic-warmup 50 --horizon 100 --batch 1024 --penalty epi --lam 10 --seed 0
+walker2d_shared_none_anchor_epi_lam30_s0|walker2d_shared_none_s0|--init-bc --init-log-std -1.6 --critic-warmup 50 --horizon 100 --batch 1024 --penalty epi --lam 30 --seed 0
+walker2d_shared_none_bc_only_s1|walker2d_shared_none_s1|--iters 0 --init-bc --penalty none --seed 1
+walker2d_shared_none_anchor_none_s1|walker2d_shared_none_s1|--init-bc --init-log-std -1.6 --critic-warmup 50 --horizon 100 --batch 1024 --penalty none --seed 1
+walker2d_shared_none_anchor_epi_raw_s1|walker2d_shared_none_s1|--init-bc --init-log-std -1.6 --critic-warmup 50 --horizon 100 --batch 1024 --penalty epi --lam 1 --raw --seed 1
+walker2d_shared_none_anchor_epi_lam3_s1|walker2d_shared_none_s1|--init-bc --init-log-std -1.6 --critic-warmup 50 --horizon 100 --batch 1024 --penalty epi --lam 3 --seed 1
+walker2d_shared_none_anchor_epi_lam10_s1|walker2d_shared_none_s1|--init-bc --init-log-std -1.6 --critic-warmup 50 --horizon 100 --batch 1024 --penalty epi --lam 10 --seed 1
+walker2d_shared_none_anchor_epi_lam30_s1|walker2d_shared_none_s1|--init-bc --init-log-std -1.6 --critic-warmup 50 --horizon 100 --batch 1024 --penalty epi --lam 30 --seed 1
+walker2d_shared_none_bc_only_s2|walker2d_shared_none_s2|--iters 0 --init-bc --penalty none --seed 2
+walker2d_shared_none_anchor_none_s2|walker2d_shared_none_s2|--init-bc --init-log-std -1.6 --critic-warmup 50 --horizon 100 --batch 1024 --penalty none --seed 2
+walker2d_shared_none_anchor_epi_raw_s2|walker2d_shared_none_s2|--init-bc --init-log-std -1.6 --critic-warmup 50 --horizon 100 --batch 1024 --penalty epi --lam 1 --raw --seed 2
+walker2d_shared_none_anchor_epi_lam3_s2|walker2d_shared_none_s2|--init-bc --init-log-std -1.6 --critic-warmup 50 --horizon 100 --batch 1024 --penalty epi --lam 3 --seed 2
+walker2d_shared_none_anchor_epi_lam10_s2|walker2d_shared_none_s2|--init-bc --init-log-std -1.6 --critic-warmup 50 --horizon 100 --batch 1024 --penalty epi --lam 10 --seed 2
+walker2d_shared_none_anchor_epi_lam30_s2|walker2d_shared_none_s2|--init-bc --init-log-std -1.6 --critic-warmup 50 --horizon 100 --batch 1024 --penalty epi --lam 30 --seed 2
+walker2d_independent_none_bc_only_s0|walker2d_independent_none_s0|--iters 0 --init-bc --penalty none --seed 0
+walker2d_independent_none_anchor_none_s0|walker2d_independent_none_s0|--init-bc --init-log-std -1.6 --critic-warmup 50 --horizon 100 --batch 1024 --penalty none --seed 0
+walker2d_independent_none_anchor_epi_raw_s0|walker2d_independent_none_s0|--init-bc --init-log-std -1.6 --critic-warmup 50 --horizon 100 --batch 1024 --penalty epi --lam 1 --raw --seed 0
+walker2d_independent_none_anchor_epi_lam3_s0|walker2d_independent_none_s0|--init-bc --init-log-std -1.6 --critic-warmup 50 --horizon 100 --batch 1024 --penalty epi --lam 3 --seed 0
+walker2d_independent_none_anchor_epi_lam10_s0|walker2d_independent_none_s0|--init-bc --init-log-std -1.6 --critic-warmup 50 --horizon 100 --batch 1024 --penalty epi --lam 10 --seed 0
+walker2d_independent_none_anchor_epi_lam30_s0|walker2d_independent_none_s0|--init-bc --init-log-std -1.6 --critic-warmup 50 --horizon 100 --batch 1024 --penalty epi --lam 30 --seed 0
+walker2d_independent_none_bc_only_s1|walker2d_independent_none_s1|--iters 0 --init-bc --penalty none --seed 1
+walker2d_independent_none_anchor_none_s1|walker2d_independent_none_s1|--init-bc --init-log-std -1.6 --critic-warmup 50 --horizon 100 --batch 1024 --penalty none --seed 1
+walker2d_independent_none_anchor_epi_raw_s1|walker2d_independent_none_s1|--init-bc --init-log-std -1.6 --critic-warmup 50 --horizon 100 --batch 1024 --penalty epi --lam 1 --raw --seed 1
+walker2d_independent_none_anchor_epi_lam3_s1|walker2d_independent_none_s1|--init-bc --init-log-std -1.6 --critic-warmup 50 --horizon 100 --batch 1024 --penalty epi --lam 3 --seed 1
+walker2d_independent_none_anchor_epi_lam10_s1|walker2d_independent_none_s1|--init-bc --init-log-std -1.6 --critic-warmup 50 --horizon 100 --batch 1024 --penalty epi --lam 10 --seed 1
+walker2d_independent_none_anchor_epi_lam30_s1|walker2d_independent_none_s1|--init-bc --init-log-std -1.6 --critic-warmup 50 --horizon 100 --batch 1024 --penalty epi --lam 30 --seed 1
+walker2d_independent_none_bc_only_s2|walker2d_independent_none_s2|--iters 0 --init-bc --penalty none --seed 2
+walker2d_independent_none_anchor_none_s2|walker2d_independent_none_s2|--init-bc --init-log-std -1.6 --critic-warmup 50 --horizon 100 --batch 1024 --penalty none --seed 2
+walker2d_independent_none_anchor_epi_raw_s2|walker2d_independent_none_s2|--init-bc --init-log-std -1.6 --critic-warmup 50 --horizon 100 --batch 1024 --penalty epi --lam 1 --raw --seed 2
+walker2d_independent_none_anchor_epi_lam3_s2|walker2d_independent_none_s2|--init-bc --init-log-std -1.6 --critic-warmup 50 --horizon 100 --batch 1024 --penalty epi --lam 3 --seed 2
+walker2d_independent_none_anchor_epi_lam10_s2|walker2d_independent_none_s2|--init-bc --init-log-std -1.6 --critic-warmup 50 --horizon 100 --batch 1024 --penalty epi --lam 10 --seed 2
+walker2d_independent_none_anchor_epi_lam30_s2|walker2d_independent_none_s2|--init-bc --init-log-std -1.6 --critic-warmup 50 --horizon 100 --batch 1024 --penalty epi --lam 30 --seed 2

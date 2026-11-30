@@ -90,5 +90,19 @@ member = rows_for([c for c in BASE if c[0] in MEMBER_TAGS], H100 + " --rollout m
 Path(__file__).with_name("policy_grid_h100.txt").write_text("\n".join(h100) + "\n")
 Path(__file__).with_name("policy_grid_member.txt").write_text("\n".join(member) + "\n")
 print(len(h100), "h100 jobs;", len(member), "member-rollout jobs")
+# ---- Anchored fix: start from a behaviour-cloned copy of the dataset policy, then improve it in the
+# model with the epistemic penalty deciding how far it may move away (100-step rollouts).
+ANC_BCI = "--init-bc --init-log-std -1.6 --critic-warmup 50 --horizon 100 --batch 1024"
+ANCHOR = [("bc_only", "--iters 0 --init-bc --penalty none"),
+          ("anchor_none", f"{ANC_BCI} --penalty none"),
+          ("anchor_epi_raw", f"{ANC_BCI} --penalty epi --lam 1 --raw"),
+          ("anchor_epi_lam3", f"{ANC_BCI} --penalty epi --lam 3"),
+          ("anchor_epi_lam10", f"{ANC_BCI} --penalty epi --lam 10"),
+          ("anchor_epi_lam30", f"{ANC_BCI} --penalty epi --lam 30")]
+anchor = [f"{env}_{wm}_{tag}_s{s}|{env}_{wm}_s{s}|{extra} --seed {s}"
+          for env in ["halfcheetah", "hopper", "walker2d"] for wm in ["shared_none", "independent_none"]
+          for s in [0, 1, 2] for tag, extra in ANCHOR]
+Path(__file__).with_name("policy_grid_anchor.txt").write_text("\n".join(anchor) + "\n")
+print(len(anchor), "anchored-fix jobs")
 Path(__file__).with_name("policy_grid.txt").write_text("\n".join(rows) + "\n")
 print(len(rows), "jobs")
