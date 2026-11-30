@@ -72,5 +72,23 @@ unc_rows = [f"{env}_{wm}_unc_{tag}_s{s}|{env}_{wm}_s{s}|{extra} --batch 1024 --s
             for s in [0, 1, 2] for tag, extra in UNC]
 Path(__file__).with_name("policy_grid_unc.txt").write_text("\n".join(unc_rows) + "\n")
 print(len(unc_rows), "uncertainty-fix jobs")
+# ---- Paper-faithful horizon: every policy setting again with 100-step imagined rollouts (batch halved
+# so each update sees the same number of transitions), and the same settings with member-wise rollouts.
+H100 = "--horizon 100 --batch 1024"
+BASE = [("none", "--penalty none"), ("epi_raw", "--penalty epi --lam 1 --raw"),
+        ("ale_raw", "--penalty ale --lam 1 --raw"), ("pair_raw", "--penalty pair --lam 1 --raw")]
+BASE += [(f"{p}_norm_lam{l}", f"--penalty {p} --lam {l}") for p in ["epi", "ale", "pair"] for l in [1, 3, 10, 30, 100]]
+BASE += [(f"bc{b}", f"--penalty none --bc-coef {b}") for b in ["0.1", "0.3", "1", "3"]]
+BASE += [(f"epi_norm_bc{b}_lam10", f"--penalty epi --lam 10 --bc-coef {b}") for b in ["0.1", "0.3", "1", "3"]]
+MEMBER_TAGS = {"none", "epi_raw"} | {f"{p}_norm_lam{l}" for p in ["epi", "pair"] for l in [1, 3, 10, 30, 100]}
+def rows_for(configs, extra_all):
+    return [f"{env}_{wm}_{tag}_s{s}|{env}_{wm}_s{s}|{extra} {extra_all} --seed {s}"
+            for env in ["halfcheetah", "hopper", "walker2d"] for wm in ["shared_none", "independent_none"]
+            for s in [0, 1, 2] for tag, extra in configs]
+h100 = rows_for(BASE, H100)
+member = rows_for([c for c in BASE if c[0] in MEMBER_TAGS], H100 + " --rollout member")
+Path(__file__).with_name("policy_grid_h100.txt").write_text("\n".join(h100) + "\n")
+Path(__file__).with_name("policy_grid_member.txt").write_text("\n".join(member) + "\n")
+print(len(h100), "h100 jobs;", len(member), "member-rollout jobs")
 Path(__file__).with_name("policy_grid.txt").write_text("\n".join(rows) + "\n")
 print(len(rows), "jobs")

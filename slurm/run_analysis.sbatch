@@ -12,5 +12,5 @@ source ${UWM_VENV:-$HOME/venvs/uwm-cu126}/bin/activate
 export MINARI_DATASETS_PATH=$SCRATCH/minari
 export OMP_NUM_THREADS=4
 cd "$SLURM_SUBMIT_DIR"
-python -m uwm.analyze_policies --runs $SCRATCH/uwm_policy --wm-root $SCRATCH/uwm_runs \
-  --out $SCRATCH/uwm_analysis --chunk $SLURM_ARRAY_TASK_ID --nchunks ${NCHUNKS:-24}
+python -m uwm.analyze_policies --runs ${POLICY_ROOT:-$SCRATCH/uwm_policy} --wm-root $SCRATCH/uwm_runs \
+  --out ${ANA_OUT:-$SCRATCH/uwm_analysis} --chunk $SLURM_ARRAY_TASK_ID --nchunks ${NCHUNKS:-24}

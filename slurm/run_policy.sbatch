@@ -17,7 +17,7 @@ cd "$SLURM_SUBMIT_DIR"
 
 LINE=$(sed -n "$((SLURM_ARRAY_TASK_ID + 1))p" ${GRID:-slurm/policy_grid.txt})
 IFS='|' read -r NAME WM EXTRA <<< "$LINE"
-OUT=$SCRATCH/uwm_policy/$NAME
+OUT=${POLICY_ROOT:-$SCRATCH/uwm_policy}/$NAME
 echo "[$NAME] wm=$WM $EXTRA"
 if [ ! -f "$OUT/result.json" ]; then
   python -m uwm.policy --wm "$SCRATCH/uwm_runs/$WM" --out "$OUT" $EXTRA
