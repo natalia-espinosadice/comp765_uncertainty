@@ -110,6 +110,7 @@ def analyse(run: Path, wm: WM):
     ck = torch.load(run / "policy.pt", map_location="cpu", weights_only=False)
     ac = ActorCritic(ck["D"], ck["A"]); ac.load_state_dict(ck["state"]); ac.eval()
     M, env, kind = wm.M, wm.env, wm.kind
+    wm.model.feedback = pa.get("rollout", "model") if pa.get("rollout", "model") != "model" else wm.args["feedback"]
     act = lambda o: ac.pi(wm.on(o)).clamp(-1, 1).numpy()
     out = dict(run=run.name, env=kind, wm=Path(pa["wm"]).name, penalty=pa["penalty"], lam=pa["lam"],
                raw=pa.get("raw", False), bc_coef=pa.get("bc_coef", 0.0), init_bc=pa.get("init_bc", False),

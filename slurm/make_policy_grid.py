@@ -57,5 +57,20 @@ fix_rows = [f"{env}_{wm}_fix_{tag}_s{s}|{env}_{wm}_s{s}|{extra} --seed {s}"
             for s in [0, 1, 2] for tag, extra in FIX]
 Path(__file__).with_name("policy_grid_fix.txt").write_text("\n".join(fix_rows) + "\n")
 print(len(fix_rows), "fix jobs")
+# Uncertainty-based fix: paper's horizon (100 steps) and member-wise imagination, in which each head
+# rolls out on its own predictions so its disagreement compounds along the rollout (Finding 1).
+UNC = [("mean_h100_lam1", "--rollout mean --horizon 100 --penalty epi --lam 1"),
+       ("mean_h100_lam3", "--rollout mean --horizon 100 --penalty epi --lam 3"),
+       ("mean_h100_lam10", "--rollout mean --horizon 100 --penalty epi --lam 10"),
+       ("member_h100_none", "--rollout member --horizon 100 --penalty none"),
+       ("member_h100_lam1", "--rollout member --horizon 100 --penalty epi --lam 1"),
+       ("member_h100_lam3", "--rollout member --horizon 100 --penalty epi --lam 3"),
+       ("member_h100_lam10", "--rollout member --horizon 100 --penalty epi --lam 10"),
+       ("member_h100_lam30", "--rollout member --horizon 100 --penalty epi --lam 30")]
+unc_rows = [f"{env}_{wm}_unc_{tag}_s{s}|{env}_{wm}_s{s}|{extra} --batch 1024 --seed {s}"
+            for env in ["halfcheetah", "hopper", "walker2d"] for wm in ["shared_none", "independent_none"]
+            for s in [0, 1, 2] for tag, extra in UNC]
+Path(__file__).with_name("policy_grid_unc.txt").write_text("\n".join(unc_rows) + "\n")
+print(len(unc_rows), "uncertainty-fix jobs")
 Path(__file__).with_name("policy_grid.txt").write_text("\n".join(rows) + "\n")
 print(len(rows), "jobs")

@@ -250,6 +250,10 @@ def main(argv=None):
                    help="first N iterations update only the value function (keeps a BC-initialised actor intact)")
     p.add_argument("--bc-loss-coef", type=float, default=0.0,
                    help="weight of a TD3+BC-style behaviour-cloning loss added to the PPO actor loss")
+    p.add_argument("--rollout", choices=["model", "mean", "member"], default="model",
+                   help="imagination feedback: 'mean' (RWM-U: every head is fed the ensemble mean), "
+                        "'member' (each head rolls out on its own predictions, so disagreement compounds), "
+                        "'model' (whatever the world model was trained with)")
     p.add_argument("--seed", type=int, default=0)
     p.add_argument("--out", required=True)
     a = p.parse_args(argv)
@@ -277,6 +281,8 @@ def main(argv=None):
     data_len = float(np.mean([len(e["rew"]) for e in train_eps]))
     r_mean = torch.tensor(norm.r_mean, device=dev); r_std = torch.tensor(norm.r_std, device=dev)
     o_mean = torch.as_tensor(norm.mean, device=dev); o_std = torch.as_tensor(norm.std, device=dev)
+    if a.rollout != "model":
+        model.feedback = a.rollout
     img = Imagination(model)
     bc, bc_ref = (fit_bc(train_eps, norm, dev, seed=a.seed) if a.bc_coef > 0 else (None, float("nan")))
 
