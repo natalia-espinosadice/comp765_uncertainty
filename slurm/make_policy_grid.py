@@ -132,3 +132,16 @@ track_rows = [f"{env}_{wm}_track_{tag}_s{s}|{env}_{wm}_s{s}|{extra} --reward tra
               for s in [0, 1, 2] for tag, extra in TRACK]
 Path(__file__).with_name("policy_grid_track.txt").write_text("\n".join(track_rows) + "\n")
 print(len(track_rows), "velocity-tracking jobs")
+
+# ---- Start-state gap: imagined rollouts can only start at step >= 31 (32-step history), so episode
+# starts are never trained on. Start 25% (or 50%) of rollouts from the episode's first state.
+RESET = [("reset25_none", "--penalty none --reset-frac 0.25"),
+         ("reset25_epi_raw", "--penalty epi --lam 1 --raw --reset-frac 0.25"),
+         ("reset25_epi_norm_lam3", "--penalty epi --lam 3 --reset-frac 0.25"),
+         ("reset25_knn_norm_lam3", "--penalty knn --lam 3 --reset-frac 0.25"),
+         ("reset50_epi_raw", "--penalty epi --lam 1 --raw --reset-frac 0.5")]
+reset_rows = [f"{env}_{wm}_{tag}_s{s}|{env}_{wm}_s{s}|{extra} --seed {s}"
+              for env in ["halfcheetah", "hopper", "walker2d"] for wm in ["shared_none", "independent_none"]
+              for s in [0, 1, 2] for tag, extra in RESET]
+Path(__file__).with_name("policy_grid_reset.txt").write_text("\n".join(reset_rows) + "\n")
+print(len(reset_rows), "start-state jobs")

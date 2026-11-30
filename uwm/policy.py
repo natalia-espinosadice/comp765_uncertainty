@@ -334,6 +334,8 @@ def main(argv=None):
     p.add_argument("--reward", choices=["env", "track"], default="env",
                    help="env: the benchmark reward; track: ANYmal-style forward-velocity tracking (see Track)")
     p.add_argument("--seq-k", type=int, default=4, help="window length of the knn_seq penalty")
+    p.add_argument("--reset-frac", type=float, default=0.0,
+                   help="fraction of imagined rollouts started from episode-initial states (see starts())")
     p.add_argument("--seed", type=int, default=0)
     p.add_argument("--out", required=True)
     a = p.parse_args(argv)
@@ -374,10 +376,20 @@ def main(argv=None):
     knn = KnnSupport(train_eps, norm, dev, seed=a.seed) if a.penalty == "knn" else None
     kseq = KnnSeq(train_eps, norm, dev, k=a.seq_k, seed=a.seed) if a.penalty == "knn_seq" else None
 
-    def starts(n):
+    # episode-initial states: with a 32-step history, dataset windows can only start an imagined rollout at
+    # step >= M-1, so the first M-1 steps of every episode (incl. the reset state) are never trained on.
+    # --reset-frac starts that fraction of rollouts from an episode's first state, history padded with that
+    # state and zero actions ("standing still before t=0").
+    init_obs = np.stack([norm.obs(e["obs"][0]) for e in train_eps]).astype(np.float32)
+
+    def starts(n, reset_frac=0.0):
         o, ac, _ = W.get(rng.integers(0, len(W), n))
-        return torch.from_numpy(o[:, :M]).to(dev), torch.from_numpy(ac[:, :M - 1]).to(dev), \
-            torch.from_numpy(ac[:, M - 1]).to(dev)
+        oh, ah, an = o[:, :M].copy(), ac[:, :M - 1].copy(), ac[:, M - 1].copy()
+        nr = int(round(reset_frac * n))
+        if nr:
+            oh[:nr] = init_obs[rng.integers(0, len(init_obs), nr)][:, None, :]
+            ah[:nr] = 0.0; an[:nr] = 0.0
+        return torch.from_numpy(oh).to(dev), torch.from_numpy(ah).to(dev), torch.from_numpy(an).to(dev)
 
     # reference scale of each penalty: mean u for one-step predictions on training data
     u_ref = {}
@@ -428,7 +440,7 @@ def main(argv=None):
         r_model_sum = torch.zeros(B, device=dev); u_sum = 0.0; n_alive = 0.0; sat = 0.0; ue_sum = 0.0; bc_sum = 0.0
         rterm = 0.0; pterm = 0.0; bterm = 0.0
         with torch.no_grad():
-            oh, ah, _ = starts(B)
+            oh, ah, _ = starts(B, a.reset_frac)
             img.reset(oh, ah)
             buf = KnnSeq.init_buffer(oh, ah, a.seq_k) if kseq is not None else None
             o = img.cur.clamp(-OBS_CLIP, OBS_CLIP)

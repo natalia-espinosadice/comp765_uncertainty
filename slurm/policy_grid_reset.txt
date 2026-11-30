@@ -1,0 +1,90 @@
+halfcheetah_shared_none_reset25_none_s0|halfcheetah_shared_none_s0|--penalty none --reset-frac 0.25 --seed 0
+halfcheetah_shared_none_reset25_epi_raw_s0|halfcheetah_shared_none_s0|--penalty epi --lam 1 --raw --reset-frac 0.25 --seed 0
+halfcheetah_shared_none_reset25_epi_norm_lam3_s0|halfcheetah_shared_none_s0|--penalty epi --lam 3 --reset-frac 0.25 --seed 0
+halfcheetah_shared_none_reset25_knn_norm_lam3_s0|halfcheetah_shared_none_s0|--penalty knn --lam 3 --reset-frac 0.25 --seed 0
+halfcheetah_shared_none_reset50_epi_raw_s0|halfcheetah_shared_none_s0|--penalty epi --lam 1 --raw --reset-frac 0.5 --seed 0
+halfcheetah_shared_none_reset25_none_s1|halfcheetah_shared_none_s1|--penalty none --reset-frac 0.25 --seed 1
+halfcheetah_shared_none_reset25_epi_raw_s1|halfcheetah_shared_none_s1|--penalty epi --lam 1 --raw --reset-frac 0.25 --seed 1
+halfcheetah_shared_none_reset25_epi_norm_lam3_s1|halfcheetah_shared_none_s1|--penalty epi --lam 3 --reset-frac 0.25 --seed 1
+halfcheetah_shared_none_reset25_knn_norm_lam3_s1|halfcheetah_shared_none_s1|--penalty knn --lam 3 --reset-frac 0.25 --seed 1
+halfcheetah_shared_none_reset50_epi_raw_s1|halfcheetah_shared_none_s1|--penalty epi --lam 1 --raw --reset-frac 0.5 --seed 1
+halfcheetah_shared_none_reset25_none_s2|halfcheetah_shared_none_s2|--penalty none --reset-frac 0.25 --seed 2
+halfcheetah_shared_none_reset25_epi_raw_s2|halfcheetah_shared_none_s2|--penalty epi --lam 1 --raw --reset-frac 0.25 --seed 2
+halfcheetah_shared_none_reset25_epi_norm_lam3_s2|halfcheetah_shared_none_s2|--penalty epi --lam 3 --reset-frac 0.25 --seed 2
+halfcheetah_shared_none_reset25_knn_norm_lam3_s2|halfcheetah_shared_none_s2|--penalty knn --lam 3 --reset-frac 0.25 --seed 2
+halfcheetah_shared_none_reset50_epi_raw_s2|halfcheetah_shared_none_s2|--penalty epi --lam 1 --raw --reset-frac 0.5 --seed 2
+halfcheetah_independent_none_reset25_none_s0|halfcheetah_independent_none_s0|--penalty none --reset-frac 0.25 --seed 0
+halfcheetah_independent_none_reset25_epi_raw_s0|halfcheetah_independent_none_s0|--penalty epi --lam 1 --raw --reset-frac 0.25 --seed 0
+halfcheetah_independent_none_reset25_epi_norm_lam3_s0|halfcheetah_independent_none_s0|--penalty epi --lam 3 --reset-frac 0.25 --seed 0
+halfcheetah_independent_none_reset25_knn_norm_lam3_s0|halfcheetah_independent_none_s0|--penalty knn --lam 3 --reset-frac 0.25 --seed 0
+halfcheetah_independent_none_reset50_epi_raw_s0|halfcheetah_independent_none_s0|--penalty epi --lam 1 --raw --reset-frac 0.5 --seed 0
+halfcheetah_independent_none_reset25_none_s1|halfcheetah_independent_none_s1|--penalty none --reset-frac 0.25 --seed 1
+halfcheetah_independent_none_reset25_epi_raw_s1|halfcheetah_independent_none_s1|--penalty epi --lam 1 --raw --reset-frac 0.25 --seed 1
+halfcheetah_independent_none_reset25_epi_norm_lam3_s1|halfcheetah_independent_none_s1|--penalty epi --lam 3 --reset-frac 0.25 --seed 1
+halfcheetah_independent_none_reset25_knn_norm_lam3_s1|halfcheetah_independent_none_s1|--penalty knn --lam 3 --reset-frac 0.25 --seed 1
+halfcheetah_independent_none_reset50_epi_raw_s1|halfcheetah_independent_none_s1|--penalty epi --lam 1 --raw --reset-frac 0.5 --seed 1
+halfcheetah_independent_none_reset25_none_s2|halfcheetah_independent_none_s2|--penalty none --reset-frac 0.25 --seed 2
+halfcheetah_independent_none_reset25_epi_raw_s2|halfcheetah_independent_none_s2|--penalty epi --lam 1 --raw --reset-frac 0.25 --seed 2
+halfcheetah_independent_none_reset25_epi_norm_lam3_s2|halfcheetah_independent_none_s2|--penalty epi --lam 3 --reset-frac 0.25 --seed 2
+halfcheetah_independent_none_reset25_knn_norm_lam3_s2|halfcheetah_independent_none_s2|--penalty knn --lam 3 --reset-frac 0.25 --seed 2
+halfcheetah_independent_none_reset50_epi_raw_s2|halfcheetah_independent_none_s2|--penalty epi --lam 1 --raw --reset-frac 0.5 --seed 2
+hopper_shared_none_reset25_none_s0|hopper_shared_none_s0|--penalty none --reset-frac 0.25 --seed 0
+hopper_shared_none_reset25_epi_raw_s0|hopper_shared_none_s0|--penalty epi --lam 1 --raw --reset-frac 0.25 --seed 0
+hopper_shared_none_reset25_epi_norm_lam3_s0|hopper_shared_none_s0|--penalty epi --lam 3 --reset-frac 0.25 --seed 0
+hopper_shared_none_reset25_knn_norm_lam3_s0|hopper_shared_none_s0|--penalty knn --lam 3 --reset-frac 0.25 --seed 0
+hopper_shared_none_reset50_epi_raw_s0|hopper_shared_none_s0|--penalty epi --lam 1 --raw --reset-frac 0.5 --seed 0
+hopper_shared_none_reset25_none_s1|hopper_shared_none_s1|--penalty none --reset-frac 0.25 --seed 1
+hopper_shared_none_reset25_epi_raw_s1|hopper_shared_none_s1|--penalty epi --lam 1 --raw --reset-frac 0.25 --seed 1
+hopper_shared_none_reset25_epi_norm_lam3_s1|hopper_shared_none_s1|--penalty epi --lam 3 --reset-frac 0.25 --seed 1
+hopper_shared_none_reset25_knn_norm_lam3_s1|hopper_shared_none_s1|--penalty knn --lam 3 --reset-frac 0.25 --seed 1
+hopper_shared_none_reset50_epi_raw_s1|hopper_shared_none_s1|--penalty epi --lam 1 --raw --reset-frac 0.5 --seed 1
+hopper_shared_none_reset25_none_s2|hopper_shared_none_s2|--penalty none --reset-frac 0.25 --seed 2
+hopper_shared_none_reset25_epi_raw_s2|hopper_shared_none_s2|--penalty epi --lam 1 --raw --reset-frac 0.25 --seed 2
+hopper_shared_none_reset25_epi_norm_lam3_s2|hopper_shared_none_s2|--penalty epi --lam 3 --reset-frac 0.25 --seed 2
+hopper_shared_none_reset25_knn_norm_lam3_s2|hopper_shared_none_s2|--penalty knn --lam 3 --reset-frac 0.25 --seed 2
+hopper_shared_none_reset50_epi_raw_s2|hopper_shared_none_s2|--penalty epi --lam 1 --raw --reset-frac 0.5 --seed 2
+hopper_independent_none_reset25_none_s0|hopper_independent_none_s0|--penalty none --reset-frac 0.25 --seed 0
+hopper_independent_none_reset25_epi_raw_s0|hopper_independent_none_s0|--penalty epi --lam 1 --raw --reset-frac 0.25 --seed 0
+hopper_independent_none_reset25_epi_norm_lam3_s0|hopper_independent_none_s0|--penalty epi --lam 3 --reset-frac 0.25 --seed 0
+hopper_independent_none_reset25_knn_norm_lam3_s0|hopper_independent_none_s0|--penalty knn --lam 3 --reset-frac 0.25 --seed 0
+hopper_independent_none_reset50_epi_raw_s0|hopper_independent_none_s0|--penalty epi --lam 1 --raw --reset-frac 0.5 --seed 0
+hopper_independent_none_reset25_none_s1|hopper_independent_none_s1|--penalty none --reset-frac 0.25 --seed 1
+hopper_independent_none_reset25_epi_raw_s1|hopper_independent_none_s1|--penalty epi --lam 1 --raw --reset-frac 0.25 --seed 1
+hopper_independent_none_reset25_epi_norm_lam3_s1|hopper_independent_none_s1|--penalty epi --lam 3 --reset-frac 0.25 --seed 1
+hopper_independent_none_reset25_knn_norm_lam3_s1|hopper_independent_none_s1|--penalty knn --lam 3 --reset-frac 0.25 --seed 1
+hopper_independent_none_reset50_epi_raw_s1|hopper_independent_none_s1|--penalty epi --lam 1 --raw --reset-frac 0.5 --seed 1
+hopper_independent_none_reset25_none_s2|hopper_independent_none_s2|--penalty none --reset-frac 0.25 --seed 2
+hopper_independent_none_reset25_epi_raw_s2|hopper_independent_none_s2|--penalty epi --lam 1 --raw --reset-frac 0.25 --seed 2
+hopper_independent_none_reset25_epi_norm_lam3_s2|hopper_independent_none_s2|--penalty epi --lam 3 --reset-frac 0.25 --seed 2
+hopper_independent_none_reset25_knn_norm_lam3_s2|hopper_independent_none_s2|--penalty knn --lam 3 --reset-frac 0.25 --seed 2
+hopper_independent_none_reset50_epi_raw_s2|hopper_independent_none_s2|--penalty epi --lam 1 --raw --reset-frac 0.5 --seed 2
+walker2d_shared_none_reset25_none_s0|walker2d_shared_none_s0|--penalty none --reset-frac 0.25 --seed 0
+walker2d_shared_none_reset25_epi_raw_s0|walker2d_shared_none_s0|--penalty epi --lam 1 --raw --reset-frac 0.25 --seed 0
+walker2d_shared_none_reset25_epi_norm_lam3_s0|walker2d_shared_none_s0|--penalty epi --lam 3 --reset-frac 0.25 --seed 0
+walker2d_shared_none_reset25_knn_norm_lam3_s0|walker2d_shared_none_s0|--penalty knn --lam 3 --reset-frac 0.25 --seed 0
+walker2d_shared_none_reset50_epi_raw_s0|walker2d_shared_none_s0|--penalty epi --lam 1 --raw --reset-frac 0.5 --seed 0
+walker2d_shared_none_reset25_none_s1|walker2d_shared_none_s1|--penalty none --reset-frac 0.25 --seed 1
+walker2d_shared_none_reset25_epi_raw_s1|walker2d_shared_none_s1|--penalty epi --lam 1 --raw --reset-frac 0.25 --seed 1
+walker2d_shared_none_reset25_epi_norm_lam3_s1|walker2d_shared_none_s1|--penalty epi --lam 3 --reset-frac 0.25 --seed 1
+walker2d_shared_none_reset25_knn_norm_lam3_s1|walker2d_shared_none_s1|--penalty knn --lam 3 --reset-frac 0.25 --seed 1
+walker2d_shared_none_reset50_epi_raw_s1|walker2d_shared_none_s1|--penalty epi --lam 1 --raw --reset-frac 0.5 --seed 1
+walker2d_shared_none_reset25_none_s2|walker2d_shared_none_s2|--penalty none --reset-frac 0.25 --seed 2
+walker2d_shared_none_reset25_epi_raw_s2|walker2d_shared_none_s2|--penalty epi --lam 1 --raw --reset-frac 0.25 --seed 2
+walker2d_shared_none_reset25_epi_norm_lam3_s2|walker2d_shared_none_s2|--penalty epi --lam 3 --reset-frac 0.25 --seed 2
+walker2d_shared_none_reset25_knn_norm_lam3_s2|walker2d_shared_none_s2|--penalty knn --lam 3 --reset-frac 0.25 --seed 2
+walker2d_shared_none_reset50_epi_raw_s2|walker2d_shared_none_s2|--penalty epi --lam 1 --raw --reset-frac 0.5 --seed 2
+walker2d_independent_none_reset25_none_s0|walker2d_independent_none_s0|--penalty none --reset-frac 0.25 --seed 0
+walker2d_independent_none_reset25_epi_raw_s0|walker2d_independent_none_s0|--penalty epi --lam 1 --raw --reset-frac 0.25 --seed 0
+walker2d_independent_none_reset25_epi_norm_lam3_s0|walker2d_independent_none_s0|--penalty epi --lam 3 --reset-frac 0.25 --seed 0
+walker2d_independent_none_reset25_knn_norm_lam3_s0|walker2d_independent_none_s0|--penalty knn --lam 3 --reset-frac 0.25 --seed 0
+walker2d_independent_none_reset50_epi_raw_s0|walker2d_independent_none_s0|--penalty epi --lam 1 --raw --reset-frac 0.5 --seed 0
+walker2d_independent_none_reset25_none_s1|walker2d_independent_none_s1|--penalty none --reset-frac 0.25 --seed 1
+walker2d_independent_none_reset25_epi_raw_s1|walker2d_independent_none_s1|--penalty epi --lam 1 --raw --reset-frac 0.25 --seed 1
+walker2d_independent_none_reset25_epi_norm_lam3_s1|walker2d_independent_none_s1|--penalty epi --lam 3 --reset-frac 0.25 --seed 1
+walker2d_independent_none_reset25_knn_norm_lam3_s1|walker2d_independent_none_s1|--penalty knn --lam 3 --reset-frac 0.25 --seed 1
+walker2d_independent_none_reset50_epi_raw_s1|walker2d_independent_none_s1|--penalty epi --lam 1 --raw --reset-frac 0.5 --seed 1
+walker2d_independent_none_reset25_none_s2|walker2d_independent_none_s2|--penalty none --reset-frac 0.25 --seed 2
+walker2d_independent_none_reset25_epi_raw_s2|walker2d_independent_none_s2|--penalty epi --lam 1 --raw --reset-frac 0.25 --seed 2
+walker2d_independent_none_reset25_epi_norm_lam3_s2|walker2d_independent_none_s2|--penalty epi --lam 3 --reset-frac 0.25 --seed 2
+walker2d_independent_none_reset25_knn_norm_lam3_s2|walker2d_independent_none_s2|--penalty knn --lam 3 --reset-frac 0.25 --seed 2
+walker2d_independent_none_reset50_epi_raw_s2|walker2d_independent_none_s2|--penalty epi --lam 1 --raw --reset-frac 0.5 --seed 2
