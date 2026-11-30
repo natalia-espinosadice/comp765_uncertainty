@@ -1,0 +1,9 @@
+halfcheetah_mixed_shared_none_s0|minari:mujoco/halfcheetah/simple-v0+mujoco/halfcheetah/medium-v0+mujoco/halfcheetah/expert-v0|--trunk shared --bootstrap none --seed 0
+halfcheetah_mixed_shared_none_s1|minari:mujoco/halfcheetah/simple-v0+mujoco/halfcheetah/medium-v0+mujoco/halfcheetah/expert-v0|--trunk shared --bootstrap none --seed 1
+halfcheetah_mixed_shared_none_s2|minari:mujoco/halfcheetah/simple-v0+mujoco/halfcheetah/medium-v0+mujoco/halfcheetah/expert-v0|--trunk shared --bootstrap none --seed 2
+hopper_mixed_shared_none_s0|minari:mujoco/hopper/simple-v0+mujoco/hopper/medium-v0+mujoco/hopper/expert-v0|--trunk shared --bootstrap none --seed 0
+hopper_mixed_shared_none_s1|minari:mujoco/hopper/simple-v0+mujoco/hopper/medium-v0+mujoco/hopper/expert-v0|--trunk shared --bootstrap none --seed 1
+hopper_mixed_shared_none_s2|minari:mujoco/hopper/simple-v0+mujoco/hopper/medium-v0+mujoco/hopper/expert-v0|--trunk shared --bootstrap none --seed 2
+walker2d_mixed_shared_none_s0|minari:mujoco/walker2d/simple-v0+mujoco/walker2d/medium-v0+mujoco/walker2d/expert-v0|--trunk shared --bootstrap none --seed 0
+walker2d_mixed_shared_none_s1|minari:mujoco/walker2d/simple-v0+mujoco/walker2d/medium-v0+mujoco/walker2d/expert-v0|--trunk shared --bootstrap none --seed 1
+walker2d_mixed_shared_none_s2|minari:mujoco/walker2d/simple-v0+mujoco/walker2d/medium-v0+mujoco/walker2d/expert-v0|--trunk shared --bootstrap none --seed 2

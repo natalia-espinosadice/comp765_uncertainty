@@ -58,10 +58,11 @@ def generate_gym(env_id: str, policy: str, n_episodes: int, ep_len: int = 1000,
 
 
 def load_source(spec: str, max_episodes: int | None = None, seed: int = 0) -> list[dict]:
-    """spec examples: 'minari:mujoco/halfcheetah/medium-v0', 'gym:HalfCheetah-v5:random:20'."""
+    """spec examples: 'minari:mujoco/halfcheetah/medium-v0', 'gym:HalfCheetah-v5:random:20',
+    'minari:mujoco/hopper/simple-v0+mujoco/hopper/medium-v0+mujoco/hopper/expert-v0' (concatenated)."""
     kind, rest = spec.split(":", 1)
-    if kind == "minari":
-        return load_minari(rest, max_episodes)
+    if kind == "minari":                      # several datasets joined with '+' are concatenated
+        return [e for part in rest.split("+") for e in load_minari(part, max_episodes)]
     if kind == "gym":
         env_id, policy, n = rest.split(":")
         return generate_gym(env_id, policy, int(n), seed=seed)

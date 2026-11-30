@@ -145,3 +145,18 @@ reset_rows = [f"{env}_{wm}_{tag}_s{s}|{env}_{wm}_s{s}|{extra} --seed {s}"
               for s in [0, 1, 2] for tag, extra in RESET]
 Path(__file__).with_name("policy_grid_reset.txt").write_text("\n".join(reset_rows) + "\n")
 print(len(reset_rows), "start-state jobs")
+
+# ---- Broader data (closest to the paper's mixed datasets): world models trained on simple+medium+expert.
+mixed_wm = []
+for env in ["halfcheetah", "hopper", "walker2d"]:
+    spec = "minari:" + "+".join(f"mujoco/{env}/{q}-v0" for q in ["simple", "medium", "expert"])
+    for s in [0, 1, 2]:
+        mixed_wm.append(f"{env}_mixed_shared_none_s{s}|{spec}|--trunk shared --bootstrap none --seed {s}")
+Path(__file__).with_name("grid_mixed_wm.txt").write_text("\n".join(mixed_wm) + "\n")
+MIXED = [("bc_only", "--iters 0 --init-bc --penalty none"), ("none", "--penalty none"),
+         ("epi_raw", "--penalty epi --lam 1 --raw"), ("epi_norm_lam3", "--penalty epi --lam 3"),
+         ("epi_norm_lam10", "--penalty epi --lam 10"), ("knn_norm_lam3", "--penalty knn --lam 3")]
+mixed_rows = [f"{env}_shared_none_mixed_{tag}_s{s}|{env}_mixed_shared_none_s{s}|{extra} --seed {s}"
+              for env in ["halfcheetah", "hopper", "walker2d"] for s in [0, 1, 2] for tag, extra in MIXED]
+Path(__file__).with_name("policy_grid_mixed.txt").write_text("\n".join(mixed_rows) + "\n")
+print(len(mixed_wm), "mixed-data world models;", len(mixed_rows), "mixed-data policy jobs")

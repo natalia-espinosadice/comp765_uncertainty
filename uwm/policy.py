@@ -74,7 +74,7 @@ def make_real_env(train_spec: str):
     if kind == "minari":
         import minari
         try:
-            return minari.load_dataset(rest).recover_environment(eval_env=True)
+            return minari.load_dataset(rest.split("+")[0]).recover_environment(eval_env=True)
         except Exception as ex:  # older minari / no eval env stored
             print(f"[env] recover_environment failed ({ex}); falling back to gym.make", flush=True)
     name = {"halfcheetah": "HalfCheetah-v5", "hopper": "Hopper-v5", "walker2d": "Walker2d-v5"}
