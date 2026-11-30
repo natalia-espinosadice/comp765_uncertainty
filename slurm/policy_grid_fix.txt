@@ -1,0 +1,144 @@
+halfcheetah_shared_none_fix_bc_only_s0|halfcheetah_shared_none_s0|--iters 0 --init-bc --penalty none --seed 0
+halfcheetah_shared_none_fix_bcinit_none_s0|halfcheetah_shared_none_s0|--init-bc --init-log-std -1.6 --critic-warmup 50 --penalty none --seed 0
+halfcheetah_shared_none_fix_bcinit_paper_s0|halfcheetah_shared_none_s0|--init-bc --init-log-std -1.6 --critic-warmup 50 --penalty epi --lam 1 --raw --seed 0
+halfcheetah_shared_none_fix_bcinit_act0.3_s0|halfcheetah_shared_none_s0|--init-bc --init-log-std -1.6 --critic-warmup 50 --penalty none --bc-coef 0.3 --seed 0
+halfcheetah_shared_none_fix_bcinit_act1_s0|halfcheetah_shared_none_s0|--init-bc --init-log-std -1.6 --critic-warmup 50 --penalty none --bc-coef 1 --seed 0
+halfcheetah_shared_none_fix_bcloss0.1_s0|halfcheetah_shared_none_s0|--init-bc --init-log-std -1.6 --critic-warmup 50 --penalty none --bc-loss-coef 0.1 --seed 0
+halfcheetah_shared_none_fix_bcloss1_s0|halfcheetah_shared_none_s0|--init-bc --init-log-std -1.6 --critic-warmup 50 --penalty none --bc-loss-coef 1 --seed 0
+halfcheetah_shared_none_fix_bcloss1_paper_s0|halfcheetah_shared_none_s0|--init-bc --init-log-std -1.6 --critic-warmup 50 --penalty epi --lam 1 --raw --bc-loss-coef 1 --seed 0
+halfcheetah_shared_none_fix_bc_only_s1|halfcheetah_shared_none_s1|--iters 0 --init-bc --penalty none --seed 1
+halfcheetah_shared_none_fix_bcinit_none_s1|halfcheetah_shared_none_s1|--init-bc --init-log-std -1.6 --critic-warmup 50 --penalty none --seed 1
+halfcheetah_shared_none_fix_bcinit_paper_s1|halfcheetah_shared_none_s1|--init-bc --init-log-std -1.6 --critic-warmup 50 --penalty epi --lam 1 --raw --seed 1
+halfcheetah_shared_none_fix_bcinit_act0.3_s1|halfcheetah_shared_none_s1|--init-bc --init-log-std -1.6 --critic-warmup 50 --penalty none --bc-coef 0.3 --seed 1
+halfcheetah_shared_none_fix_bcinit_act1_s1|halfcheetah_shared_none_s1|--init-bc --init-log-std -1.6 --critic-warmup 50 --penalty none --bc-coef 1 --seed 1
+halfcheetah_shared_none_fix_bcloss0.1_s1|halfcheetah_shared_none_s1|--init-bc --init-log-std -1.6 --critic-warmup 50 --penalty none --bc-loss-coef 0.1 --seed 1
+halfcheetah_shared_none_fix_bcloss1_s1|halfcheetah_shared_none_s1|--init-bc --init-log-std -1.6 --critic-warmup 50 --penalty none --bc-loss-coef 1 --seed 1
+halfcheetah_shared_none_fix_bcloss1_paper_s1|halfcheetah_shared_none_s1|--init-bc --init-log-std -1.6 --critic-warmup 50 --penalty epi --lam 1 --raw --bc-loss-coef 1 --seed 1
+halfcheetah_shared_none_fix_bc_only_s2|halfcheetah_shared_none_s2|--iters 0 --init-bc --penalty none --seed 2
+halfcheetah_shared_none_fix_bcinit_none_s2|halfcheetah_shared_none_s2|--init-bc --init-log-std -1.6 --critic-warmup 50 --penalty none --seed 2
+halfcheetah_shared_none_fix_bcinit_paper_s2|halfcheetah_shared_none_s2|--init-bc --init-log-std -1.6 --critic-warmup 50 --penalty epi --lam 1 --raw --seed 2
+halfcheetah_shared_none_fix_bcinit_act0.3_s2|halfcheetah_shared_none_s2|--init-bc --init-log-std -1.6 --critic-warmup 50 --penalty none --bc-coef 0.3 --seed 2
+halfcheetah_shared_none_fix_bcinit_act1_s2|halfcheetah_shared_none_s2|--init-bc --init-log-std -1.6 --critic-warmup 50 --penalty none --bc-coef 1 --seed 2
+halfcheetah_shared_none_fix_bcloss0.1_s2|halfcheetah_shared_none_s2|--init-bc --init-log-std -1.6 --critic-warmup 50 --penalty none --bc-loss-coef 0.1 --seed 2
+halfcheetah_shared_none_fix_bcloss1_s2|halfcheetah_shared_none_s2|--init-bc --init-log-std -1.6 --critic-warmup 50 --penalty none --bc-loss-coef 1 --seed 2
+halfcheetah_shared_none_fix_bcloss1_paper_s2|halfcheetah_shared_none_s2|--init-bc --init-log-std -1.6 --critic-warmup 50 --penalty epi --lam 1 --raw --bc-loss-coef 1 --seed 2
+halfcheetah_independent_none_fix_bc_only_s0|halfcheetah_independent_none_s0|--iters 0 --init-bc --penalty none --seed 0
+halfcheetah_independent_none_fix_bcinit_none_s0|halfcheetah_independent_none_s0|--init-bc --init-log-std -1.6 --critic-warmup 50 --penalty none --seed 0
+halfcheetah_independent_none_fix_bcinit_paper_s0|halfcheetah_independent_none_s0|--init-bc --init-log-std -1.6 --critic-warmup 50 --penalty epi --lam 1 --raw --seed 0
+halfcheetah_independent_none_fix_bcinit_act0.3_s0|halfcheetah_independent_none_s0|--init-bc --init-log-std -1.6 --critic-warmup 50 --penalty none --bc-coef 0.3 --seed 0
+halfcheetah_independent_none_fix_bcinit_act1_s0|halfcheetah_independent_none_s0|--init-bc --init-log-std -1.6 --critic-warmup 50 --penalty none --bc-coef 1 --seed 0
+halfcheetah_independent_none_fix_bcloss0.1_s0|halfcheetah_independent_none_s0|--init-bc --init-log-std -1.6 --critic-warmup 50 --penalty none --bc-loss-coef 0.1 --seed 0
+halfcheetah_independent_none_fix_bcloss1_s0|halfcheetah_independent_none_s0|--init-bc --init-log-std -1.6 --critic-warmup 50 --penalty none --bc-loss-coef 1 --seed 0
+halfcheetah_independent_none_fix_bcloss1_paper_s0|halfcheetah_independent_none_s0|--init-bc --init-log-std -1.6 --critic-warmup 50 --penalty epi --lam 1 --raw --bc-loss-coef 1 --seed 0
+halfcheetah_independent_none_fix_bc_only_s1|halfcheetah_independent_none_s1|--iters 0 --init-bc --penalty none --seed 1
+halfcheetah_independent_none_fix_bcinit_none_s1|halfcheetah_independent_none_s1|--init-bc --init-log-std -1.6 --critic-warmup 50 --penalty none --seed 1
+halfcheetah_independent_none_fix_bcinit_paper_s1|halfcheetah_independent_none_s1|--init-bc --init-log-std -1.6 --critic-warmup 50 --penalty epi --lam 1 --raw --seed 1
+halfcheetah_independent_none_fix_bcinit_act0.3_s1|halfcheetah_independent_none_s1|--init-bc --init-log-std -1.6 --critic-warmup 50 --penalty none --bc-coef 0.3 --seed 1
+halfcheetah_independent_none_fix_bcinit_act1_s1|halfcheetah_independent_none_s1|--init-bc --init-log-std -1.6 --critic-warmup 50 --penalty none --bc-coef 1 --seed 1
+halfcheetah_independent_none_fix_bcloss0.1_s1|halfcheetah_independent_none_s1|--init-bc --init-log-std -1.6 --critic-warmup 50 --penalty none --bc-loss-coef 0.1 --seed 1
+halfcheetah_independent_none_fix_bcloss1_s1|halfcheetah_independent_none_s1|--init-bc --init-log-std -1.6 --critic-warmup 50 --penalty none --bc-loss-coef 1 --seed 1
+halfcheetah_independent_none_fix_bcloss1_paper_s1|halfcheetah_independent_none_s1|--init-bc --init-log-std -1.6 --critic-warmup 50 --penalty epi --lam 1 --raw --bc-loss-coef 1 --seed 1
+halfcheetah_independent_none_fix_bc_only_s2|halfcheetah_independent_none_s2|--iters 0 --init-bc --penalty none --seed 2
+halfcheetah_independent_none_fix_bcinit_none_s2|halfcheetah_independent_none_s2|--init-bc --init-log-std -1.6 --critic-warmup 50 --penalty none --seed 2
+halfcheetah_independent_none_fix_bcinit_paper_s2|halfcheetah_independent_none_s2|--init-bc --init-log-std -1.6 --critic-warmup 50 --penalty epi --lam 1 --raw --seed 2
+halfcheetah_independent_none_fix_bcinit_act0.3_s2|halfcheetah_independent_none_s2|--init-bc --init-log-std -1.6 --critic-warmup 50 --penalty none --bc-coef 0.3 --seed 2
+halfcheetah_independent_none_fix_bcinit_act1_s2|halfcheetah_independent_none_s2|--init-bc --init-log-std -1.6 --critic-warmup 50 --penalty none --bc-coef 1 --seed 2
+halfcheetah_independent_none_fix_bcloss0.1_s2|halfcheetah_independent_none_s2|--init-bc --init-log-std -1.6 --critic-warmup 50 --penalty none --bc-loss-coef 0.1 --seed 2
+halfcheetah_independent_none_fix_bcloss1_s2|halfcheetah_independent_none_s2|--init-bc --init-log-std -1.6 --critic-warmup 50 --penalty none --bc-loss-coef 1 --seed 2
+halfcheetah_independent_none_fix_bcloss1_paper_s2|halfcheetah_independent_none_s2|--init-bc --init-log-std -1.6 --critic-warmup 50 --penalty epi --lam 1 --raw --bc-loss-coef 1 --seed 2
+hopper_shared_none_fix_bc_only_s0|hopper_shared_none_s0|--iters 0 --init-bc --penalty none --seed 0
+hopper_shared_none_fix_bcinit_none_s0|hopper_shared_none_s0|--init-bc --init-log-std -1.6 --critic-warmup 50 --penalty none --seed 0
+hopper_shared_none_fix_bcinit_paper_s0|hopper_shared_none_s0|--init-bc --init-log-std -1.6 --critic-warmup 50 --penalty epi --lam 1 --raw --seed 0
+hopper_shared_none_fix_bcinit_act0.3_s0|hopper_shared_none_s0|--init-bc --init-log-std -1.6 --critic-warmup 50 --penalty none --bc-coef 0.3 --seed 0
+hopper_shared_none_fix_bcinit_act1_s0|hopper_shared_none_s0|--init-bc --init-log-std -1.6 --critic-warmup 50 --penalty none --bc-coef 1 --seed 0
+hopper_shared_none_fix_bcloss0.1_s0|hopper_shared_none_s0|--init-bc --init-log-std -1.6 --critic-warmup 50 --penalty none --bc-loss-coef 0.1 --seed 0
+hopper_shared_none_fix_bcloss1_s0|hopper_shared_none_s0|--init-bc --init-log-std -1.6 --critic-warmup 50 --penalty none --bc-loss-coef 1 --seed 0
+hopper_shared_none_fix_bcloss1_paper_s0|hopper_shared_none_s0|--init-bc --init-log-std -1.6 --critic-warmup 50 --penalty epi --lam 1 --raw --bc-loss-coef 1 --seed 0
+hopper_shared_none_fix_bc_only_s1|hopper_shared_none_s1|--iters 0 --init-bc --penalty none --seed 1
+hopper_shared_none_fix_bcinit_none_s1|hopper_shared_none_s1|--init-bc --init-log-std -1.6 --critic-warmup 50 --penalty none --seed 1
+hopper_shared_none_fix_bcinit_paper_s1|hopper_shared_none_s1|--init-bc --init-log-std -1.6 --critic-warmup 50 --penalty epi --lam 1 --raw --seed 1
+hopper_shared_none_fix_bcinit_act0.3_s1|hopper_shared_none_s1|--init-bc --init-log-std -1.6 --critic-warmup 50 --penalty none --bc-coef 0.3 --seed 1
+hopper_shared_none_fix_bcinit_act1_s1|hopper_shared_none_s1|--init-bc --init-log-std -1.6 --critic-warmup 50 --penalty none --bc-coef 1 --seed 1
+hopper_shared_none_fix_bcloss0.1_s1|hopper_shared_none_s1|--init-bc --init-log-std -1.6 --critic-warmup 50 --penalty none --bc-loss-coef 0.1 --seed 1
+hopper_shared_none_fix_bcloss1_s1|hopper_shared_none_s1|--init-bc --init-log-std -1.6 --critic-warmup 50 --penalty none --bc-loss-coef 1 --seed 1
+hopper_shared_none_fix_bcloss1_paper_s1|hopper_shared_none_s1|--init-bc --init-log-std -1.6 --critic-warmup 50 --penalty epi --lam 1 --raw --bc-loss-coef 1 --seed 1
+hopper_shared_none_fix_bc_only_s2|hopper_shared_none_s2|--iters 0 --init-bc --penalty none --seed 2
+hopper_shared_none_fix_bcinit_none_s2|hopper_shared_none_s2|--init-bc --init-log-std -1.6 --critic-warmup 50 --penalty none --seed 2
+hopper_shared_none_fix_bcinit_paper_s2|hopper_shared_none_s2|--init-bc --init-log-std -1.6 --critic-warmup 50 --penalty epi --lam 1 --raw --seed 2
+hopper_shared_none_fix_bcinit_act0.3_s2|hopper_shared_none_s2|--init-bc --init-log-std -1.6 --critic-warmup 50 --penalty none --bc-coef 0.3 --seed 2
+hopper_shared_none_fix_bcinit_act1_s2|hopper_shared_none_s2|--init-bc --init-log-std -1.6 --critic-warmup 50 --penalty none --bc-coef 1 --seed 2
+hopper_shared_none_fix_bcloss0.1_s2|hopper_shared_none_s2|--init-bc --init-log-std -1.6 --critic-warmup 50 --penalty none --bc-loss-coef 0.1 --seed 2
+hopper_shared_none_fix_bcloss1_s2|hopper_shared_none_s2|--init-bc --init-log-std -1.6 --critic-warmup 50 --penalty none --bc-loss-coef 1 --seed 2
+hopper_shared_none_fix_bcloss1_paper_s2|hopper_shared_none_s2|--init-bc --init-log-std -1.6 --critic-warmup 50 --penalty epi --lam 1 --raw --bc-loss-coef 1 --seed 2
+hopper_independent_none_fix_bc_only_s0|hopper_independent_none_s0|--iters 0 --init-bc --penalty none --seed 0
+hopper_independent_none_fix_bcinit_none_s0|hopper_independent_none_s0|--init-bc --init-log-std -1.6 --critic-warmup 50 --penalty none --seed 0
+hopper_independent_none_fix_bcinit_paper_s0|hopper_independent_none_s0|--init-bc --init-log-std -1.6 --critic-warmup 50 --penalty epi --lam 1 --raw --seed 0
+hopper_independent_none_fix_bcinit_act0.3_s0|hopper_independent_none_s0|--init-bc --init-log-std -1.6 --critic-warmup 50 --penalty none --bc-coef 0.3 --seed 0
+hopper_independent_none_fix_bcinit_act1_s0|hopper_independent_none_s0|--init-bc --init-log-std -1.6 --critic-warmup 50 --penalty none --bc-coef 1 --seed 0
+hopper_independent_none_fix_bcloss0.1_s0|hopper_independent_none_s0|--init-bc --init-log-std -1.6 --critic-warmup 50 --penalty none --bc-loss-coef 0.1 --seed 0
+hopper_independent_none_fix_bcloss1_s0|hopper_independent_none_s0|--init-bc --init-log-std -1.6 --critic-warmup 50 --penalty none --bc-loss-coef 1 --seed 0
+hopper_independent_none_fix_bcloss1_paper_s0|hopper_independent_none_s0|--init-bc --init-log-std -1.6 --critic-warmup 50 --penalty epi --lam 1 --raw --bc-loss-coef 1 --seed 0
+hopper_independent_none_fix_bc_only_s1|hopper_independent_none_s1|--iters 0 --init-bc --penalty none --seed 1
+hopper_independent_none_fix_bcinit_none_s1|hopper_independent_none_s1|--init-bc --init-log-std -1.6 --critic-warmup 50 --penalty none --seed 1
+hopper_independent_none_fix_bcinit_paper_s1|hopper_independent_none_s1|--init-bc --init-log-std -1.6 --critic-warmup 50 --penalty epi --lam 1 --raw --seed 1
+hopper_independent_none_fix_bcinit_act0.3_s1|hopper_independent_none_s1|--init-bc --init-log-std -1.6 --critic-warmup 50 --penalty none --bc-coef 0.3 --seed 1
+hopper_independent_none_fix_bcinit_act1_s1|hopper_independent_none_s1|--init-bc --init-log-std -1.6 --critic-warmup 50 --penalty none --bc-coef 1 --seed 1
+hopper_independent_none_fix_bcloss0.1_s1|hopper_independent_none_s1|--init-bc --init-log-std -1.6 --critic-warmup 50 --penalty none --bc-loss-coef 0.1 --seed 1
+hopper_independent_none_fix_bcloss1_s1|hopper_independent_none_s1|--init-bc --init-log-std -1.6 --critic-warmup 50 --penalty none --bc-loss-coef 1 --seed 1
+hopper_independent_none_fix_bcloss1_paper_s1|hopper_independent_none_s1|--init-bc --init-log-std -1.6 --critic-warmup 50 --penalty epi --lam 1 --raw --bc-loss-coef 1 --seed 1
+hopper_independent_none_fix_bc_only_s2|hopper_independent_none_s2|--iters 0 --init-bc --penalty none --seed 2
+hopper_independent_none_fix_bcinit_none_s2|hopper_independent_none_s2|--init-bc --init-log-std -1.6 --critic-warmup 50 --penalty none --seed 2
+hopper_independent_none_fix_bcinit_paper_s2|hopper_independent_none_s2|--init-bc --init-log-std -1.6 --critic-warmup 50 --penalty epi --lam 1 --raw --seed 2
+hopper_independent_none_fix_bcinit_act0.3_s2|hopper_independent_none_s2|--init-bc --init-log-std -1.6 --critic-warmup 50 --penalty none --bc-coef 0.3 --seed 2
+hopper_independent_none_fix_bcinit_act1_s2|hopper_independent_none_s2|--init-bc --init-log-std -1.6 --critic-warmup 50 --penalty none --bc-coef 1 --seed 2
+hopper_independent_none_fix_bcloss0.1_s2|hopper_independent_none_s2|--init-bc --init-log-std -1.6 --critic-warmup 50 --penalty none --bc-loss-coef 0.1 --seed 2
+hopper_independent_none_fix_bcloss1_s2|hopper_independent_none_s2|--init-bc --init-log-std -1.6 --critic-warmup 50 --penalty none --bc-loss-coef 1 --seed 2
+hopper_independent_none_fix_bcloss1_paper_s2|hopper_independent_none_s2|--init-bc --init-log-std -1.6 --critic-warmup 50 --penalty epi --lam 1 --raw --bc-loss-coef 1 --seed 2
+walker2d_shared_none_fix_bc_only_s0|walker2d_shared_none_s0|--iters 0 --init-bc --penalty none --seed 0
+walker2d_shared_none_fix_bcinit_none_s0|walker2d_shared_none_s0|--init-bc --init-log-std -1.6 --critic-warmup 50 --penalty none --seed 0
+walker2d_shared_none_fix_bcinit_paper_s0|walker2d_shared_none_s0|--init-bc --init-log-std -1.6 --critic-warmup 50 --penalty epi --lam 1 --raw --seed 0
+walker2d_shared_none_fix_bcinit_act0.3_s0|walker2d_shared_none_s0|--init-bc --init-log-std -1.6 --critic-warmup 50 --penalty none --bc-coef 0.3 --seed 0
+walker2d_shared_none_fix_bcinit_act1_s0|walker2d_shared_none_s0|--init-bc --init-log-std -1.6 --critic-warmup 50 --penalty none --bc-coef 1 --seed 0
+walker2d_shared_none_fix_bcloss0.1_s0|walker2d_shared_none_s0|--init-bc --init-log-std -1.6 --critic-warmup 50 --penalty none --bc-loss-coef 0.1 --seed 0
+walker2d_shared_none_fix_bcloss1_s0|walker2d_shared_none_s0|--init-bc --init-log-std -1.6 --critic-warmup 50 --penalty none --bc-loss-coef 1 --seed 0
+walker2d_shared_none_fix_bcloss1_paper_s0|walker2d_shared_none_s0|--init-bc --init-log-std -1.6 --critic-warmup 50 --penalty epi --lam 1 --raw --bc-loss-coef 1 --seed 0
+walker2d_shared_none_fix_bc_only_s1|walker2d_shared_none_s1|--iters 0 --init-bc --penalty none --seed 1
+walker2d_shared_none_fix_bcinit_none_s1|walker2d_shared_none_s1|--init-bc --init-log-std -1.6 --critic-warmup 50 --penalty none --seed 1
+walker2d_shared_none_fix_bcinit_paper_s1|walker2d_shared_none_s1|--init-bc --init-log-std -1.6 --critic-warmup 50 --penalty epi --lam 1 --raw --seed 1
+walker2d_shared_none_fix_bcinit_act0.3_s1|walker2d_shared_none_s1|--init-bc --init-log-std -1.6 --critic-warmup 50 --penalty none --bc-coef 0.3 --seed 1
+walker2d_shared_none_fix_bcinit_act1_s1|walker2d_shared_none_s1|--init-bc --init-log-std -1.6 --critic-warmup 50 --penalty none --bc-coef 1 --seed 1
+walker2d_shared_none_fix_bcloss0.1_s1|walker2d_shared_none_s1|--init-bc --init-log-std -1.6 --critic-warmup 50 --penalty none --bc-loss-coef 0.1 --seed 1
+walker2d_shared_none_fix_bcloss1_s1|walker2d_shared_none_s1|--init-bc --init-log-std -1.6 --critic-warmup 50 --penalty none --bc-loss-coef 1 --seed 1
+walker2d_shared_none_fix_bcloss1_paper_s1|walker2d_shared_none_s1|--init-bc --init-log-std -1.6 --critic-warmup 50 --penalty epi --lam 1 --raw --bc-loss-coef 1 --seed 1
+walker2d_shared_none_fix_bc_only_s2|walker2d_shared_none_s2|--iters 0 --init-bc --penalty none --seed 2
+walker2d_shared_none_fix_bcinit_none_s2|walker2d_shared_none_s2|--init-bc --init-log-std -1.6 --critic-warmup 50 --penalty none --seed 2
+walker2d_shared_none_fix_bcinit_paper_s2|walker2d_shared_none_s2|--init-bc --init-log-std -1.6 --critic-warmup 50 --penalty epi --lam 1 --raw --seed 2
+walker2d_shared_none_fix_bcinit_act0.3_s2|walker2d_shared_none_s2|--init-bc --init-log-std -1.6 --critic-warmup 50 --penalty none --bc-coef 0.3 --seed 2
+walker2d_shared_none_fix_bcinit_act1_s2|walker2d_shared_none_s2|--init-bc --init-log-std -1.6 --critic-warmup 50 --penalty none --bc-coef 1 --seed 2
+walker2d_shared_none_fix_bcloss0.1_s2|walker2d_shared_none_s2|--init-bc --init-log-std -1.6 --critic-warmup 50 --penalty none --bc-loss-coef 0.1 --seed 2
+walker2d_shared_none_fix_bcloss1_s2|walker2d_shared_none_s2|--init-bc --init-log-std -1.6 --critic-warmup 50 --penalty none --bc-loss-coef 1 --seed 2
+walker2d_shared_none_fix_bcloss1_paper_s2|walker2d_shared_none_s2|--init-bc --init-log-std -1.6 --critic-warmup 50 --penalty epi --lam 1 --raw --bc-loss-coef 1 --seed 2
+walker2d_independent_none_fix_bc_only_s0|walker2d_independent_none_s0|--iters 0 --init-bc --penalty none --seed 0
+walker2d_independent_none_fix_bcinit_none_s0|walker2d_independent_none_s0|--init-bc --init-log-std -1.6 --critic-warmup 50 --penalty none --seed 0
+walker2d_independent_none_fix_bcinit_paper_s0|walker2d_independent_none_s0|--init-bc --init-log-std -1.6 --critic-warmup 50 --penalty epi --lam 1 --raw --seed 0
+walker2d_independent_none_fix_bcinit_act0.3_s0|walker2d_independent_none_s0|--init-bc --init-log-std -1.6 --critic-warmup 50 --penalty none --bc-coef 0.3 --seed 0
+walker2d_independent_none_fix_bcinit_act1_s0|walker2d_independent_none_s0|--init-bc --init-log-std -1.6 --critic-warmup 50 --penalty none --bc-coef 1 --seed 0
+walker2d_independent_none_fix_bcloss0.1_s0|walker2d_independent_none_s0|--init-bc --init-log-std -1.6 --critic-warmup 50 --penalty none --bc-loss-coef 0.1 --seed 0
+walker2d_independent_none_fix_bcloss1_s0|walker2d_independent_none_s0|--init-bc --init-log-std -1.6 --critic-warmup 50 --penalty none --bc-loss-coef 1 --seed 0
+walker2d_independent_none_fix_bcloss1_paper_s0|walker2d_independent_none_s0|--init-bc --init-log-std -1.6 --critic-warmup 50 --penalty epi --lam 1 --raw --bc-loss-coef 1 --seed 0
+walker2d_independent_none_fix_bc_only_s1|walker2d_independent_none_s1|--iters 0 --init-bc --penalty none --seed 1
+walker2d_independent_none_fix_bcinit_none_s1|walker2d_independent_none_s1|--init-bc --init-log-std -1.6 --critic-warmup 50 --penalty none --seed 1
+walker2d_independent_none_fix_bcinit_paper_s1|walker2d_independent_none_s1|--init-bc --init-log-std -1.6 --critic-warmup 50 --penalty epi --lam 1 --raw --seed 1
+walker2d_independent_none_fix_bcinit_act0.3_s1|walker2d_independent_none_s1|--init-bc --init-log-std -1.6 --critic-warmup 50 --penalty none --bc-coef 0.3 --seed 1
+walker2d_independent_none_fix_bcinit_act1_s1|walker2d_independent_none_s1|--init-bc --init-log-std -1.6 --critic-warmup 50 --penalty none --bc-coef 1 --seed 1
+walker2d_independent_none_fix_bcloss0.1_s1|walker2d_independent_none_s1|--init-bc --init-log-std -1.6 --critic-warmup 50 --penalty none --bc-loss-coef 0.1 --seed 1
+walker2d_independent_none_fix_bcloss1_s1|walker2d_independent_none_s1|--init-bc --init-log-std -1.6 --critic-warmup 50 --penalty none --bc-loss-coef 1 --seed 1
+walker2d_independent_none_fix_bcloss1_paper_s1|walker2d_independent_none_s1|--init-bc --init-log-std -1.6 --critic-warmup 50 --penalty epi --lam 1 --raw --bc-loss-coef 1 --seed 1
+walker2d_independent_none_fix_bc_only_s2|walker2d_independent_none_s2|--iters 0 --init-bc --penalty none --seed 2
+walker2d_independent_none_fix_bcinit_none_s2|walker2d_independent_none_s2|--init-bc --init-log-std -1.6 --critic-warmup 50 --penalty none --seed 2
+walker2d_independent_none_fix_bcinit_paper_s2|walker2d_independent_none_s2|--init-bc --init-log-std -1.6 --critic-warmup 50 --penalty epi --lam 1 --raw --seed 2
+walker2d_independent_none_fix_bcinit_act0.3_s2|walker2d_independent_none_s2|--init-bc --init-log-std -1.6 --critic-warmup 50 --penalty none --bc-coef 0.3 --seed 2
+walker2d_independent_none_fix_bcinit_act1_s2|walker2d_independent_none_s2|--init-bc --init-log-std -1.6 --critic-warmup 50 --penalty none --bc-coef 1 --seed 2
+walker2d_independent_none_fix_bcloss0.1_s2|walker2d_independent_none_s2|--init-bc --init-log-std -1.6 --critic-warmup 50 --penalty none --bc-loss-coef 0.1 --seed 2
+walker2d_independent_none_fix_bcloss1_s2|walker2d_independent_none_s2|--init-bc --init-log-std -1.6 --critic-warmup 50 --penalty none --bc-loss-coef 1 --seed 2
+walker2d_independent_none_fix_bcloss1_paper_s2|walker2d_independent_none_s2|--init-bc --init-log-std -1.6 --critic-warmup 50 --penalty epi --lam 1 --raw --bc-loss-coef 1 --seed 2

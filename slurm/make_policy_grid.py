@@ -42,5 +42,20 @@ for env in ["halfcheetah", "hopper", "walker2d"]:
                                f"--penalty epi --lam 10 --bc-coef {b} --seed {s}")
 Path(__file__).with_name("policy_grid_bc.txt").write_text("\n".join(bc_rows) + "\n")
 print(len(bc_rows), "action-penalty jobs")
+# Fix candidates: behaviour-cloning baseline, BC-initialised PPO, and PPO with a BC loss.
+BCI = "--init-bc --init-log-std -1.6 --critic-warmup 50"
+FIX = [("bc_only", "--iters 0 --init-bc --penalty none"),
+       ("bcinit_none", f"{BCI} --penalty none"),
+       ("bcinit_paper", f"{BCI} --penalty epi --lam 1 --raw"),
+       ("bcinit_act0.3", f"{BCI} --penalty none --bc-coef 0.3"),
+       ("bcinit_act1", f"{BCI} --penalty none --bc-coef 1"),
+       ("bcloss0.1", f"{BCI} --penalty none --bc-loss-coef 0.1"),
+       ("bcloss1", f"{BCI} --penalty none --bc-loss-coef 1"),
+       ("bcloss1_paper", f"{BCI} --penalty epi --lam 1 --raw --bc-loss-coef 1")]
+fix_rows = [f"{env}_{wm}_fix_{tag}_s{s}|{env}_{wm}_s{s}|{extra} --seed {s}"
+            for env in ["halfcheetah", "hopper", "walker2d"] for wm in ["shared_none", "independent_none"]
+            for s in [0, 1, 2] for tag, extra in FIX]
+Path(__file__).with_name("policy_grid_fix.txt").write_text("\n".join(fix_rows) + "\n")
+print(len(fix_rows), "fix jobs")
 Path(__file__).with_name("policy_grid.txt").write_text("\n".join(rows) + "\n")
 print(len(rows), "jobs")

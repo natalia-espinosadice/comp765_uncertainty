@@ -242,6 +242,14 @@ def main(argv=None):
     p.add_argument("--max-episodes", type=int, default=None, help="cap dataset size (smoke tests)")
     p.add_argument("--bc-coef", type=float, default=0.0,
                    help="weight of the action-support penalty (squared z-score under a BC fit of the data)")
+    p.add_argument("--init-bc", action="store_true",
+                   help="initialise the actor by behaviour cloning on the dataset before PPO")
+    p.add_argument("--bc-pretrain-iters", type=int, default=5000)
+    p.add_argument("--init-log-std", type=float, default=-0.5, help="initial log std of the policy")
+    p.add_argument("--critic-warmup", type=int, default=0,
+                   help="first N iterations update only the value function (keeps a BC-initialised actor intact)")
+    p.add_argument("--bc-loss-coef", type=float, default=0.0,
+                   help="weight of a TD3+BC-style behaviour-cloning loss added to the PPO actor loss")
     p.add_argument("--seed", type=int, default=0)
     p.add_argument("--out", required=True)
     a = p.parse_args(argv)
@@ -293,18 +301,34 @@ def main(argv=None):
 
     D, A = ck["D"], ck["A"]
     ac = ActorCritic(D, A).to(dev)
+    with torch.no_grad():
+        ac.log_std.fill_(a.init_log_std)
+    need_data = a.init_bc or a.bc_loss_coef > 0
+    if need_data:
+        data_o = torch.from_numpy(np.concatenate(
+            [np.clip(norm.obs(e["obs"][:-1]), -OBS_CLIP, OBS_CLIP) for e in train_eps]).astype(np.float32)).to(dev)
+        data_a = torch.from_numpy(np.clip(np.concatenate([e["act"] for e in train_eps]), -1, 1).astype(np.float32)).to(dev)
+    if a.init_bc:
+        bopt = torch.optim.Adam(ac.pi.parameters(), lr=1e-3)
+        for _ in range(a.bc_pretrain_iters):
+            j = torch.randint(0, len(data_o), (2048,), device=dev)
+            bl = ((ac.pi(data_o[j]) - data_a[j]) ** 2).mean()
+            bopt.zero_grad(set_to_none=True); bl.backward(); bopt.step()
+        print(f"[policy] behaviour-cloning init done, final MSE {bl.item():.4f}", flush=True)
     opt = torch.optim.Adam(ac.parameters(), lr=a.lr)
     env = make_real_env(wa["train"])
     log, evals, t0 = [], [], time.time()
     H, B = a.horizon, a.batch
 
-    for it in range(1, a.iters + 1):
+    n_it = max(a.iters, 1)            # iters=0: no training, just evaluate the (BC) initial policy
+    for it in range(1, n_it + 1):
         # ---------------- imagined rollouts
         obs_b = torch.zeros(H, B, D, device=dev); act_b = torch.zeros(H, B, A, device=dev)
         logp_b = torch.zeros(H, B, device=dev); rew_b = torch.zeros(H, B, device=dev)
         val_b = torch.zeros(H + 1, B, device=dev); alive_b = torch.zeros(H, B, device=dev)
         done_b = torch.zeros(H, B, device=dev)
         r_model_sum = torch.zeros(B, device=dev); u_sum = 0.0; n_alive = 0.0; sat = 0.0; ue_sum = 0.0; bc_sum = 0.0
+        rterm = 0.0; pterm = 0.0; bterm = 0.0
         with torch.no_grad():
             oh, ah, _ = starts(B)
             img.reset(oh, ah)
@@ -321,6 +345,9 @@ def main(argv=None):
                 d_bc = bc.dist2(o, ab) / bc_ref if bc is not None else torch.zeros_like(u)
                 rew_b[t] = (r_real / r_std - lam * scale * u - a.bc_coef * d_bc) * alive
                 bc_sum += float((d_bc * alive).sum())
+                rterm += float((r_real / r_std * alive).sum())
+                pterm += float((lam * scale * u * alive).sum())
+                bterm += float((a.bc_coef * d_bc * alive).sum())
                 r_model_sum += r_real * alive
                 u_sum += float((u * alive).sum()); n_alive += float(alive.sum())
                 ue_sum += float((penalty("epi", mu, ls) * alive).sum())   # logged for every run
@@ -345,7 +372,8 @@ def main(argv=None):
         O, Ac, LP, AD, RT = (x.flatten(0, 1)[m] for x in (obs_b, act_b, logp_b, adv, ret))
         AD = (AD - AD.mean()) / (AD.std() + 1e-8)
         N = O.shape[0]
-        for _ in range(a.epochs):
+        pol_w = 0.0 if it <= a.critic_warmup else 1.0
+        for _ in range(a.epochs if a.iters > 0 else 0):
             perm = torch.randperm(N, device=dev)
             for s in range(0, N, a.minibatch):
                 idx = perm[s:s + a.minibatch]
@@ -353,8 +381,12 @@ def main(argv=None):
                 ratio = (lp - LP[idx]).exp()
                 pl = -torch.min(ratio * AD[idx], ratio.clamp(1 - a.clip, 1 + a.clip) * AD[idx]).mean()
                 vl = ((ac.value(O[idx]) - RT[idx]) ** 2).mean()
+                loss = pol_w * pl + 0.5 * vl
+                if a.bc_loss_coef > 0 and pol_w > 0:
+                    j = torch.randint(0, len(data_o), (len(idx),), device=dev)
+                    loss = loss + a.bc_loss_coef * ((ac.pi(data_o[j]) - data_a[j]) ** 2).mean()
                 opt.zero_grad(set_to_none=True)
-                (pl + 0.5 * vl).backward()
+                loss.backward()
                 nn.utils.clip_grad_norm_(ac.parameters(), 1.0)
                 opt.step()
 
@@ -362,9 +394,11 @@ def main(argv=None):
                    img_alive_frac=float(alive_b.mean()), u_mean=u_sum / n_alive,
                    u_mean_rel=(u_sum / n_alive) / u_ref[a.penalty] if a.penalty != "none" else 0.0,
                    pi_std=float(ac.log_std.exp().mean()), act_saturated=sat / n_alive,
-                   u_epi_rel=(ue_sum / n_alive) / u_ref["epi"], bc_d_rel=bc_sum / n_alive, sec=time.time() - t0)
-        if it % a.eval_every == 0 or it == a.iters:
-            ev = evaluate_real(ac, env, norm, dev, a.final_episodes if it == a.iters else a.eval_episodes,
+                   u_epi_rel=(ue_sum / n_alive) / u_ref["epi"], bc_d_rel=bc_sum / n_alive,
+                   reward_term=rterm / n_alive, penalty_term=pterm / n_alive, bc_term=bterm / n_alive,
+                   sec=time.time() - t0)
+        if it % a.eval_every == 0 or it == n_it:
+            ev = evaluate_real(ac, env, norm, dev, a.final_episodes if it == n_it else a.eval_episodes,
                                seed=10_000 + it)
             row.update(real_return=ev["ret_mean"], real_len=ev["len_mean"], real_reward_per_step=ev["per_step"])
             evals.append(dict(it=it, **ev))
@@ -380,6 +414,8 @@ def main(argv=None):
                   dataset_len=data_len, final_real=final, evals=evals,
                   final_img_reward_per_step=log[-1]["img_reward_per_step"], final_u_mean_rel=log[-1]["u_mean_rel"],
                   final_act_saturated=log[-1]["act_saturated"], final_u_epi_rel=log[-1]["u_epi_rel"], final_bc_d_rel=log[-1]["bc_d_rel"],
+                  final_reward_term=log[-1]["reward_term"], final_penalty_term=log[-1]["penalty_term"],
+                  final_bc_term=log[-1]["bc_term"],
                   exploitation_gap=log[-1]["img_reward_per_step"] - final["per_step"])
     (out / "result.json").write_text(json.dumps(result, indent=1))
     print(f"[done] real return {final['ret_mean']:.1f} ± {final['ret_std']:.1f} (dataset {data_ret:.1f}); "
