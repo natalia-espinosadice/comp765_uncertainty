@@ -20,6 +20,7 @@ ENVS = [("halfcheetah", "HalfCheetah"), ("hopper", "Hopper"), ("walker2d", "Walk
 
 d = pd.read_csv("policy_results.raw.csv")
 d["score"] = 100 * d.real_return / d.dataset_return
+d["kept"] = 100 * d.real_reward_per_step / d.img_reward_per_step   # % of the imagined reward actually achieved
 
 # ------------------------------------------------------------------ Fig: return and exploitation gap vs lambda
 PEN = [("epi_norm", "Variance of means (paper's penalty)", BLUE, "o"),
@@ -27,7 +28,7 @@ PEN = [("epi_norm", "Variance of means (paper's penalty)", BLUE, "o"),
        ("pair_norm", "Max pairwise disagreement", AQUA, "^")]
 lams = [1, 3, 10, 30, 100]
 ROWS = [("score", "real return\n(% of dataset policy)"),
-        ("exploitation_gap", "imagined $-$ real\nreward per step")]
+        ("kept", "real reward as % of\nimagined reward")]
 fig, axes = plt.subplots(2, 3, figsize=(7.0, 3.9), constrained_layout=True, sharex=True)
 for c, (env, title) in enumerate(ENVS):
     e = d[d.env == env]
@@ -37,8 +38,12 @@ for c, (env, title) in enumerate(ENVS):
         none = e[e.penalty == "none"][col].mean()
         ax.axhline(paper, color="#191919", lw=1.3, ls="--", zorder=1, label="Paper's setting ($\\lambda$=1, unscaled)")
         ax.axhline(none, color=GRAY, lw=1.1, ls=":", zorder=1, label="No penalty")
-        if col == "score":
-            ax.axhline(0, color="#cccccc", lw=0.8, zorder=0)
+        ax.axhline(0, color="#cccccc", lw=0.8, zorder=0)
+        if col == "kept":
+            ax.axhline(100, color="#2a9d4a", lw=1.0, ls="-", alpha=0.6, zorder=0)
+            ax.text(1.0, 100, "no exploitation ", transform=ax.get_yaxis_transform(), ha="right", va="bottom",
+                    fontsize=6.5, color="#2a7a3a")
+            ax.set_ylim(top=110)
         for i, (pn, lab, colr, mk) in enumerate(PEN):
             g = e[e.penalty == pn].groupby("lam")[col]
             mu, sd = g.mean().reindex(lams), g.std().reindex(lams)
