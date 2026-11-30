@@ -10,6 +10,11 @@ and records, per start, the model's over-prediction (pred - real reward per step
   member  variance of the heads when each head rolls out on its own predictions
   knn     distance of the model's input (state, action) to the nearest dataset (state, action)
   knn_s   same, state only
+  seq4    distance of the last 4 (state, action) pairs, together, to the nearest 4-step stretch of data
+  seq8    same with 8 steps
+  rew_epi variance of the heads' predicted reward (per step)
+  ret_mem variance across heads of the H-step predicted return, each head rolling out on its own
+          predictions (trajectory-level: one number per start)
 All signals are averaged over the H steps and divided by their value on dataset trajectories.
 
 python -m uwm.signal_test --runs $SCRATCH/uwm_policy,$SCRATCH/uwm_policy_bconly --wm-root $SCRATCH/uwm_runs \
@@ -28,9 +33,10 @@ import torch
 
 from .analyze_policies import H, WM
 from .data import load_source, split_episodes
-from .policy import OBS_CLIP, ActorCritic, Imagination, KnnSupport, penalty, terminated
+from .policy import OBS_CLIP, ActorCritic, Imagination, KnnSeq, KnnSupport, penalty, terminated
 
-SIGNALS = ("epi", "pair", "ale", "member", "knn", "knn_s")
+SIGNALS = ("epi", "pair", "ale", "member", "knn", "knn_s", "seq4", "seq8", "rew_epi", "ret_mem")
+PAPER = "epi"
 K = 32
 
 
@@ -40,6 +46,7 @@ class WMS(WM):
         eps = load_source(self.args["train"], None, seed=self.args["seed"])
         tr, _ = split_episodes(eps, self.args["test_frac"], seed=12345)
         self.knn = KnnSupport(tr, self.norm, torch.device("cpu"))
+        self.seq = {k: KnnSeq(tr, self.norm, torch.device("cpu"), k=k) for k in (4, 8)}
         self.ref = None
         self.ref = self.signals(lambda o: None)      # dataset actions -> reference values
 
@@ -55,20 +62,27 @@ class WMS(WM):
         self.model.feedback = "member"
         imm = Imagination(self.model); imm.reset(self.o[:K, :M], self.a[:K, :M - 1])
         self.model.feedback = fb0
-        acts = []
+        buf = {k: KnnSeq.init_buffer(self.o[:K, :M], self.a[:K, :M - 1], k) for k in self.seq}
+        rm = torch.zeros(self.model.E, K)
         for k in range(H):
             o = img.cur
             a = self.a[:K, M - 1 + k] if pol(o) is None else pol(o)
-            acts.append(a)
             mu, ls, rp = img.step(a)
-            self.model.feedback = "member"; mm, _, _ = imm.step(a); self.model.feedback = fb0
+            self.model.feedback = "member"; mm, _, rm_k = imm.step(a); self.model.feedback = fb0
+            rm += rm_k * alive
+            seqv = {}
+            for kk in self.seq:
+                win = torch.cat([buf[kk], torch.cat([o, a], -1)[:, None]], 1)
+                seqv[kk] = self.seq[kk](win); buf[kk] = win[:, 1:]
             vals = dict(epi=penalty("epi", mu, ls), pair=penalty("pair", mu, ls), ale=penalty("ale", mu, ls),
                         member=mm.var(0, unbiased=False).sum(-1),
-                        knn=self.knn(o, a), knn_s=self.knn(o, None))
+                        knn=self.knn(o, a), knn_s=self.knn(o, None), seq4=seqv[4], seq8=seqv[8],
+                        rew_epi=rp.var(0, unbiased=False), ret_mem=torch.zeros(K))
             for s in SIGNALS:
                 out[s] += vals[s] * alive
             pred += self.rs(rp.mean(0)) * alive; n += alive
             alive = alive * (1 - terminated(self.kind, img.cur * o_std + o_mean).float())
+        out["ret_mem"] = rm.var(0, unbiased=False) * n       # trajectory-level; the / n below undoes * n
         res = {s: (out[s] / n).numpy() for s in SIGNALS}
         if self.ref is not None:
             res = {s: res[s] / self.ref[s] for s in SIGNALS}
@@ -104,30 +118,72 @@ def analyse(run: Path, wm: WMS):
     return row
 
 
-def summarize(d: Path):
+def _rank(x):
+    from scipy.stats import rankdata
+    return rankdata(x)
+
+
+def _rho(x, y):
+    rx, ry = _rank(x), _rank(y)
+    return float(np.corrcoef(rx, ry)[0, 1])
+
+
+def summarize(d: Path, n_boot: int = 1000):
+    """Correlation of each signal with the model's over-prediction, with 95% bootstrap intervals
+    (resampling whole policies), and the difference to the paper's signal (same resamples)."""
     import pandas as pd
-    from scipy.stats import spearmanr
     rows = [json.loads(l) for f in sorted(d.glob("*.jsonl")) for l in f.read_text().splitlines() if l]
     rows = [r for r in rows if "error" not in r]
-    df = pd.DataFrame(rows).drop_duplicates("run", keep="last")
-    print(f"{len(df)} policies\n")
-    print("Spearman correlation between signal and the model's over-prediction (pred - real reward/step)")
-    print("  'starts': all (policy, start) pairs;  'policies': per-policy means\n")
+    df = pd.DataFrame(rows).drop_duplicates("run", keep="last").reset_index(drop=True)
+    df["over"] = [float(np.mean(np.array(p) - np.array(q))) for p, q in zip(df.pred, df.real)]
+    for s_ in SIGNALS:
+        df[s_ + "_mean"] = [float(np.mean(x)) for x in df[s_]]
+    print(f"{len(df)} policies, {n_boot} bootstrap resamples of policies\n")
+    rng = np.random.default_rng(0)
     lines = []
     for env, g in df.groupby("env"):
-        over = np.concatenate([np.array(p) - np.array(q) for p, q in zip(g.pred, g.real)])
-        pol_over = np.array([np.mean(np.array(p) - np.array(q)) for p, q in zip(g.pred, g.real)])
-        for s in SIGNALS:
-            v = np.concatenate([np.array(x) for x in g[s]]); pv = np.array([np.mean(x) for x in g[s]])
-            bc = g.iters == 0
-            lines.append(dict(env=env, signal=s, rho_starts=spearmanr(v, over)[0], rho_policies=spearmanr(pv, pol_over)[0],
-                              u_bc_copy=pv[bc.values].mean() if bc.any() else np.nan,
-                              u_trained_median=np.median(pv[~bc.values]),
-                              u_worst10pct=np.mean(pv[pol_over >= np.quantile(pol_over, 0.9)])))
+        g = g.reset_index(drop=True); P = len(g)
+        over_s = [np.array(p) - np.array(q) for p, q in zip(g.pred, g.real)]
+        sig_s = {s_: [np.array(x) for x in g[s_]] for s_ in SIGNALS}
+        pol_over = g.over.values
+        idxs = [rng.integers(0, P, P) for _ in range(n_boot)]
+        def stats(s_, idx):
+            pv = g[s_ + "_mean"].values[idx]
+            vs = np.concatenate([sig_s[s_][i] for i in idx]); os_ = np.concatenate([over_s[i] for i in idx])
+            return _rho(pv, pol_over[idx]), _rho(vs, os_)
+        full = {s_: stats(s_, np.arange(P)) for s_ in SIGNALS}
+        boot = {s_: np.array([stats(s_, i) for i in idxs]) for s_ in SIGNALS}
+        bc = (g.iters == 0).values; knn_tr = (g.penalty == "knn").values
+        worst = pol_over >= np.quantile(pol_over, 0.9)
+        for s_ in SIGNALS:
+            dpol = boot[s_][:, 0] - boot[PAPER][:, 0]; dst = boot[s_][:, 1] - boot[PAPER][:, 1]
+            pv = g[s_ + "_mean"].values
+            lines.append(dict(
+                env=env, signal=s_, n_policies=P,
+                rho_pol=full[s_][0], rho_pol_lo=np.quantile(boot[s_][:, 0], .025), rho_pol_hi=np.quantile(boot[s_][:, 0], .975),
+                rho_start=full[s_][1], rho_start_lo=np.quantile(boot[s_][:, 1], .025), rho_start_hi=np.quantile(boot[s_][:, 1], .975),
+                d_pol_vs_paper=full[s_][0] - full[PAPER][0], d_pol_lo=np.quantile(dpol, .025), d_pol_hi=np.quantile(dpol, .975),
+                p_pol_better=float((dpol > 0).mean()),
+                d_start_vs_paper=full[s_][1] - full[PAPER][1], d_start_lo=np.quantile(dst, .025), d_start_hi=np.quantile(dst, .975),
+                p_start_better=float((dst > 0).mean()),
+                u_bc_copy=pv[bc].mean() if bc.any() else np.nan, u_trained_median=np.median(pv[~bc]),
+                u_worst10pct=pv[worst].mean(), u_knn_trained=pv[knn_tr].mean() if knn_tr.any() else np.nan,
+                over_bc_copy=pol_over[bc].mean() if bc.any() else np.nan, over_worst10pct=pol_over[worst].mean(),
+                over_knn_trained=pol_over[knn_tr].mean() if knn_tr.any() else np.nan))
     out = pd.DataFrame(lines)
-    print(out.round(2).to_string(index=False))
-    out.to_csv("signal_test.csv", index=False); df.drop(columns=["pred", "real", *SIGNALS]).to_csv("signal_runs.csv", index=False)
-    print("\n-> signal_test.csv, signal_runs.csv")
+    pd.set_option("display.width", 250)
+    show = out[["env", "signal", "rho_pol", "rho_pol_lo", "rho_pol_hi", "d_pol_vs_paper", "p_pol_better",
+                "rho_start", "rho_start_lo", "rho_start_hi", "p_start_better",
+                "u_bc_copy", "u_trained_median", "u_knn_trained", "u_worst10pct"]]
+    print("rho = Spearman correlation of the signal with the model's over-prediction (predicted - real reward/step)")
+    print("_pol: per-policy means; _start: every (policy, start) pair; [lo, hi] 95% bootstrap interval;")
+    print("p_better: fraction of resamples where the signal beats the paper's (epi); u_*: signal / its value on data\n")
+    print(show.round(2).to_string(index=False))
+    print("\nover-prediction (reward/step): copy, knn-trained, worst 10%:")
+    print(out.drop_duplicates("env")[["env", "over_bc_copy", "over_knn_trained", "over_worst10pct"]].round(2).to_string(index=False))
+    out.to_csv("signal_test.csv", index=False)
+    df.drop(columns=["pred", "real", *SIGNALS]).to_csv("signal_runs.csv", index=False)
+    print("\n-> signal_test.csv (all columns), signal_runs.csv (one row per policy)")
 
 
 def main(argv=None):

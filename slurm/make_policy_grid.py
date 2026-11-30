@@ -114,3 +114,21 @@ knn_rows = [f"{env}_{wm}_knn_norm_lam{L}_s{s}|{env}_{wm}_s{s}|--penalty knn --la
             for L in [1, 3, 10, 30, 100] for s in [0, 1, 2]]
 Path(__file__).with_name("policy_grid_knn.txt").write_text("\n".join(knn_rows) + "\n")
 print(len(knn_rows), "knn-penalty jobs")
+
+# ---- Multi-step uncertainty: distance of the last 4 (state, action) pairs, together, to the data.
+seq_rows = [f"{env}_{wm}_knn_seq_norm_lam{L}_s{s}|{env}_{wm}_s{s}|--penalty knn_seq --seq-k 4 --lam {L} --seed {s}"
+            for env in ["halfcheetah", "hopper", "walker2d"] for wm in ["shared_none", "independent_none"]
+            for L in [1, 3, 10] for s in [0, 1, 2]]
+Path(__file__).with_name("policy_grid_seq.txt").write_text("\n".join(seq_rows) + "\n")
+print(len(seq_rows), "sequence-penalty jobs")
+
+# ---- ANYmal-style task: same robots, same world models, velocity-tracking reward (see policy.Track).
+TRACK = [("bc_only", "--iters 0 --init-bc --penalty none"), ("none", "--penalty none"),
+         ("epi_raw", "--penalty epi --lam 1 --raw"),
+         ("epi_norm_lam3", "--penalty epi --lam 3"), ("epi_norm_lam10", "--penalty epi --lam 10"),
+         ("knn_norm_lam3", "--penalty knn --lam 3"), ("knn_norm_lam10", "--penalty knn --lam 10")]
+track_rows = [f"{env}_{wm}_track_{tag}_s{s}|{env}_{wm}_s{s}|{extra} --reward track --seed {s}"
+              for env in ["halfcheetah", "hopper", "walker2d"] for wm in ["shared_none", "independent_none"]
+              for s in [0, 1, 2] for tag, extra in TRACK]
+Path(__file__).with_name("policy_grid_track.txt").write_text("\n".join(track_rows) + "\n")
+print(len(track_rows), "velocity-tracking jobs")

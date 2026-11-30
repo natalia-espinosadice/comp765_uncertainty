@@ -41,7 +41,8 @@ from .data import Normalizer, WindowSet, load_source, split_episodes
 from .model import EnsembleWorldModel
 
 OBS_CLIP = 10.0          # normalised-units clamp on imagined states (stops rare blow-ups)
-PENALTIES = ("none", "epi", "ale", "pair", "knn")
+PENALTIES = ("none", "epi", "ale", "pair", "knn", "knn_seq")
+VX = {"halfcheetah": 8, "hopper": 5, "walker2d": 8}   # index of forward velocity in the observation
 
 
 # --------------------------------------------------------------------------- env helpers
@@ -167,6 +168,58 @@ class KnnSupport:
         return torch.cat([torch.cdist(x[i:i + 512], X).min(-1).values for i in range(0, len(x), 512)])
 
 
+class KnnSeq:
+    """Sequence version of KnnSupport: distance of the last k (state, action) pairs, taken together,
+    to the nearest k-step stretch of the training data. Catches familiar steps in an unfamiliar order."""
+
+    def __init__(self, train_eps, norm, dev, k=4, n=4096, seed=0):
+        wins = []
+        for e in train_eps:
+            x = np.concatenate([np.clip(norm.obs(e["obs"][:-1]), -OBS_CLIP, OBS_CLIP), np.clip(e["act"], -1, 1)], 1)
+            if len(x) >= k:
+                wins.append(np.lib.stride_tricks.sliding_window_view(x, k, axis=0).transpose(0, 2, 1).reshape(len(x) - k + 1, -1))
+        w = np.concatenate(wins)
+        perm = np.random.default_rng(seed).permutation(len(w))
+        self.X = torch.as_tensor(w[perm[:n]], dtype=torch.float32, device=dev)
+        self.H = torch.as_tensor(w[perm[n:n + 8192]], dtype=torch.float32, device=dev)
+        self.k = k
+
+    @torch.no_grad()
+    def __call__(self, win):
+        """win [B, k, D+A] -> [B]"""
+        x = win.flatten(1)
+        return torch.cat([torch.cdist(x[i:i + 512], self.X).min(-1).values for i in range(0, len(x), 512)])
+
+    def reference(self):
+        return float(self(self.H.view(len(self.H), self.k, -1)).mean())
+
+    @staticmethod
+    def init_buffer(oh, ah, k):
+        """Last k-1 (state, action) pairs of the dataset history: oh [B, M, D], ah [B, M-1, A]."""
+        M = oh.shape[1]
+        return torch.cat([oh[:, M - k:M - 1], ah[:, M - k:M - 1]], -1)
+
+
+class Track:
+    """ANYmal-style velocity-tracking reward: exp(-((v - v_cmd) / sigma)^2), v = forward velocity of the
+    next state, v_cmd = mean forward velocity in the dataset, sigma = 25% of v_cmd. Over-predicting speed
+    does not pay, unlike the standard 'run as fast as possible' reward."""
+
+    def __init__(self, train_eps, kind):
+        self.i = VX[kind]
+        v = np.concatenate([e["obs"][1:, self.i] for e in train_eps])
+        self.v_cmd = float(v.mean()); self.sigma = max(0.25 * abs(self.v_cmd), 0.1)
+        r = self.np(np.concatenate([e["obs"][1:] for e in train_eps]))
+        self.r_mean, self.r_std = float(r.mean()), float(r.std() + 1e-6)
+        self.data_ret = float(np.mean([self.np(e["obs"][1:]).sum() for e in train_eps]))
+
+    def np(self, obs):
+        return np.exp(-((obs[..., self.i] - self.v_cmd) / self.sigma) ** 2)
+
+    def torch(self, obs):
+        return torch.exp(-((obs[..., self.i] - self.v_cmd) / self.sigma) ** 2)
+
+
 # --------------------------------------------------------------------------- policy
 
 def mlp(i, o, w=256):
@@ -188,7 +241,7 @@ class ActorCritic(nn.Module):
 
 
 @torch.no_grad()
-def evaluate_real(ac, env, norm, dev, episodes, seed):
+def evaluate_real(ac, env, norm, dev, episodes, seed, track=None):
     rets, lens = [], []
     for i in range(episodes):
         o, _ = env.reset(seed=seed * 1000 + i)
@@ -197,7 +250,7 @@ def evaluate_real(ac, env, norm, dev, episodes, seed):
             x = torch.as_tensor(np.clip(norm.obs(o), -OBS_CLIP, OBS_CLIP), dtype=torch.float32, device=dev)
             a = ac.pi(x).clamp(-1, 1).cpu().numpy()
             o, r, term, trunc, _ = env.step(a)
-            R += float(r); T += 1; done = term or trunc
+            R += float(r) if track is None else float(track.np(o)); T += 1; done = term or trunc
         rets.append(R); lens.append(T)
     return dict(ret_mean=float(np.mean(rets)), ret_std=float(np.std(rets)), len_mean=float(np.mean(lens)),
                 rets=rets, per_step=float(np.sum(rets) / np.sum(lens)))
@@ -278,6 +331,9 @@ def main(argv=None):
                    help="imagination feedback: 'mean' (RWM-U: every head is fed the ensemble mean), "
                         "'member' (each head rolls out on its own predictions, so disagreement compounds), "
                         "'model' (whatever the world model was trained with)")
+    p.add_argument("--reward", choices=["env", "track"], default="env",
+                   help="env: the benchmark reward; track: ANYmal-style forward-velocity tracking (see Track)")
+    p.add_argument("--seq-k", type=int, default=4, help="window length of the knn_seq penalty")
     p.add_argument("--seed", type=int, default=0)
     p.add_argument("--out", required=True)
     a = p.parse_args(argv)
@@ -304,6 +360,11 @@ def main(argv=None):
     data_ret = float(np.mean([e["rew"].sum() for e in train_eps]))
     data_len = float(np.mean([len(e["rew"]) for e in train_eps]))
     r_mean = torch.tensor(norm.r_mean, device=dev); r_std = torch.tensor(norm.r_std, device=dev)
+    track = Track(train_eps, kind) if a.reward == "track" else None
+    if track is not None:          # all returns (dataset, real, imagined) are tracking returns from here on
+        data_ret = track.data_ret; r_std = torch.tensor(track.r_std, device=dev)
+        print(f"[policy] tracking reward: v_cmd={track.v_cmd:.2f} sigma={track.sigma:.2f} "
+              f"dataset tracking return={data_ret:.1f}", flush=True)
     o_mean = torch.as_tensor(norm.mean, device=dev); o_std = torch.as_tensor(norm.std, device=dev)
     if a.rollout != "model":
         model.feedback = a.rollout
@@ -311,6 +372,7 @@ def main(argv=None):
     bc, bc_ref = (fit_bc(train_eps, norm, dev, seed=a.seed) if a.bc_coef > 0 else (None, float("nan")))
 
     knn = KnnSupport(train_eps, norm, dev, seed=a.seed) if a.penalty == "knn" else None
+    kseq = KnnSeq(train_eps, norm, dev, k=a.seq_k, seed=a.seed) if a.penalty == "knn_seq" else None
 
     def starts(n):
         o, ac, _ = W.get(rng.integers(0, len(W), n))
@@ -327,6 +389,8 @@ def main(argv=None):
             u_ref[k] = float(penalty(k, mu, ls).mean())
         if a.penalty == "knn":
             u_ref["knn"] = knn.reference()
+        if a.penalty == "knn_seq":
+            u_ref["knn_seq"] = kseq.reference()
     scale = 1.0 if (a.raw or a.penalty == "none") else 1.0 / u_ref[a.penalty]
     lam = 0.0 if a.penalty == "none" else a.lam
     print(f"[policy] env={kind} wm={a.wm} penalty={a.penalty} lam={lam} raw={a.raw} bc={a.bc_coef} "
@@ -366,6 +430,7 @@ def main(argv=None):
         with torch.no_grad():
             oh, ah, _ = starts(B)
             img.reset(oh, ah)
+            buf = KnnSeq.init_buffer(oh, ah, a.seq_k) if kseq is not None else None
             o = img.cur.clamp(-OBS_CLIP, OBS_CLIP)
             alive = torch.ones(B, device=dev)
             for t in range(H):
@@ -373,9 +438,14 @@ def main(argv=None):
                 obs_b[t], act_b[t], logp_b[t] = o, act, d.log_prob(act).sum(-1)
                 val_b[t] = ac.value(o); alive_b[t] = alive
                 mu, ls, r = img.step(act.clamp(-1, 1))
-                r_real = r.mean(0) * r_std + r_mean
+                r_real = r.mean(0) * r_std + r_mean if track is None else track.torch(img.cur * o_std + o_mean)
                 ab = act.clamp(-1, 1)
-                u = knn(o, ab) if a.penalty == "knn" else penalty(a.penalty, mu, ls)
+                if a.penalty == "knn":
+                    u = knn(o, ab)
+                elif a.penalty == "knn_seq":
+                    win = torch.cat([buf, torch.cat([o, ab], -1)[:, None]], 1); u = kseq(win); buf = win[:, 1:]
+                else:
+                    u = penalty(a.penalty, mu, ls)
                 d_bc = bc.dist2(o, ab) / bc_ref if bc is not None else torch.zeros_like(u)
                 rew_b[t] = (r_real / r_std - lam * scale * u - a.bc_coef * d_bc) * alive
                 bc_sum += float((d_bc * alive).sum())
@@ -433,7 +503,7 @@ def main(argv=None):
                    sec=time.time() - t0)
         if it % a.eval_every == 0 or it == n_it:
             ev = evaluate_real(ac, env, norm, dev, a.final_episodes if it == n_it else a.eval_episodes,
-                               seed=10_000 + it)
+                               seed=10_000 + it, track=track)
             row.update(real_return=ev["ret_mean"], real_len=ev["len_mean"], real_reward_per_step=ev["per_step"])
             evals.append(dict(it=it, **ev))
         log.append(row)
