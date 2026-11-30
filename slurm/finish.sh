@@ -11,7 +11,7 @@ done
 for g in knn h100 member seq reset; do
   [ -d $SCRATCH/uwm_ana_$g ] && python -m uwm.analyze_policies --summarize $SCRATCH/uwm_ana_$g --csv analysis_$g.csv
 done
-[ -d $SCRATCH/uwm_signal2 ] && python -m uwm.signal_test --summarize $SCRATCH/uwm_signal2 > signal_test.txt && cat signal_test.txt
+[ -d $SCRATCH/uwm_signal2 ] && [ ! -s signal_test.txt ] && python -m uwm.signal_test --summarize $SCRATCH/uwm_signal2 > signal_test.txt && cat signal_test.txt
 [ -f start_check.csv ] && python -c "import pandas as pd;print(pd.read_csv('start_check.csv').groupby(['env','start'])[['pred_per_step','real_per_step','abs_err_per_step','first10_abs_err','u_epi']].mean().round(3))"
 echo "runs finished per batch:"; for g in seq track reset; do echo " $g $(ls $SCRATCH/uwm_policy_$g/*/result.json 2>/dev/null | wc -l)"; done
 git add -f results_*.csv analysis_*.csv signal_test.csv signal_runs.csv signal_test.txt start_check.csv 2>/dev/null
