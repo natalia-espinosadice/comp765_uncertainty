@@ -146,15 +146,37 @@ def analyse(run: Path, wm: WM):
                replay_u_rel=float(np.mean(uu)) / wm.u_data if uu else np.nan)
 
     # real env from mid-episode dataset states
-    ds = []
+    ds, dl = [], []
     for i in range(6):
         env.reset(seed=i); o = wm.set_state(wm.raw_start(i)); R, T = 0.0, 0
         for t in range(200):
             o, rw, term, _, _ = env.step(act(o)); R += rw; T += 1
             if term:
                 break
-        ds.append(R / T)
-    out.update(data_start_real_per_step=float(np.mean(ds)))
+        ds.append(R / T); dl.append(T)
+    out.update(data_start_real_per_step=float(np.mean(ds)), data_start_len=float(np.mean(dl)))
+
+    # PAIRED: same 32 dataset start states, same policy, same 50 steps -- in the model vs in reality
+    K = 32
+    img = Imagination(wm.model); img.reset(wm.o[:K, :M], wm.a[:K, :M - 1])
+    o_std = torch.as_tensor(wm.norm.std); o_mean = torch.as_tensor(wm.norm.mean)
+    alive = torch.ones(K); prew = torch.zeros(K); pfall = torch.zeros(K); pu = torch.zeros(K)
+    for k in range(H):
+        mu, _, rp = img.step(ac.pi(img.cur).clamp(-1, 1))
+        prew += wm.rs(rp.mean(0)) * alive; pu += mu.var(0, unbiased=False).sum(-1) * alive
+        term = terminated(kind, img.cur * o_std + o_mean).float() * alive
+        pfall += term; alive = alive * (1 - term)
+    rrew, rfall = [], []
+    for i in range(K):
+        env.reset(seed=i); o = wm.set_state(wm.raw_start(i)); R, fell = 0.0, 0
+        for k in range(H):
+            o, rw, term, _, _ = env.step(act(o)); R += rw
+            if term:
+                fell = 1; break
+        rrew.append(R / H); rfall.append(fell)
+    out.update(paired_pred=float(prew.mean()) / H, paired_real=float(np.mean(rrew)),
+               paired_model_fall=float(pfall.mean()), paired_real_fall=float(np.mean(rfall)),
+               paired_u_rel=float(pu.mean()) / H / wm.u_data)
 
     # the policy acting inside the model from dataset starts, as in training
     img = Imagination(wm.model); img.reset(wm.o[:, :M], wm.a[:, :M - 1])
@@ -182,6 +204,7 @@ def main(argv=None):
     p.add_argument("--runs"); p.add_argument("--wm-root"); p.add_argument("--out")
     p.add_argument("--chunk", type=int, default=0); p.add_argument("--nchunks", type=int, default=1)
     p.add_argument("--filter", default="")
+    p.add_argument("--no-sens", action="store_true")
     p.add_argument("--summarize"); p.add_argument("--csv", default="analysis.csv")
     a = p.parse_args(argv)
     if a.summarize:
