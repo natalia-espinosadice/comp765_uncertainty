@@ -41,7 +41,7 @@ from .data import Normalizer, WindowSet, load_source, split_episodes
 from .model import EnsembleWorldModel
 
 OBS_CLIP = 10.0          # normalised-units clamp on imagined states (stops rare blow-ups)
-PENALTIES = ("none", "epi", "ale", "pair")
+PENALTIES = ("none", "epi", "ale", "pair", "knn")
 
 
 # --------------------------------------------------------------------------- env helpers
@@ -141,6 +141,30 @@ def penalty(kind: str, mu: torch.Tensor, ls: torch.Tensor) -> torch.Tensor:
         m = mu.transpose(0, 1)                               # [B, E, D]
         return torch.cdist(m, m).flatten(1).max(-1).values
     raise ValueError(kind)
+
+
+class KnnSupport:
+    """Distance-aware epistemic signal: distance of the model's input (state, action) to the nearest
+    (state, action) in the training data, in normalised units. A fixed random subsample keeps it cheap."""
+
+    def __init__(self, train_eps, norm, dev, n=20000, seed=0):
+        o = np.concatenate([np.clip(norm.obs(e["obs"][:-1]), -OBS_CLIP, OBS_CLIP) for e in train_eps])
+        a = np.clip(np.concatenate([e["act"] for e in train_eps]), -1, 1)
+        perm = np.random.default_rng(seed).permutation(len(o))
+        j, h = perm[:min(n, len(o) // 2)], perm[min(n, len(o) // 2):][:8192]       # h: held out, never in X
+        self.X = torch.as_tensor(np.concatenate([o[j], a[j]], 1), dtype=torch.float32, device=dev)
+        self.H = torch.as_tensor(np.concatenate([o[h], a[h]], 1), dtype=torch.float32, device=dev)
+        self.D = o.shape[1]
+
+    def reference(self):
+        """Mean distance of held-out dataset (state, action) pairs: the value 'on data'."""
+        return float(self(self.H[:, :self.D], self.H[:, self.D:]).mean())
+
+    @torch.no_grad()
+    def __call__(self, o, a=None):
+        x = o if a is None else torch.cat([o, a], -1)
+        X = self.X[:, :self.D] if a is None else self.X
+        return torch.cat([torch.cdist(x[i:i + 512], X).min(-1).values for i in range(0, len(x), 512)])
 
 
 # --------------------------------------------------------------------------- policy
@@ -286,6 +310,8 @@ def main(argv=None):
     img = Imagination(model)
     bc, bc_ref = (fit_bc(train_eps, norm, dev, seed=a.seed) if a.bc_coef > 0 else (None, float("nan")))
 
+    knn = KnnSupport(train_eps, norm, dev, seed=a.seed) if a.penalty == "knn" else None
+
     def starts(n):
         o, ac, _ = W.get(rng.integers(0, len(W), n))
         return torch.from_numpy(o[:, :M]).to(dev), torch.from_numpy(ac[:, :M - 1]).to(dev), \
@@ -297,8 +323,10 @@ def main(argv=None):
         oh, ah, a_data = starts(8192)
         img.reset(oh, ah)
         mu, ls, _ = img.step(a_data)
-        for k in PENALTIES[1:]:
+        for k in PENALTIES[1:4]:
             u_ref[k] = float(penalty(k, mu, ls).mean())
+        if a.penalty == "knn":
+            u_ref["knn"] = knn.reference()
     scale = 1.0 if (a.raw or a.penalty == "none") else 1.0 / u_ref[a.penalty]
     lam = 0.0 if a.penalty == "none" else a.lam
     print(f"[policy] env={kind} wm={a.wm} penalty={a.penalty} lam={lam} raw={a.raw} bc={a.bc_coef} "
@@ -346,8 +374,8 @@ def main(argv=None):
                 val_b[t] = ac.value(o); alive_b[t] = alive
                 mu, ls, r = img.step(act.clamp(-1, 1))
                 r_real = r.mean(0) * r_std + r_mean
-                u = penalty(a.penalty, mu, ls)
                 ab = act.clamp(-1, 1)
+                u = knn(o, ab) if a.penalty == "knn" else penalty(a.penalty, mu, ls)
                 d_bc = bc.dist2(o, ab) / bc_ref if bc is not None else torch.zeros_like(u)
                 rew_b[t] = (r_real / r_std - lam * scale * u - a.bc_coef * d_bc) * alive
                 bc_sum += float((d_bc * alive).sum())

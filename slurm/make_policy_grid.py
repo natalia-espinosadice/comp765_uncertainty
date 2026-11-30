@@ -106,3 +106,11 @@ Path(__file__).with_name("policy_grid_anchor.txt").write_text("\n".join(anchor) 
 print(len(anchor), "anchored-fix jobs")
 Path(__file__).with_name("policy_grid.txt").write_text("\n".join(rows) + "\n")
 print(len(rows), "jobs")
+
+# ---- Distance-aware uncertainty fix: penalise the distance of the model's input (state, action) to the
+# nearest dataset (state, action), instead of the heads' disagreement. Same settings as the paper-penalty grid.
+knn_rows = [f"{env}_{wm}_knn_norm_lam{L}_s{s}|{env}_{wm}_s{s}|--penalty knn --lam {L} --seed {s}"
+            for env in ["halfcheetah", "hopper", "walker2d"] for wm in ["shared_none", "independent_none"]
+            for L in [1, 3, 10, 30, 100] for s in [0, 1, 2]]
+Path(__file__).with_name("policy_grid_knn.txt").write_text("\n".join(knn_rows) + "\n")
+print(len(knn_rows), "knn-penalty jobs")

@@ -190,7 +190,7 @@ def analyse(run: Path, wm: WM):
         mu, ls, rp = img.step(a)
         r_real = wm.rs(rp.mean(0))
         prs += float((r_real * alive).sum()); rterms += float((r_real / wm.norm.r_std * alive).sum())
-        pens += float((lam * scale * penalty(pa["penalty"], mu, ls) * alive).sum())
+        pens += float((lam * scale * penalty(pa["penalty"], mu, ls) * alive).sum()) if pa["penalty"] != "knn" else 0.0
         us += float((mu.var(0, unbiased=False).sum(-1) * alive).sum())
         satsi += float(((a_raw.abs() > 0.99).float().mean(-1) * alive).sum()); n += float(alive.sum())
         alive = alive * (1 - terminated(kind, img.cur * o_std + o_mean).float())
