@@ -128,7 +128,7 @@ def _rho(x, y):
     return float(np.corrcoef(rx, ry)[0, 1])
 
 
-def summarize(d: Path, n_boot: int = 1000):
+def summarize(d: Path, n_boot: int = 1000, prefix: str = "signal"):
     """Correlation of each signal with the model's over-prediction, with 95% bootstrap intervals
     (resampling whole policies), and the difference to the paper's signal (same resamples)."""
     import pandas as pd
@@ -181,19 +181,19 @@ def summarize(d: Path, n_boot: int = 1000):
     print(show.round(2).to_string(index=False))
     print("\nover-prediction (reward/step): copy, knn-trained, worst 10%:")
     print(out.drop_duplicates("env")[["env", "over_bc_copy", "over_knn_trained", "over_worst10pct"]].round(2).to_string(index=False))
-    out.to_csv("signal_test.csv", index=False)
-    df.drop(columns=["pred", "real", *SIGNALS]).to_csv("signal_runs.csv", index=False)
-    print("\n-> signal_test.csv (all columns), signal_runs.csv (one row per policy)")
+    out.to_csv(f"{prefix}_test.csv", index=False)
+    df.drop(columns=["pred", "real", *SIGNALS]).to_csv(f"{prefix}_runs.csv", index=False)
+    print(f"\n-> {prefix}_test.csv (all columns), {prefix}_runs.csv (one row per policy)")
 
 
 def main(argv=None):
     p = argparse.ArgumentParser()
     p.add_argument("--runs"); p.add_argument("--wm-root"); p.add_argument("--out")
     p.add_argument("--chunk", type=int, default=0); p.add_argument("--nchunks", type=int, default=1)
-    p.add_argument("--filter", default=""); p.add_argument("--summarize")
+    p.add_argument("--filter", default=""); p.add_argument("--summarize"); p.add_argument("--prefix", default="signal")
     a = p.parse_args(argv)
     if a.summarize:
-        return summarize(Path(a.summarize))
+        return summarize(Path(a.summarize), prefix=a.prefix)
     runs = [d for root in a.runs.split(",") for d in Path(root).iterdir()
             if (d / "result.json").exists() and (d / "policy.pt").exists() and re.search(a.filter, d.name)]
     runs = sorted(runs, key=lambda d: (json.loads((d / "result.json").read_text())["args"]["wm"], d.name))
