@@ -183,3 +183,11 @@ sync_rows = [f"{env}_shared_none_{fb}_epi_norm_lam{t}_s{s}|{env}_shared_none_s{s
              for fb in ["sync5", "sync10", "member"] for t, L in SYNC_LAMS]
 Path(__file__).with_name("policy_grid_sync2.txt").write_text("\n".join(sync_rows) + "\n")
 print(len(sync_rows), "re-synced rollout policy jobs (policy_grid_sync2.txt)")
+
+# ---- Fair comparison across rollout modes: penalty normalised per rollout step by its value on recorded
+# data at the same step (--step-ref), so the same lambda means the same strength in every mode.
+step_rows = [f"{env}_shared_none_stepref_{fb}_epi_norm_lam{L}_s{s}|{env}_shared_none_s{s}|--penalty epi --lam {L} --step-ref --rollout {fb} --seed {s}"
+             for env in ["halfcheetah", "hopper", "walker2d"] for s in [0, 1, 2]
+             for fb in ["mean", "sync10", "sync25", "member"] for L in [1, 3, 10, 30]]
+Path(__file__).with_name("policy_grid_stepref.txt").write_text("\n".join(step_rows) + "\n")
+print(len(step_rows), "step-normalised penalty jobs (policy_grid_stepref.txt)")

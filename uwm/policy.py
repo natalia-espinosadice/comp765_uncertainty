@@ -340,6 +340,8 @@ def main(argv=None):
     p.add_argument("--reward", choices=["env", "track"], default="env",
                    help="env: the benchmark reward; track: ANYmal-style forward-velocity tracking (see Track)")
     p.add_argument("--seq-k", type=int, default=4, help="window length of the knn_seq penalty")
+    p.add_argument("--step-ref", action="store_true",
+                   help="normalise the penalty per rollout step by its value on recorded data at that step")
     p.add_argument("--reset-frac", type=float, default=0.0,
                    help="fraction of imagined rollouts started from episode-initial states (see starts())")
     p.add_argument("--seed", type=int, default=0)
@@ -410,6 +412,25 @@ def main(argv=None):
         if a.penalty == "knn_seq":
             u_ref["knn_seq"] = kseq.reference()
     scale = 1.0 if (a.raw or a.penalty == "none") else 1.0 / u_ref[a.penalty]
+    # --step-ref: divide u at rollout step t by the mean u at the SAME step t when the recorded actions are
+    # replayed through the model in the same rollout mode, so the penalty means "more uncertain than the
+    # model normally is this far into a rollout" (removes growth that every rollout shares).
+    scale_t = None
+    if a.step_ref and a.penalty in ("epi", "ale", "pair") and not a.raw:
+        H = a.horizon
+        rs = np.random.default_rng(a.seed + 7)
+        long_eps = [e for e in train_eps if len(e["act"]) >= M + H + 1]
+        oo, aa = [], []
+        for _ in range(2048):
+            e = long_eps[rs.integers(len(long_eps))]; st = rs.integers(0, len(e["act"]) - (M + H) + 1)
+            oo.append(np.clip(norm.obs(e["obs"][st:st + M]), -OBS_CLIP, OBS_CLIP)); aa.append(np.clip(e["act"][st:st + M - 1 + H], -1, 1))
+        oo = torch.as_tensor(np.stack(oo), dtype=torch.float32, device=dev); aa = torch.as_tensor(np.stack(aa), dtype=torch.float32, device=dev)
+        with torch.no_grad():
+            img.reset(oo, aa[:, :M - 1]); ref = []
+            for t in range(H):
+                mu, ls, _ = img.step(aa[:, M - 1 + t]); ref.append(float(penalty(a.penalty, mu, ls).mean()))
+        scale_t = torch.tensor([1.0 / max(v, 1e-8) for v in ref], device=dev)
+        print(f"[policy] step-ref: u_ref step 1 / {H//2} / {H} = {ref[0]:.3g} / {ref[H//2-1]:.3g} / {ref[-1]:.3g}", flush=True)
     lam = 0.0 if a.penalty == "none" else a.lam
     print(f"[policy] env={kind} wm={a.wm} penalty={a.penalty} lam={lam} raw={a.raw} bc={a.bc_coef} "
           f"bc_ref={bc_ref:.2f} u_ref={u_ref} "
@@ -465,7 +486,8 @@ def main(argv=None):
                 else:
                     u = penalty(a.penalty, mu, ls)
                 d_bc = bc.dist2(o, ab) / bc_ref if bc is not None else torch.zeros_like(u)
-                rew_b[t] = (r_real / r_std - lam * scale * u - a.bc_coef * d_bc) * alive
+                sc = scale if scale_t is None else scale_t[t]
+                rew_b[t] = (r_real / r_std - lam * sc * u - a.bc_coef * d_bc) * alive
                 bc_sum += float((d_bc * alive).sum())
                 rterm += float((r_real / r_std * alive).sum())
                 pterm += float((lam * scale * u * alive).sum())
