@@ -176,8 +176,7 @@ print(len(pad_wm), "padded world models;", len(pad_rows), "padded policy jobs")
 
 # ---- In-between rollouts: each head rolls out on its own predictions, re-synced to the ensemble mean every
 # K steps (K=1 is the paper; 'member' never re-syncs). Same 50-step setup as the main sweep, shared trunk.
-SYNC = [("epi_raw", "--penalty epi --lam 1 --raw"), ("epi_norm_lam3", "--penalty epi --lam 3"),
-        ("epi_norm_lam10", "--penalty epi --lam 10")]
+SYNC = [(f"epi_norm_lam{L}", f"--penalty epi --lam {L}") for L in [1, 3, 10, 30]]   # best lambda picked per robot
 sync_rows = [f"{env}_shared_none_{fb}_{tag}_s{s}|{env}_shared_none_s{s}|{extra} --rollout {fb} --seed {s}"
              for env in ["halfcheetah", "hopper", "walker2d"] for s in [0, 1, 2]
              for fb in ["sync5", "sync10", "sync25", "member"] for tag, extra in SYNC]
