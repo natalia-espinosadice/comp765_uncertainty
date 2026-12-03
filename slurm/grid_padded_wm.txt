@@ -1,0 +1,9 @@
+halfcheetah_padded_shared_none_s0|minari:mujoco/halfcheetah/medium-v0|--trunk shared --bootstrap none --pad-starts --seed 0
+halfcheetah_padded_shared_none_s1|minari:mujoco/halfcheetah/medium-v0|--trunk shared --bootstrap none --pad-starts --seed 1
+halfcheetah_padded_shared_none_s2|minari:mujoco/halfcheetah/medium-v0|--trunk shared --bootstrap none --pad-starts --seed 2
+hopper_padded_shared_none_s0|minari:mujoco/hopper/medium-v0|--trunk shared --bootstrap none --pad-starts --seed 0
+hopper_padded_shared_none_s1|minari:mujoco/hopper/medium-v0|--trunk shared --bootstrap none --pad-starts --seed 1
+hopper_padded_shared_none_s2|minari:mujoco/hopper/medium-v0|--trunk shared --bootstrap none --pad-starts --seed 2
+walker2d_padded_shared_none_s0|minari:mujoco/walker2d/medium-v0|--trunk shared --bootstrap none --pad-starts --seed 0
+walker2d_padded_shared_none_s1|minari:mujoco/walker2d/medium-v0|--trunk shared --bootstrap none --pad-starts --seed 1
+walker2d_padded_shared_none_s2|minari:mujoco/walker2d/medium-v0|--trunk shared --bootstrap none --pad-starts --seed 2

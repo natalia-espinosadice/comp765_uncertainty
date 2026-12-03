@@ -69,6 +69,19 @@ def load_source(spec: str, max_episodes: int | None = None, seed: int = 0) -> li
     raise ValueError(spec)
 
 
+def pad_starts(eps: list[dict], hist: int) -> list[dict]:
+    """Prepend hist-1 copies of the first state (zero actions, zero reward) to every episode, i.e. 'standing
+    still before t=0'. Windows then also cover the first hist-1 steps of each episode, so the model learns to
+    predict from an episode's start. Padded steps are only ever history, never prediction targets."""
+    out = []
+    for e in eps:
+        k = hist - 1
+        out.append(dict(obs=np.concatenate([np.repeat(e["obs"][:1], k, 0), e["obs"]]),
+                        act=np.concatenate([np.zeros((k, e["act"].shape[1]), e["act"].dtype), e["act"]]),
+                        rew=np.concatenate([np.zeros(k, e["rew"].dtype), e["rew"]])))
+    return out
+
+
 def split_episodes(eps: list[dict], test_frac: float, seed: int) -> tuple[list[dict], list[dict]]:
     """Split by episode (never by window) so test windows are unseen trajectories."""
     idx = np.random.default_rng(seed).permutation(len(eps))

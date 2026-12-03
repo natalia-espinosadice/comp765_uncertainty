@@ -12,4 +12,4 @@ source ${UWM_VENV:-$HOME/venvs/uwm-cu126}/bin/activate
 export MINARI_DATASETS_PATH=$SCRATCH/minari
 export OMP_NUM_THREADS=4
 cd "$SLURM_SUBMIT_DIR"
-python -m uwm.start_check --wm-root $SCRATCH/uwm_runs --out start_check.csv
+python -m uwm.start_check --wm-root $SCRATCH/uwm_runs --filter ${SC_FILTER:-_none_s} --out ${SC_OUT:-start_check.csv}

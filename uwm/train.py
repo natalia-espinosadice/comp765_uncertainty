@@ -14,7 +14,7 @@ from pathlib import Path
 import numpy as np
 import torch
 
-from .data import Normalizer, WindowSet, load_source, split_episodes
+from .data import Normalizer, WindowSet, load_source, pad_starts, split_episodes
 from .model import EnsembleWorldModel
 
 
@@ -40,6 +40,8 @@ def main(argv=None):
     p.add_argument("--lr", type=float, default=3e-4)
     p.add_argument("--wd", type=float, default=1e-5)
     p.add_argument("--reward-weight", type=float, default=1.0)
+    p.add_argument("--pad-starts", action="store_true",
+                   help="also train on episode starts, history padded with the first state (see data.pad_starts)")
     p.add_argument("--seed", type=int, default=0)
     p.add_argument("--log-every", type=int, default=500)
     p.add_argument("--out", required=True)
@@ -52,7 +54,9 @@ def main(argv=None):
     eps = load_source(a.train, a.max_episodes, seed=a.seed)
     # the episode split uses a fixed seed so every run of the grid sees the same held-out episodes
     train_eps, test_eps = split_episodes(eps, a.test_frac, seed=12345)
-    norm = Normalizer(train_eps)
+    norm = Normalizer(train_eps)                    # statistics of the real data, before any padding
+    if a.pad_starts:
+        train_eps, test_eps = pad_starts(train_eps, a.hist), pad_starts(test_eps, a.hist)
     W = WindowSet(train_eps, norm, a.hist, a.horizon)
     Wval = WindowSet(test_eps, norm, a.hist, a.horizon, stride=50)
     D, A = train_eps[0]["obs"].shape[1], train_eps[0]["act"].shape[1]

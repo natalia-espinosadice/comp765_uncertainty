@@ -160,3 +160,16 @@ mixed_rows = [f"{env}_shared_none_mixed_{tag}_s{s}|{env}_mixed_shared_none_s{s}|
               for env in ["halfcheetah", "hopper", "walker2d"] for s in [0, 1, 2] for tag, extra in MIXED]
 Path(__file__).with_name("policy_grid_mixed.txt").write_text("\n".join(mixed_rows) + "\n")
 print(len(mixed_wm), "mixed-data world models;", len(mixed_rows), "mixed-data policy jobs")
+
+# ---- Episode starts: world models also trained on each episode's first 31 steps (history padded with the
+# first state), and 25% of imagined rollouts started from an episode's first state.
+pad_wm = [f"{env}_padded_shared_none_s{s}|minari:mujoco/{env}/medium-v0|--trunk shared --bootstrap none --pad-starts --seed {s}"
+          for env in ["halfcheetah", "hopper", "walker2d"] for s in [0, 1, 2]]
+Path(__file__).with_name("grid_padded_wm.txt").write_text("\n".join(pad_wm) + "\n")
+PADDED = [("none", "--penalty none"), ("epi_raw", "--penalty epi --lam 1 --raw"),
+          ("epi_norm_lam3", "--penalty epi --lam 3"), ("epi_norm_lam10", "--penalty epi --lam 10"),
+          ("knn_norm_lam3", "--penalty knn --lam 3")]
+pad_rows = [f"{env}_shared_none_padded_{tag}_s{s}|{env}_padded_shared_none_s{s}|{extra} --reset-frac 0.25 --seed {s}"
+            for env in ["halfcheetah", "hopper", "walker2d"] for s in [0, 1, 2] for tag, extra in PADDED]
+Path(__file__).with_name("policy_grid_padded.txt").write_text("\n".join(pad_rows) + "\n")
+print(len(pad_wm), "padded world models;", len(pad_rows), "padded policy jobs")
