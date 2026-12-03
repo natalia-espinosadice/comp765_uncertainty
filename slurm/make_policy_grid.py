@@ -225,3 +225,9 @@ rpol = [f"{env}_shared_none_replay_{tag}_s{w}|{env}_replay_shared_none_s{w}|{ext
         for env in ENVS3 for w in [0, 1, 2] for tag, extra in REPLAY]
 Path(__file__).with_name("policy_grid_replay.txt").write_text("\n".join(rpol) + "\n")
 print(len(conf), "confirm;", len(rew), "reward-penalty;", len(rwm), "replay world models;", len(rpol), "replay policies")
+
+# ---- Longer imagined rollouts so training sees later falls: re-sync every 10 steps, step-matched penalty.
+longr = [f"{env}_shared_none_long_h{Hh}_lam10_s{w}|{env}_shared_none_s{w}|--penalty epi --lam 10 --step-ref --rollout sync10 --horizon {Hh} --seed {w}"
+         for env in ENVS3 for w in [0, 1, 2] for Hh in [100, 200, 300]]
+Path(__file__).with_name("policy_grid_long.txt").write_text("\n".join(longr) + "\n")
+print(len(longr), "long-rollout jobs")
