@@ -175,10 +175,11 @@ Path(__file__).with_name("policy_grid_padded.txt").write_text("\n".join(pad_rows
 print(len(pad_wm), "padded world models;", len(pad_rows), "padded policy jobs")
 
 # ---- In-between rollouts: each head rolls out on its own predictions, re-synced to the ensemble mean every
-# K steps (K=1 is the paper; 'member' never re-syncs). Same 50-step setup as the main sweep, shared trunk.
-SYNC = [(f"epi_norm_lam{L}", f"--penalty epi --lam {L}") for L in [1, 3, 10, 30]]   # best lambda picked per robot
-sync_rows = [f"{env}_shared_none_{fb}_{tag}_s{s}|{env}_shared_none_s{s}|{extra} --rollout {fb} --seed {s}"
+# K steps ('member' never re-syncs). 50-step setup, shared trunk. Lambda swept incl. small values, because
+# per-head disagreement is much larger than the paper's, so the best lambda is smaller.
+SYNC_LAMS = [("0p1", 0.1), ("0p3", 0.3), ("1", 1), ("3", 3), ("10", 10)]
+sync_rows = [f"{env}_shared_none_{fb}_epi_norm_lam{t}_s{s}|{env}_shared_none_s{s}|--penalty epi --lam {L} --rollout {fb} --seed {s}"
              for env in ["halfcheetah", "hopper", "walker2d"] for s in [0, 1, 2]
-             for fb in ["sync5", "sync10", "sync25", "member"] for tag, extra in SYNC]
-Path(__file__).with_name("policy_grid_sync.txt").write_text("\n".join(sync_rows) + "\n")
-print(len(sync_rows), "re-synced rollout policy jobs")
+             for fb in ["sync5", "sync10", "member"] for t, L in SYNC_LAMS]
+Path(__file__).with_name("policy_grid_sync2.txt").write_text("\n".join(sync_rows) + "\n")
+print(len(sync_rows), "re-synced rollout policy jobs (policy_grid_sync2.txt)")
