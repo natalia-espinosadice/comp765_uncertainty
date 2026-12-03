@@ -173,3 +173,13 @@ pad_rows = [f"{env}_shared_none_padded_{tag}_s{s}|{env}_padded_shared_none_s{s}|
             for env in ["halfcheetah", "hopper", "walker2d"] for s in [0, 1, 2] for tag, extra in PADDED]
 Path(__file__).with_name("policy_grid_padded.txt").write_text("\n".join(pad_rows) + "\n")
 print(len(pad_wm), "padded world models;", len(pad_rows), "padded policy jobs")
+
+# ---- In-between rollouts: each head rolls out on its own predictions, re-synced to the ensemble mean every
+# K steps (K=1 is the paper; 'member' never re-syncs). Same 50-step setup as the main sweep, shared trunk.
+SYNC = [("epi_raw", "--penalty epi --lam 1 --raw"), ("epi_norm_lam3", "--penalty epi --lam 3"),
+        ("epi_norm_lam10", "--penalty epi --lam 10")]
+sync_rows = [f"{env}_shared_none_{fb}_{tag}_s{s}|{env}_shared_none_s{s}|{extra} --rollout {fb} --seed {s}"
+             for env in ["halfcheetah", "hopper", "walker2d"] for s in [0, 1, 2]
+             for fb in ["sync5", "sync10", "sync25", "member"] for tag, extra in SYNC]
+Path(__file__).with_name("policy_grid_sync.txt").write_text("\n".join(sync_rows) + "\n")
+print(len(sync_rows), "re-synced rollout policy jobs")

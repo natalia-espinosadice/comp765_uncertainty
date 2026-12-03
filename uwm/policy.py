@@ -106,11 +106,14 @@ class Imagination:
         self.h = hs
         self.cur = obs_hist[:, -1]
         self.cur_m = [self.cur] * self.E
+        self.t = 0
 
     @torch.no_grad()
     def step(self, a: torch.Tensor):
         """a [B, A] -> mu, logstd [E, B, D], r [E, B] (normalised units)."""
-        mean_fb = self.m.feedback == "mean"
+        fb = self.m.feedback
+        mean_fb = fb == "mean"
+        sync = int(fb[4:]) if fb.startswith("sync") else 0      # own predictions, re-synced to the mean every K steps
         mus, lss, rs = [], [], []
         if self.single:
             z, self.h[0] = self.m.trunks[0](torch.cat([self.cur, a], -1).unsqueeze(1), self.h[0])
@@ -127,6 +130,9 @@ class Imagination:
         mu, ls, r = torch.stack(mus), torch.stack(lss), torch.stack(rs)
         self.cur = mu.mean(0).clamp(-OBS_CLIP, OBS_CLIP)
         self.cur_m = list(mu.clamp(-OBS_CLIP, OBS_CLIP))
+        self.t += 1
+        if sync and self.t % sync == 0:
+            self.cur_m = [self.cur] * self.E
         return mu, ls, r
 
 
@@ -327,7 +333,7 @@ def main(argv=None):
                    help="first N iterations update only the value function (keeps a BC-initialised actor intact)")
     p.add_argument("--bc-loss-coef", type=float, default=0.0,
                    help="weight of a TD3+BC-style behaviour-cloning loss added to the PPO actor loss")
-    p.add_argument("--rollout", choices=["model", "mean", "member"], default="model",
+    p.add_argument("--rollout", default="model",   # model | mean | member | syncK
                    help="imagination feedback: 'mean' (RWM-U: every head is fed the ensemble mean), "
                         "'member' (each head rolls out on its own predictions, so disagreement compounds), "
                         "'model' (whatever the world model was trained with)")

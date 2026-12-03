@@ -99,7 +99,7 @@ def main(argv=None):
     p.add_argument("--horizon", type=int, default=100)
     p.add_argument("--stride", type=int, default=25)
     p.add_argument("--max-windows", type=int, default=4000)
-    p.add_argument("--feedback", choices=["mean", "member"], default=None,
+    p.add_argument("--feedback", default=None,  # mean | member | syncK
                    help="override the rollout feedback used at training time")
     a = p.parse_args(argv)
 

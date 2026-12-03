@@ -63,6 +63,9 @@ class EnsembleWorldModel(nn.Module):
         Returns mu, logstd [E, B, horizon, D] for o_M..o_{M+horizon-1}, and r [E, B, horizon].
         """
         feedback = feedback or self.feedback
+        sync = int(feedback[4:]) if feedback.startswith("sync") else 0   # 'syncK': own predictions, re-synced to the mean every K steps
+        if sync:
+            feedback = "member"
         B, M, D = obs_hist.shape
         x_hist = torch.cat([obs_hist, act[:, :M]], -1)
 
@@ -91,6 +94,8 @@ class EnsembleWorldModel(nn.Module):
             mu = torch.stack(step_mu)                # [E, B, D]
             mus.append(mu); lss.append(torch.stack(step_ls)); rs.append(torch.stack(step_r))
             prev, prev_m = mu.mean(0), list(mu)
+            if sync and (k + 1) % sync == 0:
+                prev_m = [prev] * self.E
         return torch.stack(mus, 2), torch.stack(lss, 2), torch.stack(rs, 2)
 
 
