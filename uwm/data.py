@@ -63,6 +63,9 @@ def load_source(spec: str, max_episodes: int | None = None, seed: int = 0) -> li
     kind, rest = spec.split(":", 1)
     if kind == "minari":                      # several datasets joined with '+' are concatenated
         return [e for part in rest.split("+") for e in load_minari(part, max_episodes)]
+    if kind == "npz":                         # replay-buffer episodes saved by uwm.collect_ppo
+        eps = list(np.load(rest, allow_pickle=True)["episodes"])
+        return eps[:max_episodes] if max_episodes else eps
     if kind == "gym":
         env_id, policy, n = rest.split(":")
         return generate_gym(env_id, policy, int(n), seed=seed)

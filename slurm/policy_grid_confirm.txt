@@ -1,0 +1,72 @@
+halfcheetah_shared_none_confirm_paper_lam100_s100|halfcheetah_shared_none_s0|--penalty epi --lam 100 --seed 100
+halfcheetah_shared_none_confirm_sync10_lam5_s100|halfcheetah_shared_none_s0|--penalty epi --lam 5 --step-ref --rollout sync10 --seed 100
+halfcheetah_shared_none_confirm_sync10_lam10_s100|halfcheetah_shared_none_s0|--penalty epi --lam 10 --step-ref --rollout sync10 --seed 100
+halfcheetah_shared_none_confirm_sync10_lam20_s100|halfcheetah_shared_none_s0|--penalty epi --lam 20 --step-ref --rollout sync10 --seed 100
+halfcheetah_shared_none_confirm_paper_lam100_s101|halfcheetah_shared_none_s0|--penalty epi --lam 100 --seed 101
+halfcheetah_shared_none_confirm_sync10_lam5_s101|halfcheetah_shared_none_s0|--penalty epi --lam 5 --step-ref --rollout sync10 --seed 101
+halfcheetah_shared_none_confirm_sync10_lam10_s101|halfcheetah_shared_none_s0|--penalty epi --lam 10 --step-ref --rollout sync10 --seed 101
+halfcheetah_shared_none_confirm_sync10_lam20_s101|halfcheetah_shared_none_s0|--penalty epi --lam 20 --step-ref --rollout sync10 --seed 101
+halfcheetah_shared_none_confirm_paper_lam100_s110|halfcheetah_shared_none_s1|--penalty epi --lam 100 --seed 110
+halfcheetah_shared_none_confirm_sync10_lam5_s110|halfcheetah_shared_none_s1|--penalty epi --lam 5 --step-ref --rollout sync10 --seed 110
+halfcheetah_shared_none_confirm_sync10_lam10_s110|halfcheetah_shared_none_s1|--penalty epi --lam 10 --step-ref --rollout sync10 --seed 110
+halfcheetah_shared_none_confirm_sync10_lam20_s110|halfcheetah_shared_none_s1|--penalty epi --lam 20 --step-ref --rollout sync10 --seed 110
+halfcheetah_shared_none_confirm_paper_lam100_s111|halfcheetah_shared_none_s1|--penalty epi --lam 100 --seed 111
+halfcheetah_shared_none_confirm_sync10_lam5_s111|halfcheetah_shared_none_s1|--penalty epi --lam 5 --step-ref --rollout sync10 --seed 111
+halfcheetah_shared_none_confirm_sync10_lam10_s111|halfcheetah_shared_none_s1|--penalty epi --lam 10 --step-ref --rollout sync10 --seed 111
+halfcheetah_shared_none_confirm_sync10_lam20_s111|halfcheetah_shared_none_s1|--penalty epi --lam 20 --step-ref --rollout sync10 --seed 111
+halfcheetah_shared_none_confirm_paper_lam100_s120|halfcheetah_shared_none_s2|--penalty epi --lam 100 --seed 120
+halfcheetah_shared_none_confirm_sync10_lam5_s120|halfcheetah_shared_none_s2|--penalty epi --lam 5 --step-ref --rollout sync10 --seed 120
+halfcheetah_shared_none_confirm_sync10_lam10_s120|halfcheetah_shared_none_s2|--penalty epi --lam 10 --step-ref --rollout sync10 --seed 120
+halfcheetah_shared_none_confirm_sync10_lam20_s120|halfcheetah_shared_none_s2|--penalty epi --lam 20 --step-ref --rollout sync10 --seed 120
+halfcheetah_shared_none_confirm_paper_lam100_s121|halfcheetah_shared_none_s2|--penalty epi --lam 100 --seed 121
+halfcheetah_shared_none_confirm_sync10_lam5_s121|halfcheetah_shared_none_s2|--penalty epi --lam 5 --step-ref --rollout sync10 --seed 121
+halfcheetah_shared_none_confirm_sync10_lam10_s121|halfcheetah_shared_none_s2|--penalty epi --lam 10 --step-ref --rollout sync10 --seed 121
+halfcheetah_shared_none_confirm_sync10_lam20_s121|halfcheetah_shared_none_s2|--penalty epi --lam 20 --step-ref --rollout sync10 --seed 121
+hopper_shared_none_confirm_paper_lam10_s100|hopper_shared_none_s0|--penalty epi --lam 10 --seed 100
+hopper_shared_none_confirm_sync10_lam5_s100|hopper_shared_none_s0|--penalty epi --lam 5 --step-ref --rollout sync10 --seed 100
+hopper_shared_none_confirm_sync10_lam10_s100|hopper_shared_none_s0|--penalty epi --lam 10 --step-ref --rollout sync10 --seed 100
+hopper_shared_none_confirm_sync10_lam20_s100|hopper_shared_none_s0|--penalty epi --lam 20 --step-ref --rollout sync10 --seed 100
+hopper_shared_none_confirm_paper_lam10_s101|hopper_shared_none_s0|--penalty epi --lam 10 --seed 101
+hopper_shared_none_confirm_sync10_lam5_s101|hopper_shared_none_s0|--penalty epi --lam 5 --step-ref --rollout sync10 --seed 101
+hopper_shared_none_confirm_sync10_lam10_s101|hopper_shared_none_s0|--penalty epi --lam 10 --step-ref --rollout sync10 --seed 101
+hopper_shared_none_confirm_sync10_lam20_s101|hopper_shared_none_s0|--penalty epi --lam 20 --step-ref --rollout sync10 --seed 101
+hopper_shared_none_confirm_paper_lam10_s110|hopper_shared_none_s1|--penalty epi --lam 10 --seed 110
+hopper_shared_none_confirm_sync10_lam5_s110|hopper_shared_none_s1|--penalty epi --lam 5 --step-ref --rollout sync10 --seed 110
+hopper_shared_none_confirm_sync10_lam10_s110|hopper_shared_none_s1|--penalty epi --lam 10 --step-ref --rollout sync10 --seed 110
+hopper_shared_none_confirm_sync10_lam20_s110|hopper_shared_none_s1|--penalty epi --lam 20 --step-ref --rollout sync10 --seed 110
+hopper_shared_none_confirm_paper_lam10_s111|hopper_shared_none_s1|--penalty epi --lam 10 --seed 111
+hopper_shared_none_confirm_sync10_lam5_s111|hopper_shared_none_s1|--penalty epi --lam 5 --step-ref --rollout sync10 --seed 111
+hopper_shared_none_confirm_sync10_lam10_s111|hopper_shared_none_s1|--penalty epi --lam 10 --step-ref --rollout sync10 --seed 111
+hopper_shared_none_confirm_sync10_lam20_s111|hopper_shared_none_s1|--penalty epi --lam 20 --step-ref --rollout sync10 --seed 111
+hopper_shared_none_confirm_paper_lam10_s120|hopper_shared_none_s2|--penalty epi --lam 10 --seed 120
+hopper_shared_none_confirm_sync10_lam5_s120|hopper_shared_none_s2|--penalty epi --lam 5 --step-ref --rollout sync10 --seed 120
+hopper_shared_none_confirm_sync10_lam10_s120|hopper_shared_none_s2|--penalty epi --lam 10 --step-ref --rollout sync10 --seed 120
+hopper_shared_none_confirm_sync10_lam20_s120|hopper_shared_none_s2|--penalty epi --lam 20 --step-ref --rollout sync10 --seed 120
+hopper_shared_none_confirm_paper_lam10_s121|hopper_shared_none_s2|--penalty epi --lam 10 --seed 121
+hopper_shared_none_confirm_sync10_lam5_s121|hopper_shared_none_s2|--penalty epi --lam 5 --step-ref --rollout sync10 --seed 121
+hopper_shared_none_confirm_sync10_lam10_s121|hopper_shared_none_s2|--penalty epi --lam 10 --step-ref --rollout sync10 --seed 121
+hopper_shared_none_confirm_sync10_lam20_s121|hopper_shared_none_s2|--penalty epi --lam 20 --step-ref --rollout sync10 --seed 121
+walker2d_shared_none_confirm_paper_lam3_s100|walker2d_shared_none_s0|--penalty epi --lam 3 --seed 100
+walker2d_shared_none_confirm_sync10_lam5_s100|walker2d_shared_none_s0|--penalty epi --lam 5 --step-ref --rollout sync10 --seed 100
+walker2d_shared_none_confirm_sync10_lam10_s100|walker2d_shared_none_s0|--penalty epi --lam 10 --step-ref --rollout sync10 --seed 100
+walker2d_shared_none_confirm_sync10_lam20_s100|walker2d_shared_none_s0|--penalty epi --lam 20 --step-ref --rollout sync10 --seed 100
+walker2d_shared_none_confirm_paper_lam3_s101|walker2d_shared_none_s0|--penalty epi --lam 3 --seed 101
+walker2d_shared_none_confirm_sync10_lam5_s101|walker2d_shared_none_s0|--penalty epi --lam 5 --step-ref --rollout sync10 --seed 101
+walker2d_shared_none_confirm_sync10_lam10_s101|walker2d_shared_none_s0|--penalty epi --lam 10 --step-ref --rollout sync10 --seed 101
+walker2d_shared_none_confirm_sync10_lam20_s101|walker2d_shared_none_s0|--penalty epi --lam 20 --step-ref --rollout sync10 --seed 101
+walker2d_shared_none_confirm_paper_lam3_s110|walker2d_shared_none_s1|--penalty epi --lam 3 --seed 110
+walker2d_shared_none_confirm_sync10_lam5_s110|walker2d_shared_none_s1|--penalty epi --lam 5 --step-ref --rollout sync10 --seed 110
+walker2d_shared_none_confirm_sync10_lam10_s110|walker2d_shared_none_s1|--penalty epi --lam 10 --step-ref --rollout sync10 --seed 110
+walker2d_shared_none_confirm_sync10_lam20_s110|walker2d_shared_none_s1|--penalty epi --lam 20 --step-ref --rollout sync10 --seed 110
+walker2d_shared_none_confirm_paper_lam3_s111|walker2d_shared_none_s1|--penalty epi --lam 3 --seed 111
+walker2d_shared_none_confirm_sync10_lam5_s111|walker2d_shared_none_s1|--penalty epi --lam 5 --step-ref --rollout sync10 --seed 111
+walker2d_shared_none_confirm_sync10_lam10_s111|walker2d_shared_none_s1|--penalty epi --lam 10 --step-ref --rollout sync10 --seed 111
+walker2d_shared_none_confirm_sync10_lam20_s111|walker2d_shared_none_s1|--penalty epi --lam 20 --step-ref --rollout sync10 --seed 111
+walker2d_shared_none_confirm_paper_lam3_s120|walker2d_shared_none_s2|--penalty epi --lam 3 --seed 120
+walker2d_shared_none_confirm_sync10_lam5_s120|walker2d_shared_none_s2|--penalty epi --lam 5 --step-ref --rollout sync10 --seed 120
+walker2d_shared_none_confirm_sync10_lam10_s120|walker2d_shared_none_s2|--penalty epi --lam 10 --step-ref --rollout sync10 --seed 120
+walker2d_shared_none_confirm_sync10_lam20_s120|walker2d_shared_none_s2|--penalty epi --lam 20 --step-ref --rollout sync10 --seed 120
+walker2d_shared_none_confirm_paper_lam3_s121|walker2d_shared_none_s2|--penalty epi --lam 3 --seed 121
+walker2d_shared_none_confirm_sync10_lam5_s121|walker2d_shared_none_s2|--penalty epi --lam 5 --step-ref --rollout sync10 --seed 121
+walker2d_shared_none_confirm_sync10_lam10_s121|walker2d_shared_none_s2|--penalty epi --lam 10 --step-ref --rollout sync10 --seed 121
+walker2d_shared_none_confirm_sync10_lam20_s121|walker2d_shared_none_s2|--penalty epi --lam 20 --step-ref --rollout sync10 --seed 121

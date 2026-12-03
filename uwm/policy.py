@@ -41,7 +41,7 @@ from .data import Normalizer, WindowSet, load_source, split_episodes
 from .model import EnsembleWorldModel
 
 OBS_CLIP = 10.0          # normalised-units clamp on imagined states (stops rare blow-ups)
-PENALTIES = ("none", "epi", "ale", "pair", "knn", "knn_seq")
+PENALTIES = ("none", "epi", "ale", "pair", "knn", "knn_seq", "rew")   # rew: variance of the heads' predicted reward
 VX = {"halfcheetah": 8, "hopper": 5, "walker2d": 8}   # index of forward velocity in the observation
 
 
@@ -404,9 +404,10 @@ def main(argv=None):
     with torch.no_grad():
         oh, ah, a_data = starts(8192)
         img.reset(oh, ah)
-        mu, ls, _ = img.step(a_data)
+        mu, ls, r0 = img.step(a_data)
         for k in PENALTIES[1:4]:
             u_ref[k] = float(penalty(k, mu, ls).mean())
+        u_ref["rew"] = float(r0.var(0, unbiased=False).mean())
         if a.penalty == "knn":
             u_ref["knn"] = knn.reference()
         if a.penalty == "knn_seq":
@@ -416,7 +417,7 @@ def main(argv=None):
     # replayed through the model in the same rollout mode, so the penalty means "more uncertain than the
     # model normally is this far into a rollout" (removes growth that every rollout shares).
     scale_t = None
-    if a.step_ref and a.penalty in ("epi", "ale", "pair") and not a.raw:
+    if a.step_ref and a.penalty in ("epi", "ale", "pair", "rew") and not a.raw:
         H = a.horizon
         rs = np.random.default_rng(a.seed + 7)
         long_eps = [e for e in train_eps if len(e["act"]) >= M + H + 1]
@@ -428,7 +429,8 @@ def main(argv=None):
         with torch.no_grad():
             img.reset(oo, aa[:, :M - 1]); ref = []
             for t in range(H):
-                mu, ls, _ = img.step(aa[:, M - 1 + t]); ref.append(float(penalty(a.penalty, mu, ls).mean()))
+                mu, ls, rr = img.step(aa[:, M - 1 + t])
+                ref.append(float(rr.var(0, unbiased=False).mean() if a.penalty == "rew" else penalty(a.penalty, mu, ls).mean()))
         scale_t = torch.tensor([1.0 / max(v, 1e-8) for v in ref], device=dev)
         print(f"[policy] step-ref: u_ref step 1 / {H//2} / {H} = {ref[0]:.3g} / {ref[H//2-1]:.3g} / {ref[-1]:.3g}", flush=True)
     lam = 0.0 if a.penalty == "none" else a.lam
@@ -483,6 +485,8 @@ def main(argv=None):
                     u = knn(o, ab)
                 elif a.penalty == "knn_seq":
                     win = torch.cat([buf, torch.cat([o, ab], -1)[:, None]], 1); u = kseq(win); buf = win[:, 1:]
+                elif a.penalty == "rew":
+                    u = r.var(0, unbiased=False)
                 else:
                     u = penalty(a.penalty, mu, ls)
                 d_bc = bc.dist2(o, ab) / bc_ref if bc is not None else torch.zeros_like(u)

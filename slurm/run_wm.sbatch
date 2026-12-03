@@ -15,6 +15,7 @@ export MINARI_DATASETS_PATH=$SCRATCH/minari
 cd "$SLURM_SUBMIT_DIR"
 LINE=$(sed -n "$((SLURM_ARRAY_TASK_ID + 1))p" ${GRID:-slurm/grid_mixed_wm.txt})
 IFS='|' read -r NAME TRAIN EXTRA <<< "$LINE"
+TRAIN=${TRAIN/SCRATCH/$SCRATCH}        # grids write SCRATCH for the scratch directory
 OUT=$SCRATCH/uwm_runs/$NAME
 echo "[$NAME] $TRAIN $EXTRA"
 [ -f "$OUT/model.pt" ] || python -m uwm.train --train "$TRAIN" --out "$OUT" $EXTRA

@@ -191,3 +191,37 @@ step_rows = [f"{env}_shared_none_stepref_{fb}_epi_norm_lam{L}_s{s}|{env}_shared_
              for fb in ["mean", "sync10", "sync25", "member"] for L in [1, 3, 10, 30]]
 Path(__file__).with_name("policy_grid_stepref.txt").write_text("\n".join(step_rows) + "\n")
 print(len(step_rows), "step-normalised penalty jobs (policy_grid_stepref.txt)")
+
+ENVS3 = ["halfcheetah", "hopper", "walker2d"]
+BEST_LAM = {"halfcheetah": 100, "hopper": 10, "walker2d": 3}   # paper's penalty, best lambda (shared trunk, 50-step)
+
+# ---- (2) Confirm the middle ground with more seeds: 2 extra policy seeds per world model (6 runs per setting).
+conf = []
+for env in ENVS3:
+    for w in [0, 1, 2]:
+        for k in [0, 1]:
+            s = 100 + 10 * w + k
+            wm = f"{env}_shared_none_s{w}"
+            conf.append(f"{env}_shared_none_confirm_paper_lam{BEST_LAM[env]}_s{s}|{wm}|--penalty epi --lam {BEST_LAM[env]} --seed {s}")
+            for L in [5, 10, 20]:
+                conf.append(f"{env}_shared_none_confirm_sync10_lam{L}_s{s}|{wm}|--penalty epi --lam {L} --step-ref --rollout sync10 --seed {s}")
+Path(__file__).with_name("policy_grid_confirm.txt").write_text("\n".join(conf) + "\n")
+
+# ---- (3) Reward disagreement as the penalty (variance of the heads' predicted reward).
+rew = [f"{env}_shared_none_rew_{tag}_s{w}|{env}_shared_none_s{w}|{extra} --seed {w}"
+       for env in ENVS3 for w in [0, 1, 2]
+       for tag, extra in [(f"lam{L}", f"--penalty rew --lam {L}") for L in [1, 3, 10, 30]]
+                        + [(f"sync10_lam{L}", f"--penalty rew --lam {L} --step-ref --rollout sync10") for L in [3, 10]]]
+Path(__file__).with_name("policy_grid_rew.txt").write_text("\n".join(rew) + "\n")
+
+# ---- (4) Replay-buffer data like the paper's Mixed set: world models on all of PPO's training transitions.
+rwm = [f"{env}_replay_shared_none_s{w}|npz:SCRATCH/replay/{env}_replay.npz|--trunk shared --bootstrap none --seed {w}"
+       for env in ENVS3 for w in [0, 1, 2]]
+Path(__file__).with_name("grid_replay_wm.txt").write_text("\n".join(rwm) + "\n")
+REPLAY = [("none", "--penalty none"), ("epi_raw", "--penalty epi --lam 1 --raw")] \
+    + [(f"epi_norm_lam{L}", f"--penalty epi --lam {L}") for L in [1, 3, 10, 30]] \
+    + [("sync10_lam10", "--penalty epi --lam 10 --step-ref --rollout sync10"), ("rew_lam3", "--penalty rew --lam 3")]
+rpol = [f"{env}_shared_none_replay_{tag}_s{w}|{env}_replay_shared_none_s{w}|{extra} --seed {w}"
+        for env in ENVS3 for w in [0, 1, 2] for tag, extra in REPLAY]
+Path(__file__).with_name("policy_grid_replay.txt").write_text("\n".join(rpol) + "\n")
+print(len(conf), "confirm;", len(rew), "reward-penalty;", len(rwm), "replay world models;", len(rpol), "replay policies")

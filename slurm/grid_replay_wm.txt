@@ -1,0 +1,9 @@
+halfcheetah_replay_shared_none_s0|npz:SCRATCH/replay/halfcheetah_replay.npz|--trunk shared --bootstrap none --seed 0
+halfcheetah_replay_shared_none_s1|npz:SCRATCH/replay/halfcheetah_replay.npz|--trunk shared --bootstrap none --seed 1
+halfcheetah_replay_shared_none_s2|npz:SCRATCH/replay/halfcheetah_replay.npz|--trunk shared --bootstrap none --seed 2
+hopper_replay_shared_none_s0|npz:SCRATCH/replay/hopper_replay.npz|--trunk shared --bootstrap none --seed 0
+hopper_replay_shared_none_s1|npz:SCRATCH/replay/hopper_replay.npz|--trunk shared --bootstrap none --seed 1
+hopper_replay_shared_none_s2|npz:SCRATCH/replay/hopper_replay.npz|--trunk shared --bootstrap none --seed 2
+walker2d_replay_shared_none_s0|npz:SCRATCH/replay/walker2d_replay.npz|--trunk shared --bootstrap none --seed 0
+walker2d_replay_shared_none_s1|npz:SCRATCH/replay/walker2d_replay.npz|--trunk shared --bootstrap none --seed 1
+walker2d_replay_shared_none_s2|npz:SCRATCH/replay/walker2d_replay.npz|--trunk shared --bootstrap none --seed 2
