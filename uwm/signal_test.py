@@ -35,7 +35,9 @@ from .analyze_policies import H, WM
 from .data import load_source, split_episodes
 from .policy import OBS_CLIP, ActorCritic, Imagination, KnnSeq, KnnSupport, penalty, terminated
 
-SIGNALS = ("epi", "pair", "ale", "member", "knn", "knn_s", "seq4", "seq8", "rew_epi", "ret_mem")
+SIGNALS = ("epi", "pair", "ale", "member", "knn", "knn_s", "seq4", "seq8", "rew_epi", "ret_mem", "oracle")
+# oracle: the model's TRUE error (imagined vs real state, same start, same policy) -- the best any uncertainty
+# signal could do; computed after the real rollout, not available during training
 PAPER = "epi"
 K = 32
 
@@ -51,7 +53,7 @@ class WMS(WM):
         self.ref = self.signals(lambda o: None)      # dataset actions -> reference values
 
     @torch.no_grad()
-    def signals(self, pol):
+    def signals(self, pol, reward="env"):
         """pol(o_norm) -> action [K, A], or None to replay the dataset actions. Returns per-start arrays."""
         M = self.M
         out = {s: torch.zeros(K) for s in SIGNALS}
@@ -64,10 +66,12 @@ class WMS(WM):
         self.model.feedback = fb0
         buf = {k: KnnSeq.init_buffer(self.o[:K, :M], self.a[:K, :M - 1], k) for k in self.seq}
         rm = torch.zeros(self.model.E, K)
+        traj = torch.zeros(H, K, self.o.shape[-1]); alive_t = torch.zeros(H, K)
         for k in range(H):
             o = img.cur
             a = self.a[:K, M - 1 + k] if pol(o) is None else pol(o)
             mu, ls, rp = img.step(a)
+            traj[k] = img.cur; alive_t[k] = alive
             self.model.feedback = "member"; mm, _, rm_k = imm.step(a); self.model.feedback = fb0
             rm += rm_k * alive
             seqv = {}
@@ -77,18 +81,22 @@ class WMS(WM):
             vals = dict(epi=penalty("epi", mu, ls), pair=penalty("pair", mu, ls), ale=penalty("ale", mu, ls),
                         member=mm.var(0, unbiased=False).sum(-1),
                         knn=self.knn(o, a), knn_s=self.knn(o, None), seq4=seqv[4], seq8=seqv[8],
-                        rew_epi=rp.var(0, unbiased=False), ret_mem=torch.zeros(K))
+                        rew_epi=rp.var(0, unbiased=False), ret_mem=torch.zeros(K), oracle=torch.zeros(K))
             for s in SIGNALS:
                 out[s] += vals[s] * alive
-            pred += self.rs(rp.mean(0)) * alive; n += alive
+            pred += self.pred_reward(reward, o, img.cur, rp, a) * alive; n += alive
             alive = alive * (1 - terminated(self.kind, img.cur * o_std + o_mean).float())
         out["ret_mem"] = rm.var(0, unbiased=False) * n       # trajectory-level; the / n below undoes * n
+        if self.ref is None:                                  # dataset pass: oracle = error vs the recorded states
+            y = self.o[:K, M:M + H].transpose(0, 1)
+            out["oracle"] = (((traj - y) ** 2).mean(-1) * alive_t).sum(0)
         res = {s: (out[s] / n).numpy() for s in SIGNALS}
         if self.ref is not None:
-            res = {s: res[s] / self.ref[s] for s in SIGNALS}
+            res = {s: res[s] / self.ref[s] for s in SIGNALS if s != "oracle"}
         else:
             res = {s: float(res[s].mean()) for s in SIGNALS}
         res["pred"] = (pred / H).numpy() if self.ref is not None else None
+        res["traj"], res["alive"] = traj, alive_t
         return res
 
 
@@ -98,18 +106,22 @@ def analyse(run: Path, wm: WMS):
     ck = torch.load(run / "policy.pt", map_location="cpu", weights_only=False)
     ac = ActorCritic(ck["D"], ck["A"]); ac.load_state_dict(ck["state"]); ac.eval()
     wm.model.feedback = wm.args["feedback"]
+    rk = pa.get("reward", "env")
     pol = lambda o: ac.pi(o).clamp(-1, 1)
-    sig = wm.signals(pol)
-    real = []
+    sig = wm.signals(pol, rk)
+    real, orc = [], []
     for i in range(K):
-        wm.env.reset(seed=i); o = wm.set_state(wm.raw_start(i)); R = 0.0
+        wm.env.reset(seed=i); o = wm.set_state(wm.raw_start(i)); R = 0.0; e2 = []
         for k in range(H):
-            o, rw, term, _, _ = wm.env.step(pol(wm.on(o)).numpy()); R += rw
+            o, rw, term, _, _ = wm.env.step(pol(wm.on(o)).numpy()); R += wm.real_reward(rk, o, rw)
+            if sig["alive"][k, i] > 0:
+                e2.append(float(((sig["traj"][k, i] - wm.on(o)) ** 2).mean()))
             if term:
                 break
-        real.append(R / H)
-    real = np.array(real)
-    row = dict(run=run.name, env=wm.kind, wm=Path(pa["wm"]).name, penalty=pa["penalty"], lam=pa["lam"],
+        real.append(R / H); orc.append(np.mean(e2) / wm.ref["oracle"] if e2 else np.nan)
+    real = np.array(real); sig["oracle"] = np.array(orc)
+    row = dict(run=run.name, env=wm.kind, wm=Path(pa["wm"]).name, penalty=pa["penalty"], lam=pa["lam"], reward=rk,
+               rollout=pa.get("rollout", "model"), real_pct=100 * r["final_real"]["ret_mean"] / r["dataset_return"],
                raw=pa.get("raw", False), bc_coef=pa.get("bc_coef", 0.0), init_bc=pa.get("init_bc", False),
                iters=pa.get("iters"), seed=pa["seed"], real_return=r["final_real"]["ret_mean"],
                dataset_return=r["dataset_return"], pred=sig["pred"].tolist(), real=real.tolist())
@@ -124,7 +136,10 @@ def _rank(x):
 
 
 def _rho(x, y):
-    rx, ry = _rank(x), _rank(y)
+    x, y = np.asarray(x, float), np.asarray(y, float); ok = np.isfinite(x) & np.isfinite(y)
+    if ok.sum() < 3:
+        return np.nan
+    rx, ry = _rank(x[ok]), _rank(y[ok])
     return float(np.corrcoef(rx, ry)[0, 1])
 
 
@@ -137,7 +152,7 @@ def summarize(d: Path, n_boot: int = 1000, prefix: str = "signal"):
     df = pd.DataFrame(rows).drop_duplicates("run", keep="last").reset_index(drop=True)
     df["over"] = [float(np.mean(np.array(p) - np.array(q))) for p, q in zip(df.pred, df.real)]
     for s_ in SIGNALS:
-        df[s_ + "_mean"] = [float(np.mean(x)) for x in df[s_]]
+        df[s_ + "_mean"] = [float(np.nanmean(x)) for x in df[s_]]
     print(f"{len(df)} policies, {n_boot} bootstrap resamples of policies\n")
     rng = np.random.default_rng(0)
     lines = []
@@ -168,16 +183,19 @@ def summarize(d: Path, n_boot: int = 1000, prefix: str = "signal"):
                 p_start_better=float((dst > 0).mean()),
                 u_bc_copy=pv[bc].mean() if bc.any() else np.nan, u_trained_median=np.median(pv[~bc]),
                 u_worst10pct=pv[worst].mean(), u_knn_trained=pv[knn_tr].mean() if knn_tr.any() else np.nan,
+                rho_score=_rho(pv, g.real_pct.values) if "real_pct" in g else np.nan,
                 over_bc_copy=pol_over[bc].mean() if bc.any() else np.nan, over_worst10pct=pol_over[worst].mean(),
                 over_knn_trained=pol_over[knn_tr].mean() if knn_tr.any() else np.nan))
     out = pd.DataFrame(lines)
     pd.set_option("display.width", 250)
     show = out[["env", "signal", "rho_pol", "rho_pol_lo", "rho_pol_hi", "d_pol_vs_paper", "p_pol_better",
-                "rho_start", "rho_start_lo", "rho_start_hi", "p_start_better",
+                "rho_start", "rho_start_lo", "rho_start_hi", "p_start_better", "rho_score",
                 "u_bc_copy", "u_trained_median", "u_knn_trained", "u_worst10pct"]]
     print("rho = Spearman correlation of the signal with the model's over-prediction (predicted - real reward/step)")
     print("_pol: per-policy means; _start: every (policy, start) pair; [lo, hi] 95% bootstrap interval;")
-    print("p_better: fraction of resamples where the signal beats the paper's (epi); u_*: signal / its value on data\n")
+    print("p_better: fraction of resamples where the signal beats the paper's (epi); u_*: signal / its value on data")
+    print("rho_score: Spearman of the policy's mean signal with its real score (negative = lower signal, better robot)")
+    print("oracle = the model's true state error (upper bound for any signal)\n")
     print(show.round(2).to_string(index=False))
     print("\nover-prediction (reward/step): copy, knn-trained, worst 10%:")
     print(out.drop_duplicates("env")[["env", "over_bc_copy", "over_knn_trained", "over_worst10pct"]].round(2).to_string(index=False))

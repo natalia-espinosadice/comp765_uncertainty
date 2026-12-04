@@ -19,7 +19,7 @@ import torch
 
 from .data import Normalizer, load_source, split_episodes
 from .model import EnsembleWorldModel
-from .policy import env_kind
+from .envs import env_kind
 
 H = 50
 
@@ -60,11 +60,11 @@ def check(path: Path, n=64):
 
 def main(argv=None):
     p = argparse.ArgumentParser(); p.add_argument("--wm-root", required=True); p.add_argument("--out", default="start_check.csv")
-    p.add_argument("--filter", default="_none_s")
+    p.add_argument("--filter", default="_none_s")  # substring of the world-model directory name
     a = p.parse_args(argv)
     rows = []
     for d in sorted(Path(a.wm_root).iterdir()):
-        if (d / "model.pt").exists() and a.filter in d.name and any(k in d.name.lower() for k in ("halfcheetah", "hopper", "walker2d")):
+        if (d / "model.pt").exists() and a.filter in d.name and any(k in d.name.lower() for k in ("halfcheetah", "hopper", "walker2d", "ant")):
             rows += check(d); print(rows[-2]); print(rows[-1], flush=True)
     df = pd.DataFrame(rows); df.to_csv(a.out, index=False)
     print(df.groupby(["env", "start"])[["pred_per_step", "real_per_step", "abs_err_per_step", "first10_abs_err", "u_epi"]].mean().round(3))

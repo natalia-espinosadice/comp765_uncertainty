@@ -23,7 +23,8 @@ def load_minari(name: str, max_episodes: int | None = None) -> list[dict]:
             break
         eps.append(dict(obs=np.asarray(ep.observations, np.float32),
                         act=np.asarray(ep.actions, np.float32),
-                        rew=np.asarray(ep.rewards, np.float32)))
+                        rew=np.asarray(ep.rewards, np.float32),
+                        term=bool(np.asarray(ep.terminations)[-1])))
     return eps
 
 
@@ -66,6 +67,18 @@ def load_source(spec: str, max_episodes: int | None = None, seed: int = 0) -> li
     if kind == "npz":                         # replay-buffer episodes saved by uwm.collect_ppo
         eps = list(np.load(rest, allow_pickle=True)["episodes"])
         return eps[:max_episodes] if max_episodes else eps
+    if kind == "final":                       # final:PATH.npz@medium,replay -> only those sources (all if no @)
+        path, _, srcs = rest.partition("@")
+        eps = list(np.load(path, allow_pickle=True)["episodes"])
+        if srcs:
+            keep = set(srcs.split(","))
+            eps = [e for e in eps if str(e["src"]) in keep]
+        if max_episodes:                      # keep every source represented in smoke tests
+            by = {}
+            for e in eps:
+                by.setdefault(str(e["src"]), []).append(e)
+            eps = [e for v in by.values() for e in v[:max(1, max_episodes // len(by))]]
+        return eps
     if kind == "gym":
         env_id, policy, n = rest.split(":")
         return generate_gym(env_id, policy, int(n), seed=seed)
@@ -86,10 +99,21 @@ def pad_starts(eps: list[dict], hist: int) -> list[dict]:
 
 
 def split_episodes(eps: list[dict], test_frac: float, seed: int) -> tuple[list[dict], list[dict]]:
-    """Split by episode (never by window) so test windows are unseen trajectories."""
-    idx = np.random.default_rng(seed).permutation(len(eps))
-    n_test = max(1, int(round(test_frac * len(eps))))
-    return [eps[i] for i in idx[n_test:]], [eps[i] for i in idx[:n_test]]
+    """Split by episode (never by window) so test windows are unseen trajectories. Episodes tagged with a
+    source ('src') are split per source, each with its own fixed permutation, so a source's held-out episodes
+    are the same whichever other sources are in the dataset."""
+    if "src" not in eps[0] or str(eps[0]["src"]) in ("", "None"):
+        idx = np.random.default_rng(seed).permutation(len(eps))
+        n_test = max(1, int(round(test_frac * len(eps))))
+        return [eps[i] for i in idx[n_test:]], [eps[i] for i in idx[:n_test]]
+    tr, te = [], []
+    for src in sorted({str(e["src"]) for e in eps}):
+        sub = [e for e in eps if str(e["src"]) == src]
+        off = sum(ord(c) * (i + 1) for i, c in enumerate(src))
+        idx = np.random.default_rng(seed + off).permutation(len(sub))
+        n_test = max(1, int(round(test_frac * len(sub))))
+        tr += [sub[i] for i in idx[n_test:]]; te += [sub[i] for i in idx[:n_test]]
+    return tr, te
 
 
 # --------------------------------------------------------------------------- normalisation
@@ -98,7 +122,7 @@ class Normalizer:
     def __init__(self, eps: list[dict]):
         o = np.concatenate([e["obs"] for e in eps])
         self.mean = o.mean(0)
-        self.std = o.std(0) + 1e-6
+        self.std = np.maximum(o.std(0), 1e-3) + 1e-6      # floor: ant contact dims can be almost constant
         r = np.concatenate([e["rew"] for e in eps])
         self.r_mean, self.r_std = float(r.mean()), float(r.std() + 1e-6)
 
@@ -125,7 +149,7 @@ class WindowSet:
 
     def __init__(self, eps: list[dict], norm: Normalizer, hist: int, horizon: int, stride: int = 1):
         self.hist, self.horizon = hist, horizon
-        self.obs = [norm.obs(e["obs"]).astype(np.float32) for e in eps]
+        self.obs = [np.clip(norm.obs(e["obs"]), -10, 10).astype(np.float32) for e in eps]   # same clamp as policies use
         self.act = [e["act"] for e in eps]
         self.rew = [((e["rew"] - norm.r_mean) / norm.r_std).astype(np.float32) for e in eps]
         L = hist + horizon

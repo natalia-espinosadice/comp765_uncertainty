@@ -38,38 +38,16 @@ import torch
 import torch.nn as nn
 
 from .data import Normalizer, WindowSet, load_source, split_episodes
+from .envs import VX, Track, env_kind, make_env, medium_eps, state_reward, terminated  # noqa: F401 (re-exported)
 from .model import EnsembleWorldModel
 
 OBS_CLIP = 10.0          # normalised-units clamp on imagined states (stops rare blow-ups)
 PENALTIES = ("none", "epi", "ale", "pair", "knn", "knn_seq", "rew")   # rew: variance of the heads' predicted reward
-VX = {"halfcheetah": 8, "hopper": 5, "walker2d": 8}   # index of forward velocity in the observation
 
 
 # --------------------------------------------------------------------------- env helpers
 
-def env_kind(train_spec: str) -> str:
-    s = train_spec.lower()
-    for k in ("halfcheetah", "hopper", "walker2d"):
-        if k in s:
-            return k
-    raise ValueError(f"cannot tell env from {train_spec!r}")
-
-
-def terminated(kind: str, obs: torch.Tensor) -> torch.Tensor:
-    """Gymnasium v5 health checks on REAL-unit observations [B, D] -> bool [B]."""
-    if kind == "halfcheetah":
-        return torch.zeros(obs.shape[0], dtype=torch.bool, device=obs.device)
-    z, ang = obs[:, 0], obs[:, 1]
-    finite = torch.isfinite(obs).all(-1)
-    if kind == "hopper":
-        healthy = finite & (obs[:, 1:].abs() < 100).all(-1) & (z > 0.7) & (ang.abs() < 0.2)
-    else:  # walker2d
-        healthy = finite & (z > 0.8) & (z < 2.0) & (ang > -1.0) & (ang < 1.0)
-    return ~healthy
-
-
 def make_real_env(train_spec: str):
-    import gymnasium as gym
     kind, rest = train_spec.split(":", 1)
     if kind == "minari":
         import minari
@@ -77,8 +55,7 @@ def make_real_env(train_spec: str):
             return minari.load_dataset(rest.split("+")[0]).recover_environment(eval_env=True)
         except Exception as ex:  # older minari / no eval env stored
             print(f"[env] recover_environment failed ({ex}); falling back to gym.make", flush=True)
-    name = {"halfcheetah": "HalfCheetah-v5", "hopper": "Hopper-v5", "walker2d": "Walker2d-v5"}
-    return gym.make(name[env_kind(train_spec)])
+    return make_env(env_kind(train_spec))
 
 
 # --------------------------------------------------------------------------- imagination
@@ -179,15 +156,21 @@ class KnnSeq:
     to the nearest k-step stretch of the training data. Catches familiar steps in an unfamiliar order."""
 
     def __init__(self, train_eps, norm, dev, k=4, n=4096, seed=0):
+        # sample (episode, start) pairs directly: materialising every window of a 2.5M-step dataset is too big
+        rs = np.random.default_rng(seed)
+        ok = [e for e in train_eps if len(e["act"]) >= k]
+        L = np.array([len(e["act"]) - k + 1 for e in ok], np.float64)
+        m = n + 8192
+        ei = rs.choice(len(ok), m, p=L / L.sum())
         wins = []
-        for e in train_eps:
-            x = np.concatenate([np.clip(norm.obs(e["obs"][:-1]), -OBS_CLIP, OBS_CLIP), np.clip(e["act"], -1, 1)], 1)
-            if len(x) >= k:
-                wins.append(np.lib.stride_tricks.sliding_window_view(x, k, axis=0).transpose(0, 2, 1).reshape(len(x) - k + 1, -1))
-        w = np.concatenate(wins)
-        perm = np.random.default_rng(seed).permutation(len(w))
-        self.X = torch.as_tensor(w[perm[:n]], dtype=torch.float32, device=dev)
-        self.H = torch.as_tensor(w[perm[n:n + 8192]], dtype=torch.float32, device=dev)
+        for i in ei:
+            e = ok[i]; st = rs.integers(0, len(e["act"]) - k + 1)
+            x = np.concatenate([np.clip(norm.obs(e["obs"][st:st + k]), -OBS_CLIP, OBS_CLIP),
+                                np.clip(e["act"][st:st + k], -1, 1)], 1)
+            wins.append(x.reshape(-1))
+        w = np.stack(wins).astype(np.float32)
+        self.X = torch.as_tensor(w[:n], dtype=torch.float32, device=dev)
+        self.H = torch.as_tensor(w[n:], dtype=torch.float32, device=dev)
         self.k = k
 
     @torch.no_grad()
@@ -204,26 +187,6 @@ class KnnSeq:
         """Last k-1 (state, action) pairs of the dataset history: oh [B, M, D], ah [B, M-1, A]."""
         M = oh.shape[1]
         return torch.cat([oh[:, M - k:M - 1], ah[:, M - k:M - 1]], -1)
-
-
-class Track:
-    """ANYmal-style velocity-tracking reward: exp(-((v - v_cmd) / sigma)^2), v = forward velocity of the
-    next state, v_cmd = mean forward velocity in the dataset, sigma = 25% of v_cmd. Over-predicting speed
-    does not pay, unlike the standard 'run as fast as possible' reward."""
-
-    def __init__(self, train_eps, kind):
-        self.i = VX[kind]
-        v = np.concatenate([e["obs"][1:, self.i] for e in train_eps])
-        self.v_cmd = float(v.mean()); self.sigma = max(0.25 * abs(self.v_cmd), 0.1)
-        r = self.np(np.concatenate([e["obs"][1:] for e in train_eps]))
-        self.r_mean, self.r_std = float(r.mean()), float(r.std() + 1e-6)
-        self.data_ret = float(np.mean([self.np(e["obs"][1:]).sum() for e in train_eps]))
-
-    def np(self, obs):
-        return np.exp(-((obs[..., self.i] - self.v_cmd) / self.sigma) ** 2)
-
-    def torch(self, obs):
-        return torch.exp(-((obs[..., self.i] - self.v_cmd) / self.sigma) ** 2)
 
 
 # --------------------------------------------------------------------------- policy
@@ -337,8 +300,14 @@ def main(argv=None):
                    help="imagination feedback: 'mean' (RWM-U: every head is fed the ensemble mean), "
                         "'member' (each head rolls out on its own predictions, so disagreement compounds), "
                         "'model' (whatever the world model was trained with)")
-    p.add_argument("--reward", choices=["env", "track"], default="env",
-                   help="env: the benchmark reward; track: ANYmal-style forward-velocity tracking (see Track)")
+    p.add_argument("--reward", choices=["env", "track", "state"], default="env",
+                   help="env: the benchmark reward predicted by the model's reward head; state: the benchmark reward "
+                        "computed from the predicted states (as RWM-U does); track: ANYmal-style velocity tracking "
+                        "computed from the predicted states (see envs.Track)")
+    p.add_argument("--fall-fix", choices=["none", "charge", "noterm"], default="none",
+                   help="an imagined fall ends the rollout, which also ends the penalty ('escape'). charge: a fall "
+                        "costs the discounted penalty of the remaining steps at the current uncertainty; noterm: "
+                        "imagined rollouts never end")
     p.add_argument("--seq-k", type=int, default=4, help="window length of the knn_seq penalty")
     p.add_argument("--step-ref", action="store_true",
                    help="normalise the penalty per rollout step by its value on recorded data at that step")
@@ -367,10 +336,11 @@ def main(argv=None):
     eps = load_source(wa["train"], a.max_episodes or wa.get("max_episodes"), seed=wa["seed"])
     train_eps, _ = split_episodes(eps, wa["test_frac"], seed=12345)
     W = WindowSet(train_eps, norm, M, 1)
-    data_ret = float(np.mean([e["rew"].sum() for e in train_eps]))
-    data_len = float(np.mean([len(e["rew"]) for e in train_eps]))
+    ref_eps = medium_eps(train_eps)            # scores are % of the MEDIUM data's return, whatever data trained the model
+    data_ret = float(np.mean([e["rew"].sum() for e in ref_eps]))
+    data_len = float(np.mean([len(e["rew"]) for e in ref_eps]))
     r_mean = torch.tensor(norm.r_mean, device=dev); r_std = torch.tensor(norm.r_std, device=dev)
-    track = Track(train_eps, kind) if a.reward == "track" else None
+    track = Track(ref_eps, kind) if a.reward == "track" else None
     if track is not None:          # all returns (dataset, real, imagined) are tracking returns from here on
         data_ret = track.data_ret; r_std = torch.tensor(track.r_std, device=dev)
         print(f"[policy] tracking reward: v_cmd={track.v_cmd:.2f} sigma={track.sigma:.2f} "
@@ -479,7 +449,12 @@ def main(argv=None):
                 obs_b[t], act_b[t], logp_b[t] = o, act, d.log_prob(act).sum(-1)
                 val_b[t] = ac.value(o); alive_b[t] = alive
                 mu, ls, r = img.step(act.clamp(-1, 1))
-                r_real = r.mean(0) * r_std + r_mean if track is None else track.torch(img.cur * o_std + o_mean)
+                if track is not None:
+                    r_real = track.torch(img.cur * o_std + o_mean)
+                elif a.reward == "state":
+                    r_real = state_reward(kind, o * o_std + o_mean, img.cur * o_std + o_mean, act.clamp(-1, 1))
+                else:
+                    r_real = r.mean(0) * r_std + r_mean
                 ab = act.clamp(-1, 1)
                 if a.penalty == "knn":
                     u = knn(o, ab)
@@ -501,6 +476,12 @@ def main(argv=None):
                 ue_sum += float((penalty("epi", mu, ls) * alive).sum())   # logged for every run
                 sat += float(((ac.pi(o).abs() > 1).float().mean(-1) * alive).sum())
                 term = terminated(kind, img.cur * o_std + o_mean).float()
+                if a.fall_fix == "noterm":
+                    term = torch.zeros_like(term)
+                elif a.fall_fix == "charge" and lam > 0:      # pay the penalty the fall would have escaped
+                    rem = H - 1 - t
+                    disc = a.gamma * (1 - a.gamma ** rem) / (1 - a.gamma) if rem > 0 else 0.0
+                    rew_b[t] = rew_b[t] - lam * sc * u * disc * term * alive
                 done_b[t] = term * alive
                 alive = alive * (1 - term)
                 o = img.cur
@@ -559,6 +540,7 @@ def main(argv=None):
     final = evals[-1]
     # u for the penalty kinds, measured on the final policy's imagined rollouts (diagnostic)
     result = dict(args=vars(a), wm_args=wa, env=kind, u_ref=u_ref, dataset_return=data_ret,
+                  track=dict(v_cmd=track.v_cmd, sigma=track.sigma) if track is not None else None,
                   dataset_len=data_len, final_real=final, evals=evals,
                   final_img_reward_per_step=log[-1]["img_reward_per_step"], final_u_mean_rel=log[-1]["u_mean_rel"],
                   final_act_saturated=log[-1]["act_saturated"], final_u_epi_rel=log[-1]["u_epi_rel"], final_bc_d_rel=log[-1]["bc_d_rel"],

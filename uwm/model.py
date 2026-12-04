@@ -46,7 +46,7 @@ class EnsembleWorldModel(nn.Module):
     def __init__(self, d_obs: int, d_act: int, n_members: int = 5, trunk: str = "shared",
                  feedback: str = "mean", hidden: int = 256, layers: int = 2, head_width: int = 128):
         super().__init__()
-        assert trunk in ("shared", "independent") and feedback in ("mean", "member")
+        assert trunk in ("shared", "independent") and (feedback in ("mean", "member") or feedback.startswith("sync"))
         self.E, self.trunk_mode, self.feedback = n_members, trunk, feedback
         n_trunks = 1 if trunk == "shared" else n_members
         self.trunks = nn.ModuleList(

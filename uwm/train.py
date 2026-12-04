@@ -29,7 +29,9 @@ def main(argv=None):
     p.add_argument("--test-frac", type=float, default=0.1)
     p.add_argument("--members", type=int, default=5)
     p.add_argument("--trunk", choices=["shared", "independent"], default="shared")
-    p.add_argument("--feedback", choices=["mean", "member"], default="mean")
+    p.add_argument("--feedback", default="mean",
+                   help="mean (paper) | member (each head trained on its own predictions) | syncK (own predictions, "
+                        "re-synced to the ensemble mean every K steps)")
     p.add_argument("--bootstrap", choices=["none", "poisson"], default="none",
                    help="poisson = online bootstrap: per-member Poisson(1) weight on every window")
     p.add_argument("--loss", choices=["nll", "mse"], default="nll")

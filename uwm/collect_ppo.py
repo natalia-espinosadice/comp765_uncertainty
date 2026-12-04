@@ -12,7 +12,7 @@ from pathlib import Path
 import gymnasium as gym
 import numpy as np
 
-ENV_IDS = {"halfcheetah": "HalfCheetah-v5", "hopper": "Hopper-v5", "walker2d": "Walker2d-v5"}
+from .envs import ENV_IDS
 EPISODES: list[dict] = []
 
 
@@ -30,7 +30,7 @@ class Record(gym.Wrapper):
         self.obs.append(o); self.act.append(a); self.rew.append(r)
         if term or trunc:
             EPISODES.append(dict(obs=np.asarray(self.obs, np.float32), act=np.asarray(self.act, np.float32),
-                                 rew=np.asarray(self.rew, np.float32)))
+                                 rew=np.asarray(self.rew, np.float32), term=bool(term), src="replay"))
         return o, r, term, trunc, info
 
 

@@ -7,6 +7,7 @@
   real-vs-real   two policies side by side in the real env (e.g. no penalty vs. action penalty).
 
 MUJOCO_GL=egl python -m uwm.demo_video imag-vs-real --policy RUN --wm WM --out hc.mp4 --title "..."
+MUJOCO_GL=egl python -m uwm.demo_video imag-vs-real --start data ...   (branch from a recorded mid-episode state)
 MUJOCO_GL=egl python -m uwm.demo_video real-vs-real --policy RUN_A RUN_B --labels "A" "B" --out x.mp4
 """
 from __future__ import annotations
@@ -23,11 +24,11 @@ import torch
 from PIL import Image, ImageDraw, ImageFont
 
 from .data import Normalizer
+from .envs import ENV_IDS, NPOS, VY, Track, env_kind, medium_eps, state_reward
 from .model import EnsembleWorldModel
 from .policy import OBS_CLIP, ActorCritic, Imagination, terminated
 
-ENV_IDS = {"halfcheetah": "HalfCheetah-v5", "hopper": "Hopper-v5", "walker2d": "Walker2d-v5"}
-NQ_SKIP = {"halfcheetah": 8, "hopper": 5, "walker2d": 8}
+NQ_SKIP = NPOS
 W, H = 480, 360
 FONT = "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"
 FONT_B = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
@@ -58,7 +59,7 @@ def load_wm(wm: Path):
 
 
 def kind_of(train_spec: str) -> str:
-    return next(k for k in ENV_IDS if k in train_spec.lower())
+    return env_kind(train_spec)
 
 
 def act(ac, norm, o):
@@ -101,7 +102,7 @@ def make_env(kind, seed):
     env.reset(seed=seed); env.render()
     cam = env.unwrapped.mujoco_renderer._get_viewer("rgb_array").cam
     cam.type = mujoco.mjtCamera.mjCAMERA_FREE
-    cam.distance = 4.0 if kind == "halfcheetah" else 3.5
+    cam.distance = {"halfcheetah": 4.0, "ant": 5.0}.get(kind, 3.5)
     cam.elevation = -15.0
     cam.azimuth = 90.0
     return env
@@ -112,11 +113,11 @@ def render(env):
     u = env.unwrapped
     cam = u.mujoco_renderer._get_viewer("rgb_array").cam
     p = u.data.body("torso").xpos
-    cam.lookat[:] = [p[0], 0.0, 0.6 if p[2] < 2 else p[2]]
+    cam.lookat[:] = [p[0], p[1] if u.model.nq == 15 else 0.0, 0.6 if p[2] < 2 else p[2]]
     return env.render()
 
 
-def real_rollout(ac, norm, kind, seed, steps, warm=None):
+def real_rollout(ac, norm, kind, seed, steps, warm=None, track=None):
     """Run a policy in the real env; returns frames, per-step rewards and the fall step (or None)."""
     env = make_env(kind, seed)
     o, _ = env.reset(seed=seed)
@@ -125,7 +126,7 @@ def real_rollout(ac, norm, kind, seed, steps, warm=None):
     frames, rews, fell = [], [], None
     for t in range(steps):
         if fell is None:
-            o, r, term, _, _ = env.step(act(ac, norm, o)); rews.append(r)
+            o, r, term, _, _ = env.step(act(ac, norm, o)); rews.append(r if track is None else float(track.np(o)))
             if term:
                 fell = t
         frames.append(render(env))
@@ -139,12 +140,28 @@ def cmd_imag_vs_real(a):
     env = gym.make(ENV_IDS[kind], render_mode="rgb_array", width=W, height=H)
     u = env.unwrapped
     o, _ = env.reset(seed=a.seed)
-    obs, acts = [o], []
-    for _ in range(M - 1):                                    # shared real warm-up (history for the model)
-        ac_t = act(ac, norm, o); o, *_ = env.step(ac_t); obs.append(o); acts.append(ac_t)
-    branch = (u.data.qpos.copy(), u.data.qvel.copy())
+    nskip = u.model.nq - NQ_SKIP[kind]
+    if a.start == "data":                                      # history = a recorded mid-episode stretch (held out)
+        te = pickle.load(open(Path(a.wm) / "split.pkl", "rb"))["test_eps"]
+        te = [e for e in te if len(e["act"]) >= 2 * M + a.steps and str(e.get("src", "medium")) == a.start_src] or \
+             [e for e in te if len(e["act"]) >= 2 * M]
+        e = te[a.seed % len(te)]; t0 = min(M, len(e["act"]) - M)
+        obs = list(e["obs"][t0:t0 + M]); acts = list(e["act"][t0:t0 + M - 1])
+        last = np.asarray(obs[-1], np.float64); n = NQ_SKIP[kind]
+        branch = (np.concatenate([np.zeros(nskip), last[:n]]), last[n:n + u.model.nv])
+    else:
+        obs, acts = [o], []
+        for _ in range(M - 1):                                # shared real warm-up (history for the model)
+            ac_t = act(ac, norm, o); o, *_ = env.step(ac_t); obs.append(o); acts.append(ac_t)
+        branch = (u.data.qpos.copy(), u.data.qvel.copy())
+    rk = r["args"].get("reward", "env")
+    track = None
+    if rk == "track":
+        from .data import load_source, split_episodes
+        tr, _ = split_episodes(load_source(wa["train"], None, seed=wa["seed"]), wa["test_frac"], seed=12345)
+        track = Track(medium_eps(tr), kind)
 
-    real_frames, real_r, real_fell = real_rollout(ac, norm, kind, a.seed, a.steps, warm=branch)
+    real_frames, real_r, real_fell = real_rollout(ac, norm, kind, a.seed, a.steps, warm=branch, track=track)
 
     # imagination: same policy, acting on the model's predicted states
     img = Imagination(model)
@@ -152,6 +169,7 @@ def cmd_imag_vs_real(a):
     img.reset(on(obs)[None], torch.as_tensor(np.asarray(acts), dtype=torch.float32)[None])
     rend = make_env(kind, a.seed)
     x, n = float(branch[0][0]), NQ_SKIP[kind]
+    y = float(branch[0][1]) if nskip == 2 else 0.0
     import mujoco
     mm = rend.unwrapped.model
     g = mujoco.mj_name2id(mm, mujoco.mjtObj.mjOBJ_GEOM, "floor")
@@ -160,16 +178,24 @@ def cmd_imag_vs_real(a):
     imag_frames, imag_r, imag_u, imag_fell = [], [], [], None
     for t in range(a.steps):
         with torch.no_grad():
-            at = ac.pi(img.cur).clamp(-1, 1)
+            prev = img.cur; at = ac.pi(prev).clamp(-1, 1)
             mu, ls, rr = img.step(at)
         o_real_units = (img.cur[0] * std + mean).numpy().astype(np.float64)
-        imag_r.append(float(rr.mean(0)[0] * norm.r_std + norm.r_mean))
+        if rk == "track":
+            imag_r.append(float(track.np(o_real_units)))
+        elif rk == "state":
+            imag_r.append(float(state_reward(kind, prev * std + mean, img.cur * std + mean, at)[0]))
+        else:
+            imag_r.append(float(rr.mean(0)[0] * norm.r_std + norm.r_mean))
         imag_u.append(float(mu.var(0, unbiased=False).sum(-1)[0]))
         if imag_fell is None and terminated(kind, torch.as_tensor(o_real_units)[None])[0]:
             imag_fell = t
         x += float(o_real_units[n]) * u.dt                    # obs omits x; integrate forward velocity
         xw = (x + L / 2) % L - L / 2                          # wrap by whole floor-texture periods: stays on the floor, looks seamless
-        rend.unwrapped.set_state(np.concatenate([[xw], o_real_units[:n]]), o_real_units[n:n + u.model.nv])
+        pos = [xw]
+        if nskip == 2:                                        # ant: also integrate lateral velocity
+            y += float(o_real_units[VY[kind]]) * u.dt; pos.append((y + L / 2) % L - L / 2)
+        rend.unwrapped.set_state(np.concatenate([pos, o_real_units[:n]]), o_real_units[n:n + u.model.nv])
         imag_frames.append(render(rend))
 
     if a.clean:
@@ -248,6 +274,10 @@ def main(argv=None):
     p.add_argument("--title", default="")
     p.add_argument("--subtitle", default="")
     p.add_argument("--clean", action="store_true", help="no text: separate panel videos + side-by-side")
+    p.add_argument("--start", choices=["reset", "data"], default="reset",
+                   help="reset: policy warms up from the env's reset; data: branch from a recorded mid-episode state "
+                        "(held-out episode #seed), as imagined rollouts in training start")
+    p.add_argument("--start-src", default="medium", help="data source of the recorded start (final data)")
     p.add_argument("--out", required=True)
     a = p.parse_args(argv)
     (cmd_imag_vs_real if a.mode == "imag-vs-real" else cmd_real_vs_real)(a)

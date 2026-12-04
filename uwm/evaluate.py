@@ -98,6 +98,8 @@ def main(argv=None):
     p.add_argument("--ood-max-episodes", type=int, default=50)
     p.add_argument("--horizon", type=int, default=100)
     p.add_argument("--stride", type=int, default=25)
+    p.add_argument("--src-horizon", type=int, default=25,
+                   help="horizon for the per-source held-out sets (short, so quickly-falling episodes count too)")
     p.add_argument("--max-windows", type=int, default=4000)
     p.add_argument("--feedback", default=None,  # mean | member | syncK
                    help="override the rollout feedback used at training time")
@@ -114,21 +116,34 @@ def main(argv=None):
     fb = a.feedback or ta["feedback"]
 
     sets = {"id": test_eps}
+    srcs = sorted({str(e["src"]) for e in test_eps if "src" in e})
+    if len(srcs) > 1:                                   # held-out episodes of each data source separately
+        for sname in srcs:
+            sets[f"id_{sname}"] = [e for e in test_eps if str(e.get("src")) == sname]
     for spec in a.ood:
         sets[spec] = load_source(spec, a.ood_max_episodes, seed=777)
 
     stats, results, curves = {}, {"run": str(run), "train_args": ta, "eval_feedback": fb}, {}
     for name, eps in sets.items():
-        stats[name] = rollout_stats(model, eps, norm, ta["hist"], a.horizon, a.stride,
-                                    a.max_windows, dev, fb)
+        Hs = a.src_horizon if name.startswith("id_") else a.horizon
+        try:
+            stats[name] = rollout_stats(model, eps, norm, ta["hist"], Hs, min(a.stride, 5) if name.startswith("id_") else a.stride,
+                                        a.max_windows, dev, fb)
+        except ValueError as ex:                        # no episode of this set is long enough
+            print(f"[eval] {name}: skipped ({ex})"); continue
         scalar, per_k = summarize(stats[name])
-        if name != "id":
+        scalar["horizon"] = Hs
+        if not name.startswith("id") and "id" in stats:
             scalar.update(auroc(stats["id"], stats[name], "u_sum"))
+        if not name.startswith("id") and "id" in stats:
             scalar.update({k.replace("err2", "oracle_err"): v
                            for k, v in auroc(stats["id"], stats[name], "err2").items()})
         results[name] = scalar
         for k, v in per_k.items():
             curves[f"{name}|{k}"] = v
+        if name == "id":                                # per-window arrays: Fig.-3-style curves with intervals
+            curves["id|err2_w"] = stats[name]["err2"].astype(np.float32)
+            curves["id|u_w"] = stats[name]["u_sum"].astype(np.float32)
         print(name, json.dumps(scalar, indent=1))
 
     tag = f"eval_{fb}"

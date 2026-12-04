@@ -76,3 +76,21 @@ python -m uwm.aggregate_policy --runs $SCRATCH/uwm_policy --out policy_results.c
 ```
 Main readouts: real return vs. the dataset's average return, and the exploitation gap
 (imagined minus real reward per step; large = the policy exploits model errors).
+
+## Final study (medium + replay + noisy-medium data; Hopper, Walker2d, Ant)
+
+One submission runs everything, chained with Slurm dependencies (`bash slurm/final/submit_final.sh`):
+
+| phase | job | what |
+|---|---|---|
+| 0 | `data.sbatch` | PPO replay buffer (Ant), noisy-medium (`uwm.collect_noisy`: BC copy of medium + noise, started from recorded medium states, noise tuned to 30-60% falls), combined dataset + data report (`uwm.build_final`) |
+| 1-2 | `wm.sbatch` | world models (main design 5 seeds; ablations and data subsets 3 seeds) + uncertainty evaluation per rollout mode and data source |
+| 3-4 | `policy.sbatch` (sweep) | λ ∈ {0.03 … 100} on seeds 0-1 for every method; BC baselines on 5 seeds |
+| 4b | `select.sbatch` | best λ per robot and method (`uwm.final_report select`) |
+| 5 | `policy.sbatch` (final5) | best λ on seeds 2-4 |
+| 6 | `cpu.sbatch` | policy analysis (all runs), signal test incl. oracle (all runs), diagnosis (final runs) |
+| 7 | `post.sbatch` | coverage maps, start check, demos from recorded mid-episode states |
+
+Progress: `bash slurm/final/status.sh`. Results: `bash slurm/final/finish_final.sh` → `results_final/`.
+Ant uses velocity tracking (`envs.Track`, vx → medium mean, vy → 0) with contact forces in the observation.
+Scores are % of the medium data's return; tables report IQM over seeds with 95% bootstrap intervals.
