@@ -1,0 +1,35 @@
+108 policies, 300-step paired rollouts from 32 recorded states each
+
+                         real_fall_rate  model_fall_rate  real_fall_step  model_fall_step  falls_seen  u_before_fall_vs_early  u_before_fall_vs_data  pred_1_50  real_1_50  pred_51_T  real_51_T
+env         setting                                                                                                                                                                             
+halfcheetah epi λ=1.0              0.00             0.00             NaN              NaN         NaN                     NaN                    NaN      14.40       8.69      16.84       0.05
+            epi λ=10.0             0.00             0.00             NaN              NaN         NaN                     NaN                    NaN      13.64       8.61      15.59       0.01
+            epi λ=100.0            0.00             0.00             NaN              NaN         NaN                     NaN                    NaN      13.81       8.60      15.75       0.25
+            epi λ=3.0              0.00             0.00             NaN              NaN         NaN                     NaN                    NaN      14.12       8.72      16.39       0.11
+            epi λ=30.0             0.00             0.00             NaN              NaN         NaN                     NaN                    NaN      13.29       8.65      14.21       0.02
+            no penalty             0.00             0.00             NaN              NaN         NaN                     NaN                    NaN      14.88       8.67      17.62       0.23
+hopper      epi λ=1.0              1.00             0.04          126.24            73.08        0.03                    1.11                   0.38       4.03       4.03       4.41       4.75
+            epi λ=10.0             0.94             0.10          167.32           147.73        0.05                    0.69                   0.12       3.84       3.83       4.01       4.28
+            epi λ=100.0            1.00             1.00           31.00            32.96        0.95                    2.09                   0.28       3.92       3.94       3.65       3.68
+            epi λ=3.0              1.00             0.05          147.68           105.92        0.03                    1.07                   0.22       3.92       3.92       4.25       4.55
+            epi λ=30.0             0.94             0.68           99.01            83.77        0.55                    0.57                   0.07       3.84       3.84       3.81       3.90
+            no penalty             1.00             0.63           70.05           203.84        0.02                    1.33                   9.49       4.27       4.06       4.83       4.23
+walker2d    epi λ=1.0              1.00             0.05           77.74           210.30        0.00                    1.15                   0.84       5.66       5.41       6.12       5.34
+            epi λ=10.0             0.99             0.36           91.27            84.37        0.10                    1.68                   1.64       5.78       5.53       5.98       4.89
+            epi λ=100.0            0.94             0.68           76.07            71.98        0.37                    3.83                   8.66       5.52       5.59       5.30       5.18
+            epi λ=3.0              0.95             0.07          112.22           156.93        0.00                    1.57                   0.93       5.60       5.32       6.26       4.89
+            epi λ=30.0             0.98             0.67           58.05            61.26        0.53                    1.77                   2.05       5.65       5.49       4.93       4.58
+            no penalty             1.00             0.01           57.22           134.00        0.00                    0.99                   3.94       6.33       5.44       6.88       4.19
+
+Which part of the state is the model wrong about? Mean |error| (normalised units), top 5 dims
+  halfcheetah  step 10: z 2.74, vz 2.26, torso ang vel 1.64, front thigh 1.03, front thigh vel 1.02
+  halfcheetah  step 25: z 4.36, vz 2.35, torso ang vel 2.10, back foot vel 1.33, front thigh 1.23
+  halfcheetah  step 50: z 3.02, vx 2.14, torso ang vel 2.11, torso angle 1.99, vz 1.96
+  hopper       step 10: torso ang vel 0.15, thigh vel 0.10, leg vel 0.09, foot vel 0.08, torso angle 0.07
+  hopper       step 25: torso ang vel 0.26, thigh vel 0.19, torso angle 0.19, foot vel 0.13, vx 0.13
+  hopper       step 50: torso ang vel 0.44, torso angle 0.40, thigh vel 0.33, thigh 0.33, z 0.29
+  walker2d     step 10: vz 0.65, torso ang vel 0.58, foot R vel 0.57, foot L vel 0.55, leg L vel 0.52
+  walker2d     step 25: vz 1.25, z 1.11, torso ang vel 1.02, leg L vel 0.89, foot R vel 0.85
+  walker2d     step 50: vz 1.77, z 1.73, leg L 1.43, torso ang vel 1.39, foot R 1.26
+
+-> diagnose.csv
