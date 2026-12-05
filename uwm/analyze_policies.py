@@ -238,7 +238,7 @@ def main(argv=None):
     p = argparse.ArgumentParser()
     p.add_argument("--runs"); p.add_argument("--wm-root"); p.add_argument("--out")
     p.add_argument("--chunk", type=int, default=0); p.add_argument("--nchunks", type=int, default=1)
-    p.add_argument("--filter", default="")
+    p.add_argument("--tag", default="", help="prefix of this submission's chunk files"); p.add_argument("--filter", default="")
     p.add_argument("--no-sens", action="store_true")
     p.add_argument("--summarize"); p.add_argument("--csv", default="analysis.csv")
     a = p.parse_args(argv)
@@ -251,8 +251,8 @@ def main(argv=None):
     per = -(-len(runs) // a.nchunks)                                   # contiguous blocks: one model load per block
     mine = runs[a.chunk * per:(a.chunk + 1) * per]
     outdir = Path(a.out); outdir.mkdir(parents=True, exist_ok=True)
-    fout = outdir / f"chunk{a.chunk:03d}.jsonl"
-    done = {json.loads(l)["run"] for l in fout.read_text().splitlines() if l} if fout.exists() else set()
+    fout = outdir / f"{a.tag}chunk{a.chunk:03d}.jsonl"
+    done = {json.loads(l)["run"] for g in outdir.glob("*.jsonl") for l in g.read_text().splitlines() if l}  # any chunk
     cache = {}
     with open(fout, "a") as f:
         for run in mine:

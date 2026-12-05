@@ -24,7 +24,9 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-NAME = re.compile(r"^(hopper|walker2d|ant|halfcheetah)_(.+?)(?:_lam([0-9.]+))?_s(\d+)$")
+ENVS = ("hopper", "walker2d", "halfcheetah", "antnc", "ant")
+NAME = re.compile(r"^(hopper|walker2d|halfcheetah|antnc|ant)_(.+?)(?:_lam([0-9.]+))?_s(\d+)$")
+GRID = Path(__file__).resolve().parent.parent / "slurm" / "final" / "wm.txt"
 SWEEP_SEEDS = (0, 1)
 N_BOOT = 2000
 
@@ -118,10 +120,13 @@ def load_jsonl(d: Path):
     return pd.DataFrame(rows).drop_duplicates("run", keep="last") if rows else pd.DataFrame()
 
 
-def wm_uncertainty(wm_root: Path, envs=("hopper", "walker2d", "ant")):
+def wm_uncertainty(wm_root: Path, envs=ENVS):
     rows = []
+    mine = {l.split("|")[0] for l in GRID.read_text().splitlines() if l.strip()}   # this study's models only
     for f in wm_root.glob("*/eval_*.json"):
         name = f.parent.name
+        if name not in mine:
+            continue
         m = re.match(r"^(%s)_(.+)_s(\d+)$" % "|".join(envs), name)
         if not m:
             continue
@@ -147,15 +152,18 @@ def wm_uncertainty(wm_root: Path, envs=("hopper", "walker2d", "ant")):
 def fig3_curves(wm_root: Path, out: Path):
     """Fig.-3-style curves averaged over all held-out windows: error vs uncertainty per step, 95% intervals."""
     import matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt
-    envs = ("hopper", "walker2d", "ant")
-    fig, axs = plt.subplots(1, 3, figsize=(13, 3.8))
+    envs = [e for e in ENVS if any(wm_root.glob(f"{e}_main_s*/eval_mean_curves.npz"))]
+    fig, axs = plt.subplots(1, max(len(envs), 1), figsize=(4.4 * max(len(envs), 1), 3.8), squeeze=False)
+    axs = axs[0]
     rows = []
     for ax, env in zip(axs, envs):
         E, U = [], []
         for d in sorted(wm_root.glob(f"{env}_main_s*")):
             f = d / "eval_mean_curves.npz"
             if f.exists():
-                z = np.load(f); E.append(z["id|err2_w"]); U.append(z["id|u_w"])
+                import pickle
+                D = len(pickle.load(open(d / "norm.pkl", "rb"))["mean"])
+                z = np.load(f); E.append(z["id|err2_w"]); U.append(z["id|u_w"] / D)   # both per dimension
         if not E:
             ax.set_title(f"{env}: no results"); continue
         E, U = np.concatenate(E), np.concatenate(U)          # [windows, steps]; mean over dims / sum over dims
@@ -166,12 +174,12 @@ def fig3_curves(wm_root: Path, out: Path):
         e_b = np.array([np.sqrt(E[i].mean(0)) for i in bi]); u_b = np.array([np.sqrt(U[i].mean(0)) for i in bi])
         ax.plot(k, e_m, color="#d62728", lw=2, label="real error (RMSE per dim)")
         ax.fill_between(k, *np.quantile(e_b, [.025, .975], 0), color="#d62728", alpha=.2, lw=0)
-        ax.plot(k, u_m, color="#1f77b4", lw=2, label="paper's uncertainty (sqrt of summed variance)")
+        ax.plot(k, u_m, color="#1f77b4", lw=2, label="paper's uncertainty (epistemic std per dim)")
         ax.fill_between(k, *np.quantile(u_b, [.025, .975], 0), color="#1f77b4", alpha=.2, lw=0)
         ax.set_yscale("log"); ax.set_xlabel("steps ahead"); ax.set_title(f"{env} ({len(E)} held-out windows)")
         for s in (1, 10, 50, 100):
             if s <= len(k):
-                rows.append(dict(env=env, step=s, rmse=float(e_m[s - 1]), sqrt_u=float(u_m[s - 1]),
+                rows.append(dict(env=env, step=s, rmse=float(e_m[s - 1]), epi_std=float(u_m[s - 1]),
                                  ratio=float(e_m[s - 1] / max(u_m[s - 1], 1e-12))))
     axs[0].legend(fontsize=8, frameon=False)
     fig.tight_layout(); fig.savefig(out / "fig3_averaged.png", dpi=150)
@@ -236,6 +244,10 @@ def cmd_report(a):
             from .signal_test import summarize as sig_sum
             print("\n=== Which uncertainty signal tracks the model's error (all policies) ===")
             sig_sum(fin_dir / "signal", prefix="signal")
+        if (fin_dir / "horizon").exists():
+            from .horizon_eval import summarize as hz_sum
+            print("\n=== Short-term vs full-episode success (% of the medium data over the same steps; IQM) ===")
+            hz_sum(fin_dir / "horizon", "horizon.csv")
         if (fin_dir / "diag").exists():
             from .diagnose import summarize as diag_sum
             print("\n=== What the uncertainty misses (final policies, 300-step paired rollouts) ===")
@@ -259,7 +271,7 @@ def cmd_demos(a):
     df = load_runs(Path(a.runs))
     best = {(l.split()[0], l.split()[1]): l.split()[2] for l in Path(a.runs).parent.joinpath("best_lambda.txt").read_text().splitlines() if l.strip()}
     table, _ = summarize_final(df, [(e, m, l) for (e, m), l in best.items()])
-    for env in ("hopper", "walker2d", "ant"):
+    for env in ENVS:
         t = table[table.env == env]
         if t.empty:
             continue
@@ -272,6 +284,8 @@ def cmd_demos(a):
                 continue
             wm = Path(a.wm_root) / Path(json.loads((rd / "result.json").read_text())["args"]["wm"]).name
             for seed in (0, 1):
+                if (Path(a.out) / f"{env}_{label}_start{seed}.mp4").exists():
+                    continue
                 cmd = [sys.executable, "-m", "uwm.demo_video", "imag-vs-real", "--policy", str(rd), "--wm", str(wm),
                        "--start", "data", "--seed", str(seed), "--steps", "300",
                        "--title", f"{env}: {label.replace('_', ' ')}",

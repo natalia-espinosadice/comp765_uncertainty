@@ -105,6 +105,8 @@ def main(argv=None):
     p.add_argument("--pilot", type=int, default=8, help="pilot episodes per noise level when tuning")
     p.add_argument("--max-steps", type=int, default=1000)
     p.add_argument("--seed", type=int, default=0)
+    p.add_argument("--scale", type=float, default=None,
+                   help="fixed noise scale, no tuning (halfcheetah: it never falls, so there is nothing to tune on)")
     p.add_argument("--out", required=True)
     a = p.parse_args(argv)
     torch.set_num_threads(4)
@@ -123,8 +125,8 @@ def main(argv=None):
           f"{med_ret:.0f}), falls {reset_fall:.0%}; clean BC from recorded medium states: falls {clean_fall:.0%}", flush=True)
 
     # tune the noise scale: smallest s on the grid with >= 30% falls, then one bisection step if it overshoots 60%
-    pilots, s_pick, prev = [], None, None
-    for s in S_GRID:
+    pilots, s_pick, prev = [], a.scale, None
+    for s in (S_GRID if a.scale is None else ()):
         fr, rt = fall_rate(env, pi, s, rng, a.pilot, 100_000 + len(pilots) * 1000, a.max_steps)
         pilots.append(dict(scale=s, fall_rate=fr, ret=rt)); print(f"[noisy] pilot s={s}: falls {fr:.0%}, return {rt:.0f}", flush=True)
         if fr >= LO:

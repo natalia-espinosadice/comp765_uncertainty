@@ -11,7 +11,7 @@ set -uo pipefail
 source slurm/final/common.sh
 export MUJOCO_GL=egl
 mkdir -p $FINAL/figs $FINAL/demos
-for ENV in hopper walker2d ant; do
+for ENV in ${POST_ENVS:-hopper walker2d ant}; do
   python -m uwm.coverage_map --data $SCRATCH/final_data/$ENV.npz --wm $WMROOT/${ENV}_main_s0 \
       --states $FINAL/diag/states --out $FINAL/figs/coverage_$ENV
 done

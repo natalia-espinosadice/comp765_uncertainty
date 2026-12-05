@@ -1,0 +1,64 @@
+halfcheetah_main_s0|final:SCRATCH/final_data/halfcheetah.npz|--trunk shared --bootstrap none --members 5 --seed 0|mean,sync5,sync10,sync25,member
+halfcheetah_main_s1|final:SCRATCH/final_data/halfcheetah.npz|--trunk shared --bootstrap none --members 5 --seed 1|mean,sync5,sync10,sync25,member
+halfcheetah_main_s2|final:SCRATCH/final_data/halfcheetah.npz|--trunk shared --bootstrap none --members 5 --seed 2|mean,sync5,sync10,sync25,member
+halfcheetah_main_s3|final:SCRATCH/final_data/halfcheetah.npz|--trunk shared --bootstrap none --members 5 --seed 3|mean,sync5,sync10,sync25,member
+halfcheetah_main_s4|final:SCRATCH/final_data/halfcheetah.npz|--trunk shared --bootstrap none --members 5 --seed 4|mean,sync5,sync10,sync25,member
+halfcheetah_indep_s0|final:SCRATCH/final_data/halfcheetah.npz|--trunk independent --bootstrap none --members 5 --seed 0|mean
+halfcheetah_indep_s1|final:SCRATCH/final_data/halfcheetah.npz|--trunk independent --bootstrap none --members 5 --seed 1|mean
+halfcheetah_indep_s2|final:SCRATCH/final_data/halfcheetah.npz|--trunk independent --bootstrap none --members 5 --seed 2|mean
+halfcheetah_h2_s0|final:SCRATCH/final_data/halfcheetah.npz|--trunk shared --bootstrap none --members 2 --seed 0|mean
+halfcheetah_h2_s1|final:SCRATCH/final_data/halfcheetah.npz|--trunk shared --bootstrap none --members 2 --seed 1|mean
+halfcheetah_h2_s2|final:SCRATCH/final_data/halfcheetah.npz|--trunk shared --bootstrap none --members 2 --seed 2|mean
+halfcheetah_h10_s0|final:SCRATCH/final_data/halfcheetah.npz|--trunk shared --bootstrap none --members 10 --seed 0|mean
+halfcheetah_h10_s1|final:SCRATCH/final_data/halfcheetah.npz|--trunk shared --bootstrap none --members 10 --seed 1|mean
+halfcheetah_h10_s2|final:SCRATCH/final_data/halfcheetah.npz|--trunk shared --bootstrap none --members 10 --seed 2|mean
+halfcheetah_boot_s0|final:SCRATCH/final_data/halfcheetah.npz|--trunk shared --bootstrap poisson --members 5 --seed 0|mean
+halfcheetah_boot_s1|final:SCRATCH/final_data/halfcheetah.npz|--trunk shared --bootstrap poisson --members 5 --seed 1|mean
+halfcheetah_boot_s2|final:SCRATCH/final_data/halfcheetah.npz|--trunk shared --bootstrap poisson --members 5 --seed 2|mean
+halfcheetah_fbmember_s0|final:SCRATCH/final_data/halfcheetah.npz|--trunk shared --bootstrap none --members 5 --feedback member --seed 0|mean,member
+halfcheetah_fbmember_s1|final:SCRATCH/final_data/halfcheetah.npz|--trunk shared --bootstrap none --members 5 --feedback member --seed 1|mean,member
+halfcheetah_fbmember_s2|final:SCRATCH/final_data/halfcheetah.npz|--trunk shared --bootstrap none --members 5 --feedback member --seed 2|mean,member
+halfcheetah_fbsync4_s0|final:SCRATCH/final_data/halfcheetah.npz|--trunk shared --bootstrap none --members 5 --feedback sync4 --seed 0|mean,sync4
+halfcheetah_fbsync4_s1|final:SCRATCH/final_data/halfcheetah.npz|--trunk shared --bootstrap none --members 5 --feedback sync4 --seed 1|mean,sync4
+halfcheetah_fbsync4_s2|final:SCRATCH/final_data/halfcheetah.npz|--trunk shared --bootstrap none --members 5 --feedback sync4 --seed 2|mean,sync4
+halfcheetah_datamedium_s0|final:SCRATCH/final_data/halfcheetah.npz@medium|--trunk shared --bootstrap none --members 5 --seed 0|mean
+halfcheetah_datamedium_s1|final:SCRATCH/final_data/halfcheetah.npz@medium|--trunk shared --bootstrap none --members 5 --seed 1|mean
+halfcheetah_datamedium_s2|final:SCRATCH/final_data/halfcheetah.npz@medium|--trunk shared --bootstrap none --members 5 --seed 2|mean
+halfcheetah_datamedrep_s0|final:SCRATCH/final_data/halfcheetah.npz@medium,replay|--trunk shared --bootstrap none --members 5 --seed 0|mean
+halfcheetah_datamedrep_s1|final:SCRATCH/final_data/halfcheetah.npz@medium,replay|--trunk shared --bootstrap none --members 5 --seed 1|mean
+halfcheetah_datamedrep_s2|final:SCRATCH/final_data/halfcheetah.npz@medium,replay|--trunk shared --bootstrap none --members 5 --seed 2|mean
+halfcheetah_datamednoisy_s0|final:SCRATCH/final_data/halfcheetah.npz@medium,noisy|--trunk shared --bootstrap none --members 5 --seed 0|mean
+halfcheetah_datamednoisy_s1|final:SCRATCH/final_data/halfcheetah.npz@medium,noisy|--trunk shared --bootstrap none --members 5 --seed 1|mean
+halfcheetah_datamednoisy_s2|final:SCRATCH/final_data/halfcheetah.npz@medium,noisy|--trunk shared --bootstrap none --members 5 --seed 2|mean
+antnc_main_s0|final:SCRATCH/final_data/antnc.npz|--trunk shared --bootstrap none --members 5 --seed 0|mean,sync5,sync10,sync25,member
+antnc_main_s1|final:SCRATCH/final_data/antnc.npz|--trunk shared --bootstrap none --members 5 --seed 1|mean,sync5,sync10,sync25,member
+antnc_main_s2|final:SCRATCH/final_data/antnc.npz|--trunk shared --bootstrap none --members 5 --seed 2|mean,sync5,sync10,sync25,member
+antnc_main_s3|final:SCRATCH/final_data/antnc.npz|--trunk shared --bootstrap none --members 5 --seed 3|mean,sync5,sync10,sync25,member
+antnc_main_s4|final:SCRATCH/final_data/antnc.npz|--trunk shared --bootstrap none --members 5 --seed 4|mean,sync5,sync10,sync25,member
+antnc_indep_s0|final:SCRATCH/final_data/antnc.npz|--trunk independent --bootstrap none --members 5 --seed 0|mean
+antnc_indep_s1|final:SCRATCH/final_data/antnc.npz|--trunk independent --bootstrap none --members 5 --seed 1|mean
+antnc_indep_s2|final:SCRATCH/final_data/antnc.npz|--trunk independent --bootstrap none --members 5 --seed 2|mean
+antnc_h2_s0|final:SCRATCH/final_data/antnc.npz|--trunk shared --bootstrap none --members 2 --seed 0|mean
+antnc_h2_s1|final:SCRATCH/final_data/antnc.npz|--trunk shared --bootstrap none --members 2 --seed 1|mean
+antnc_h2_s2|final:SCRATCH/final_data/antnc.npz|--trunk shared --bootstrap none --members 2 --seed 2|mean
+antnc_h10_s0|final:SCRATCH/final_data/antnc.npz|--trunk shared --bootstrap none --members 10 --seed 0|mean
+antnc_h10_s1|final:SCRATCH/final_data/antnc.npz|--trunk shared --bootstrap none --members 10 --seed 1|mean
+antnc_h10_s2|final:SCRATCH/final_data/antnc.npz|--trunk shared --bootstrap none --members 10 --seed 2|mean
+antnc_boot_s0|final:SCRATCH/final_data/antnc.npz|--trunk shared --bootstrap poisson --members 5 --seed 0|mean
+antnc_boot_s1|final:SCRATCH/final_data/antnc.npz|--trunk shared --bootstrap poisson --members 5 --seed 1|mean
+antnc_boot_s2|final:SCRATCH/final_data/antnc.npz|--trunk shared --bootstrap poisson --members 5 --seed 2|mean
+antnc_fbmember_s0|final:SCRATCH/final_data/antnc.npz|--trunk shared --bootstrap none --members 5 --feedback member --seed 0|mean,member
+antnc_fbmember_s1|final:SCRATCH/final_data/antnc.npz|--trunk shared --bootstrap none --members 5 --feedback member --seed 1|mean,member
+antnc_fbmember_s2|final:SCRATCH/final_data/antnc.npz|--trunk shared --bootstrap none --members 5 --feedback member --seed 2|mean,member
+antnc_fbsync4_s0|final:SCRATCH/final_data/antnc.npz|--trunk shared --bootstrap none --members 5 --feedback sync4 --seed 0|mean,sync4
+antnc_fbsync4_s1|final:SCRATCH/final_data/antnc.npz|--trunk shared --bootstrap none --members 5 --feedback sync4 --seed 1|mean,sync4
+antnc_fbsync4_s2|final:SCRATCH/final_data/antnc.npz|--trunk shared --bootstrap none --members 5 --feedback sync4 --seed 2|mean,sync4
+antnc_datamedium_s0|final:SCRATCH/final_data/antnc.npz@medium|--trunk shared --bootstrap none --members 5 --seed 0|mean
+antnc_datamedium_s1|final:SCRATCH/final_data/antnc.npz@medium|--trunk shared --bootstrap none --members 5 --seed 1|mean
+antnc_datamedium_s2|final:SCRATCH/final_data/antnc.npz@medium|--trunk shared --bootstrap none --members 5 --seed 2|mean
+antnc_datamedrep_s0|final:SCRATCH/final_data/antnc.npz@medium,replay|--trunk shared --bootstrap none --members 5 --seed 0|mean
+antnc_datamedrep_s1|final:SCRATCH/final_data/antnc.npz@medium,replay|--trunk shared --bootstrap none --members 5 --seed 1|mean
+antnc_datamedrep_s2|final:SCRATCH/final_data/antnc.npz@medium,replay|--trunk shared --bootstrap none --members 5 --seed 2|mean
+antnc_datamednoisy_s0|final:SCRATCH/final_data/antnc.npz@medium,noisy|--trunk shared --bootstrap none --members 5 --seed 0|mean
+antnc_datamednoisy_s1|final:SCRATCH/final_data/antnc.npz@medium,noisy|--trunk shared --bootstrap none --members 5 --seed 1|mean
+antnc_datamednoisy_s2|final:SCRATCH/final_data/antnc.npz@medium,noisy|--trunk shared --bootstrap none --members 5 --seed 2|mean

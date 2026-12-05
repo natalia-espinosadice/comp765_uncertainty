@@ -12,7 +12,9 @@ Robots: hopper, walker2d, ant (ant uses ANYmal-style velocity tracking, with con
 from pathlib import Path
 
 HERE = Path(__file__).parent
-ENVS = ["hopper", "walker2d", "ant"]
+import os
+ENVS = ["hopper", "walker2d", "ant", "halfcheetah", "antnc"]   # antnc = ant without contact forces (27 dims)
+NEW = os.environ.get("NEW_ENVS", "").split()                   # also write *_new.txt with only these robots
 LAMS = ["0.03", "0.1", "0.3", "1", "3", "10", "30", "100"]
 SWEEP_SEEDS, FINAL_SEEDS = [0, 1], [2, 3, 4]
 DATA = "final:SCRATCH/final_data/{env}.npz"
@@ -50,7 +52,7 @@ def wm_rows():
 # ---------------------------------------------------------------- policies
 # method -> (world-model variant, extra args with @L@ for lambda or None if no lambda, robots or None for all)
 def methods(env):
-    track = env == "ant"
+    track = env in ("ant", "antnc")
     M = {
         "none": ("main", "--penalty none", None),
         "paper": ("main", "--penalty epi --lam 1 --raw", None),               # the paper's exact penalty
@@ -115,10 +117,15 @@ def policy_rows(seeds, final):
 if __name__ == "__main__":
     wm = wm_rows()
     sweep = policy_rows(SWEEP_SEEDS, final=False)
-    sweep += [f"{env}_{m}_s{s}|{wm_name(env, v, s)}|{e}{' --reward track' if env == 'ant' else ''} --seed {s}|"
+    sweep += [f"{env}_{m}_s{s}|{wm_name(env, v, s)}|{e}{' --reward track' if env in ('ant', 'antnc') else ''} --seed {s}|"
               for env in ENVS for m, (v, e) in BC.items() for s in range(5)]
+    sweep = [r.replace(" --reward track --reward track", " --reward track") for r in sweep]
     final5 = policy_rows(FINAL_SEEDS, final=True)
     for name, rows in [("wm.txt", wm), ("sweep.txt", sweep), ("final5.txt", final5)]:
         (HERE / name).write_text("\n".join(rows) + "\n")
         print(f"{name:12s} {len(rows):5d} rows")
+        if NEW:
+            new = [r for r in rows if r.split("_")[0] in NEW]
+            (HERE / name.replace(".txt", "_new.txt")).write_text("\n".join(new) + "\n")
+            print(f"{name.replace('.txt', '_new.txt'):12s} {len(new):5d} rows ({' '.join(NEW)})")
     assert len({r.split('|')[0] for r in sweep}) == len(sweep), "duplicate run names"

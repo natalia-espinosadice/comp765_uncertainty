@@ -6,6 +6,7 @@ Observation layouts (Gymnasium v5, default kwargs):
   walker2d    17 = qpos[1:9]  (z, torso angle, 6 joints)          + qvel[0:9]
   halfcheetah 17 = qpos[1:9]  (z, torso angle, 6 joints)          + qvel[0:9]
   ant        105 = qpos[2:15] (z, quaternion, 8 joints)           + qvel[0:14] + 78 clipped contact forces
+  antnc       27 = ant without the contact forces (as the paper's ANYmal observation, which has none)
 """
 from __future__ import annotations
 
@@ -15,13 +16,28 @@ from pathlib import Path
 import numpy as np
 import torch
 
-KINDS = ("halfcheetah", "hopper", "walker2d", "ant")
-ENV_IDS = {"halfcheetah": "HalfCheetah-v5", "hopper": "Hopper-v5", "walker2d": "Walker2d-v5", "ant": "Ant-v5"}
-NPOS = {"halfcheetah": 8, "hopper": 5, "walker2d": 8, "ant": 13}     # qpos entries in the observation
+KINDS = ("halfcheetah", "hopper", "walker2d", "antnc", "ant")       # antnc before ant (name matching)
+ENV_IDS = {"halfcheetah": "HalfCheetah-v5", "hopper": "Hopper-v5", "walker2d": "Walker2d-v5", "ant": "Ant-v5",
+           "antnc": "AntNoContact-v5"}
+NPOS = {"halfcheetah": 8, "hopper": 5, "walker2d": 8, "ant": 13, "antnc": 13}   # qpos entries in the observation
 VX = dict(NPOS)                                                      # forward velocity = first qvel entry
-VY = {"ant": 14}                                                     # lateral velocity (ant only)
-HEALTHY = {"halfcheetah": 0.0, "hopper": 1.0, "walker2d": 1.0, "ant": 1.0}
-CTRL_W = {"halfcheetah": 0.1, "hopper": 1e-3, "walker2d": 1e-3, "ant": 0.5}
+VY = {"ant": 14, "antnc": 14}                                        # lateral velocity (ant only)
+HEALTHY = {"halfcheetah": 0.0, "hopper": 1.0, "walker2d": 1.0, "ant": 1.0, "antnc": 1.0}
+CTRL_W = {"halfcheetah": 0.1, "hopper": 1e-3, "walker2d": 1e-3, "ant": 0.5, "antnc": 0.5}
+OBS_DIM = {"antnc": 27}                                              # datasets are sliced to this many dims
+
+
+def _register():
+    import gymnasium as gym
+    if "AntNoContact-v5" not in gym.registry:
+        gym.register(id="AntNoContact-v5", entry_point="gymnasium.envs.mujoco.ant_v5:AntEnv", max_episode_steps=1000,
+                     kwargs=dict(include_cfrc_ext_in_observation=False))
+
+
+try:
+    _register()
+except Exception:   # gymnasium missing (e.g. plotting machine)
+    pass
 CONTACT_W = {"ant": 5e-4}
 
 
@@ -34,6 +50,8 @@ def names(kind: str, D: int) -> list[str]:
         "halfcheetah": ["z", "torso angle", "back thigh", "back shin", "back foot", "front thigh", "front shin",
                         "front foot", "vx", "vz", "torso ang vel", "back thigh vel", "back shin vel", "back foot vel",
                         "front thigh vel", "front shin vel", "front foot vel"],
+        "antnc": ["z", "quat w", "quat x", "quat y", "quat z"] + [f"joint {i}" for i in range(8)]
+               + ["vx", "vy", "vz", "roll rate", "pitch rate", "yaw rate"] + [f"joint {i} vel" for i in range(8)],
         "ant": ["z", "quat w", "quat x", "quat y", "quat z"] + [f"joint {i}" for i in range(8)]
                + ["vx", "vy", "vz", "roll rate", "pitch rate", "yaw rate"] + [f"joint {i} vel" for i in range(8)],
     }[kind]
@@ -42,7 +60,7 @@ def names(kind: str, D: int) -> list[str]:
 
 def env_kind(spec: str) -> str:
     """Robot name from a dataset spec. Looks only at dataset / file names, never at directories."""
-    kind, rest = spec.split(":", 1)
+    kind, rest = spec.split("#")[0].split(":", 1)
     if kind == "minari":
         parts = [p.split("/")[1] for p in rest.split("+")]
     elif kind in ("npz", "final"):
@@ -75,7 +93,7 @@ def terminated(kind: str, obs: torch.Tensor) -> torch.Tensor:
         healthy = finite & (obs[:, 1:].abs() < 100).all(-1) & (z > 0.7) & (ang.abs() < 0.2)
     elif kind == "walker2d":
         healthy = finite & (z > 0.8) & (z < 2.0) & (ang > -1.0) & (ang < 1.0)
-    else:  # ant: torso height in [0.2, 1.0] (it flipped or jumped otherwise)
+    else:  # ant / antnc: torso height in [0.2, 1.0] (it flipped or jumped otherwise)
         healthy = finite & (z >= 0.2) & (z <= 1.0)
     return ~healthy
 

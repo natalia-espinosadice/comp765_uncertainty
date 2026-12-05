@@ -270,7 +270,7 @@ def summarize(d: Path, csv: str = "diagnose.csv"):
 def main(argv=None):
     p = argparse.ArgumentParser()
     p.add_argument("--runs"); p.add_argument("--wm-root"); p.add_argument("--out")
-    p.add_argument("--T", type=int, default=300); p.add_argument("--filter", default=KEEP)
+    p.add_argument("--T", type=int, default=300); p.add_argument("--tag", default="", help="prefix of this submission's chunk files"); p.add_argument("--filter", default=KEEP)
     p.add_argument("--chunk", type=int, default=0); p.add_argument("--nchunks", type=int, default=1)
     p.add_argument("--no-states", action="store_true")
     p.add_argument("--list", default="", help="file with run names (one per line): only these")
@@ -285,11 +285,11 @@ def main(argv=None):
         keep = set(Path(a.list).read_text().split())
         runs = [d for d in runs if d.name in keep]
     per = -(-len(runs) // a.nchunks); mine = runs[a.chunk * per:(a.chunk + 1) * per]
-    out = Path(a.out); out.mkdir(parents=True, exist_ok=True); fout = out / f"chunk{a.chunk:03d}.jsonl"
+    out = Path(a.out); out.mkdir(parents=True, exist_ok=True); fout = out / f"{a.tag}chunk{a.chunk:03d}.jsonl"
     sdir = None if a.no_states else out / "states"
     if sdir is not None:
         sdir.mkdir(exist_ok=True)
-    done = {json.loads(l)["run"] for l in fout.read_text().splitlines() if l} if fout.exists() else set()
+    done = {json.loads(l)["run"] for g in out.glob("*.jsonl") for l in g.read_text().splitlines() if l}  # any chunk
     cache = {}
     with open(fout, "a") as f:
         for run in mine:

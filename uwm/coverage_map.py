@@ -72,7 +72,7 @@ def main(argv=None):
     P = lambda x: (x - mu) @ Vt[:2].T
 
     files = sorted(Path(a.states).glob("*.npz"))
-    files = [f for f in files if re.match(kind, f.stem)]
+    files = [f for f in files if re.match(kind + "_", f.stem)]
     if a.groups:
         groups = json.loads(a.groups)
     else:                                                    # method = run name without the seed
