@@ -1,0 +1,54 @@
+[
+ {
+  "env": "walker2d",
+  "source": "medium",
+  "episodes": 1044,
+  "steps": 999613,
+  "mean_return": 5701.642578125,
+  "pct_of_medium": 100.0,
+  "fall_pct": 5.555555555555555,
+  "mean_fall_step": 234.70689655172413,
+  "prefall_transitions": 1538,
+  "prefall_trainable": 940,
+  "prefall_dist_vs_medium": 6.13627592508158
+ },
+ {
+  "env": "walker2d",
+  "source": "replay",
+  "episodes": 7850,
+  "steps": 1015145,
+  "mean_return": 235.29824829101562,
+  "pct_of_medium": 4.126850202672544,
+  "fall_pct": 100.0,
+  "mean_fall_step": 129.31783439490445,
+  "prefall_transitions": 326874,
+  "prefall_trainable": 272179,
+  "prefall_dist_vs_medium": 11.930000676912599
+ },
+ {
+  "env": "walker2d",
+  "source": "noisy",
+  "episodes": 737,
+  "steps": 523011,
+  "mean_return": 4361.6044921875,
+  "pct_of_medium": 76.49733269709489,
+  "fall_pct": 56.98778833107191,
+  "mean_fall_step": 436.1047619047619,
+  "prefall_transitions": 20996,
+  "prefall_trainable": 20758,
+  "prefall_dist_vs_medium": 11.54814443943138
+ },
+ {
+  "env": "walker2d",
+  "source": "all",
+  "episodes": 9631,
+  "steps": 2537769,
+  "mean_return": 1143.6099853515625,
+  "pct_of_medium": 20.057553059168463,
+  "fall_pct": 86.47077146713737,
+  "mean_fall_step": 145.52377521613832,
+  "prefall_transitions": 349408,
+  "prefall_trainable": 293877,
+  "prefall_dist_vs_medium": 12.054169707057872
+ }
+]
