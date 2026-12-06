@@ -1,0 +1,21 @@
+{
+ "env": "halfcheetah",
+ "bc_loss": 0.061034318059682846,
+ "bc_from_reset_return": 15410.6513671875,
+ "bc_from_reset_fall_rate": 0.0,
+ "clean_bc_return": 14794.3310546875,
+ "clean_bc_fall_rate": 0.0,
+ "medium_return": 12089.2099609375,
+ "scale": 1.0,
+ "pilots": [],
+ "episodes": 500,
+ "steps": 500000,
+ "fall_rate": 0.0,
+ "fall_rate_per_level": {
+  "0.5": 0.0,
+  "1.0": 0.0,
+  "2.0": 0.0
+ },
+ "mean_return_after_branch": 5225.27294921875,
+ "mean_steps_after_branch": 1000.0
+}

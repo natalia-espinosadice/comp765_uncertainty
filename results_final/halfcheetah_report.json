@@ -1,0 +1,54 @@
+[
+ {
+  "env": "halfcheetah",
+  "source": "medium",
+  "episodes": 1000,
+  "steps": 1000000,
+  "mean_return": 12089.2099609375,
+  "pct_of_medium": 100.0,
+  "fall_pct": 0.0,
+  "mean_fall_step": NaN,
+  "prefall_transitions": 0,
+  "prefall_trainable": 0,
+  "prefall_dist_vs_medium": NaN
+ },
+ {
+  "env": "halfcheetah",
+  "source": "replay",
+  "episodes": 1008,
+  "steps": 1008000,
+  "mean_return": 75.5567855834961,
+  "pct_of_medium": 0.6249935754911545,
+  "fall_pct": 0.0,
+  "mean_fall_step": NaN,
+  "prefall_transitions": 0,
+  "prefall_trainable": 0,
+  "prefall_dist_vs_medium": NaN
+ },
+ {
+  "env": "halfcheetah",
+  "source": "noisy",
+  "episodes": 500,
+  "steps": 515500,
+  "mean_return": 5225.27294921875,
+  "pct_of_medium": 43.22261724382805,
+  "fall_pct": 0.0,
+  "mean_fall_step": NaN,
+  "prefall_transitions": 0,
+  "prefall_trainable": 0,
+  "prefall_dist_vs_medium": NaN
+ },
+ {
+  "env": "halfcheetah",
+  "source": "all",
+  "episodes": 2508,
+  "steps": 2523500,
+  "mean_return": 5892.34814453125,
+  "pct_of_medium": 48.74055594675359,
+  "fall_pct": 0.0,
+  "mean_fall_step": NaN,
+  "prefall_transitions": 0,
+  "prefall_trainable": 0,
+  "prefall_dist_vs_medium": NaN
+ }
+]
