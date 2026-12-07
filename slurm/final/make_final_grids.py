@@ -15,6 +15,7 @@ HERE = Path(__file__).parent
 import os
 ENVS = ["hopper", "walker2d", "ant", "halfcheetah", "antnc"]   # antnc = ant without contact forces (27 dims)
 NEW = os.environ.get("NEW_ENVS", "").split()                   # also write *_new.txt with only these robots
+NEW_RX = os.environ.get("NEW_RX", "")                           # ... or only rows whose name matches this regex
 LAMS = ["0.03", "0.1", "0.3", "1", "3", "10", "30", "100"]
 SWEEP_SEEDS, FINAL_SEEDS = [0, 1], [2, 3, 4]
 DATA = "final:SCRATCH/final_data/{env}.npz"
@@ -86,6 +87,7 @@ def methods(env):
     for v in WM_DATA:                                                       # data ablation
         M[f"data{v}none"] = (f"data{v}", "--penalty none", None)
         M[f"data{v}epi"] = (f"data{v}", "--penalty epi --lam @L@", True)
+        M[f"data{v}knn"] = (f"data{v}", "--penalty knn --lam @L@", True)   # distance to data, per data mix
     if track:
         M = {k: (w, e + ("" if "--reward" in e else " --reward track"), l) for k, (w, e, l) in M.items()}
     return M
@@ -124,8 +126,10 @@ if __name__ == "__main__":
     for name, rows in [("wm.txt", wm), ("sweep.txt", sweep), ("final5.txt", final5)]:
         (HERE / name).write_text("\n".join(rows) + "\n")
         print(f"{name:12s} {len(rows):5d} rows")
-        if NEW:
-            new = [r for r in rows if r.split("_")[0] in NEW]
+        if NEW or NEW_RX:
+            import re
+            new = [r for r in rows if (r.split("_")[0] in NEW if NEW else True)
+                   and (re.search(NEW_RX, r.split("|")[0]) if NEW_RX else True)]
             (HERE / name.replace(".txt", "_new.txt")).write_text("\n".join(new) + "\n")
-            print(f"{name.replace('.txt', '_new.txt'):12s} {len(new):5d} rows ({' '.join(NEW)})")
+            print(f"{name.replace('.txt', '_new.txt'):12s} {len(new):5d} rows ({' '.join(NEW)} {NEW_RX})")
     assert len({r.split('|')[0] for r in sweep}) == len(sweep), "duplicate run names"

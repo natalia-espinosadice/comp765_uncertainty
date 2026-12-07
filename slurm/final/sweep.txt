@@ -476,6 +476,22 @@ hopper_datamediumepi_lam3_s1|hopper_datamedium_s1|--penalty epi --lam 3 --seed 1
 hopper_datamediumepi_lam10_s1|hopper_datamedium_s1|--penalty epi --lam 10 --seed 1|
 hopper_datamediumepi_lam30_s1|hopper_datamedium_s1|--penalty epi --lam 30 --seed 1|
 hopper_datamediumepi_lam100_s1|hopper_datamedium_s1|--penalty epi --lam 100 --seed 1|
+hopper_datamediumknn_lam0.03_s0|hopper_datamedium_s0|--penalty knn --lam 0.03 --seed 0|
+hopper_datamediumknn_lam0.1_s0|hopper_datamedium_s0|--penalty knn --lam 0.1 --seed 0|
+hopper_datamediumknn_lam0.3_s0|hopper_datamedium_s0|--penalty knn --lam 0.3 --seed 0|
+hopper_datamediumknn_lam1_s0|hopper_datamedium_s0|--penalty knn --lam 1 --seed 0|
+hopper_datamediumknn_lam3_s0|hopper_datamedium_s0|--penalty knn --lam 3 --seed 0|
+hopper_datamediumknn_lam10_s0|hopper_datamedium_s0|--penalty knn --lam 10 --seed 0|
+hopper_datamediumknn_lam30_s0|hopper_datamedium_s0|--penalty knn --lam 30 --seed 0|
+hopper_datamediumknn_lam100_s0|hopper_datamedium_s0|--penalty knn --lam 100 --seed 0|
+hopper_datamediumknn_lam0.03_s1|hopper_datamedium_s1|--penalty knn --lam 0.03 --seed 1|
+hopper_datamediumknn_lam0.1_s1|hopper_datamedium_s1|--penalty knn --lam 0.1 --seed 1|
+hopper_datamediumknn_lam0.3_s1|hopper_datamedium_s1|--penalty knn --lam 0.3 --seed 1|
+hopper_datamediumknn_lam1_s1|hopper_datamedium_s1|--penalty knn --lam 1 --seed 1|
+hopper_datamediumknn_lam3_s1|hopper_datamedium_s1|--penalty knn --lam 3 --seed 1|
+hopper_datamediumknn_lam10_s1|hopper_datamedium_s1|--penalty knn --lam 10 --seed 1|
+hopper_datamediumknn_lam30_s1|hopper_datamedium_s1|--penalty knn --lam 30 --seed 1|
+hopper_datamediumknn_lam100_s1|hopper_datamedium_s1|--penalty knn --lam 100 --seed 1|
 hopper_datamedrepnone_s0|hopper_datamedrep_s0|--penalty none --seed 0|
 hopper_datamedrepnone_s1|hopper_datamedrep_s1|--penalty none --seed 1|
 hopper_datamedrepepi_lam0.03_s0|hopper_datamedrep_s0|--penalty epi --lam 0.03 --seed 0|
@@ -494,6 +510,22 @@ hopper_datamedrepepi_lam3_s1|hopper_datamedrep_s1|--penalty epi --lam 3 --seed 1
 hopper_datamedrepepi_lam10_s1|hopper_datamedrep_s1|--penalty epi --lam 10 --seed 1|
 hopper_datamedrepepi_lam30_s1|hopper_datamedrep_s1|--penalty epi --lam 30 --seed 1|
 hopper_datamedrepepi_lam100_s1|hopper_datamedrep_s1|--penalty epi --lam 100 --seed 1|
+hopper_datamedrepknn_lam0.03_s0|hopper_datamedrep_s0|--penalty knn --lam 0.03 --seed 0|
+hopper_datamedrepknn_lam0.1_s0|hopper_datamedrep_s0|--penalty knn --lam 0.1 --seed 0|
+hopper_datamedrepknn_lam0.3_s0|hopper_datamedrep_s0|--penalty knn --lam 0.3 --seed 0|
+hopper_datamedrepknn_lam1_s0|hopper_datamedrep_s0|--penalty knn --lam 1 --seed 0|
+hopper_datamedrepknn_lam3_s0|hopper_datamedrep_s0|--penalty knn --lam 3 --seed 0|
+hopper_datamedrepknn_lam10_s0|hopper_datamedrep_s0|--penalty knn --lam 10 --seed 0|
+hopper_datamedrepknn_lam30_s0|hopper_datamedrep_s0|--penalty knn --lam 30 --seed 0|
+hopper_datamedrepknn_lam100_s0|hopper_datamedrep_s0|--penalty knn --lam 100 --seed 0|
+hopper_datamedrepknn_lam0.03_s1|hopper_datamedrep_s1|--penalty knn --lam 0.03 --seed 1|
+hopper_datamedrepknn_lam0.1_s1|hopper_datamedrep_s1|--penalty knn --lam 0.1 --seed 1|
+hopper_datamedrepknn_lam0.3_s1|hopper_datamedrep_s1|--penalty knn --lam 0.3 --seed 1|
+hopper_datamedrepknn_lam1_s1|hopper_datamedrep_s1|--penalty knn --lam 1 --seed 1|
+hopper_datamedrepknn_lam3_s1|hopper_datamedrep_s1|--penalty knn --lam 3 --seed 1|
+hopper_datamedrepknn_lam10_s1|hopper_datamedrep_s1|--penalty knn --lam 10 --seed 1|
+hopper_datamedrepknn_lam30_s1|hopper_datamedrep_s1|--penalty knn --lam 30 --seed 1|
+hopper_datamedrepknn_lam100_s1|hopper_datamedrep_s1|--penalty knn --lam 100 --seed 1|
 hopper_datamednoisynone_s0|hopper_datamednoisy_s0|--penalty none --seed 0|
 hopper_datamednoisynone_s1|hopper_datamednoisy_s1|--penalty none --seed 1|
 hopper_datamednoisyepi_lam0.03_s0|hopper_datamednoisy_s0|--penalty epi --lam 0.03 --seed 0|
@@ -512,6 +544,22 @@ hopper_datamednoisyepi_lam3_s1|hopper_datamednoisy_s1|--penalty epi --lam 3 --se
 hopper_datamednoisyepi_lam10_s1|hopper_datamednoisy_s1|--penalty epi --lam 10 --seed 1|
 hopper_datamednoisyepi_lam30_s1|hopper_datamednoisy_s1|--penalty epi --lam 30 --seed 1|
 hopper_datamednoisyepi_lam100_s1|hopper_datamednoisy_s1|--penalty epi --lam 100 --seed 1|
+hopper_datamednoisyknn_lam0.03_s0|hopper_datamednoisy_s0|--penalty knn --lam 0.03 --seed 0|
+hopper_datamednoisyknn_lam0.1_s0|hopper_datamednoisy_s0|--penalty knn --lam 0.1 --seed 0|
+hopper_datamednoisyknn_lam0.3_s0|hopper_datamednoisy_s0|--penalty knn --lam 0.3 --seed 0|
+hopper_datamednoisyknn_lam1_s0|hopper_datamednoisy_s0|--penalty knn --lam 1 --seed 0|
+hopper_datamednoisyknn_lam3_s0|hopper_datamednoisy_s0|--penalty knn --lam 3 --seed 0|
+hopper_datamednoisyknn_lam10_s0|hopper_datamednoisy_s0|--penalty knn --lam 10 --seed 0|
+hopper_datamednoisyknn_lam30_s0|hopper_datamednoisy_s0|--penalty knn --lam 30 --seed 0|
+hopper_datamednoisyknn_lam100_s0|hopper_datamednoisy_s0|--penalty knn --lam 100 --seed 0|
+hopper_datamednoisyknn_lam0.03_s1|hopper_datamednoisy_s1|--penalty knn --lam 0.03 --seed 1|
+hopper_datamednoisyknn_lam0.1_s1|hopper_datamednoisy_s1|--penalty knn --lam 0.1 --seed 1|
+hopper_datamednoisyknn_lam0.3_s1|hopper_datamednoisy_s1|--penalty knn --lam 0.3 --seed 1|
+hopper_datamednoisyknn_lam1_s1|hopper_datamednoisy_s1|--penalty knn --lam 1 --seed 1|
+hopper_datamednoisyknn_lam3_s1|hopper_datamednoisy_s1|--penalty knn --lam 3 --seed 1|
+hopper_datamednoisyknn_lam10_s1|hopper_datamednoisy_s1|--penalty knn --lam 10 --seed 1|
+hopper_datamednoisyknn_lam30_s1|hopper_datamednoisy_s1|--penalty knn --lam 30 --seed 1|
+hopper_datamednoisyknn_lam100_s1|hopper_datamednoisy_s1|--penalty knn --lam 100 --seed 1|
 walker2d_none_s0|walker2d_main_s0|--penalty none --seed 0|
 walker2d_none_s1|walker2d_main_s1|--penalty none --seed 1|
 walker2d_paper_s0|walker2d_main_s0|--penalty epi --lam 1 --raw --seed 0|
@@ -990,6 +1038,22 @@ walker2d_datamediumepi_lam3_s1|walker2d_datamedium_s1|--penalty epi --lam 3 --se
 walker2d_datamediumepi_lam10_s1|walker2d_datamedium_s1|--penalty epi --lam 10 --seed 1|
 walker2d_datamediumepi_lam30_s1|walker2d_datamedium_s1|--penalty epi --lam 30 --seed 1|
 walker2d_datamediumepi_lam100_s1|walker2d_datamedium_s1|--penalty epi --lam 100 --seed 1|
+walker2d_datamediumknn_lam0.03_s0|walker2d_datamedium_s0|--penalty knn --lam 0.03 --seed 0|
+walker2d_datamediumknn_lam0.1_s0|walker2d_datamedium_s0|--penalty knn --lam 0.1 --seed 0|
+walker2d_datamediumknn_lam0.3_s0|walker2d_datamedium_s0|--penalty knn --lam 0.3 --seed 0|
+walker2d_datamediumknn_lam1_s0|walker2d_datamedium_s0|--penalty knn --lam 1 --seed 0|
+walker2d_datamediumknn_lam3_s0|walker2d_datamedium_s0|--penalty knn --lam 3 --seed 0|
+walker2d_datamediumknn_lam10_s0|walker2d_datamedium_s0|--penalty knn --lam 10 --seed 0|
+walker2d_datamediumknn_lam30_s0|walker2d_datamedium_s0|--penalty knn --lam 30 --seed 0|
+walker2d_datamediumknn_lam100_s0|walker2d_datamedium_s0|--penalty knn --lam 100 --seed 0|
+walker2d_datamediumknn_lam0.03_s1|walker2d_datamedium_s1|--penalty knn --lam 0.03 --seed 1|
+walker2d_datamediumknn_lam0.1_s1|walker2d_datamedium_s1|--penalty knn --lam 0.1 --seed 1|
+walker2d_datamediumknn_lam0.3_s1|walker2d_datamedium_s1|--penalty knn --lam 0.3 --seed 1|
+walker2d_datamediumknn_lam1_s1|walker2d_datamedium_s1|--penalty knn --lam 1 --seed 1|
+walker2d_datamediumknn_lam3_s1|walker2d_datamedium_s1|--penalty knn --lam 3 --seed 1|
+walker2d_datamediumknn_lam10_s1|walker2d_datamedium_s1|--penalty knn --lam 10 --seed 1|
+walker2d_datamediumknn_lam30_s1|walker2d_datamedium_s1|--penalty knn --lam 30 --seed 1|
+walker2d_datamediumknn_lam100_s1|walker2d_datamedium_s1|--penalty knn --lam 100 --seed 1|
 walker2d_datamedrepnone_s0|walker2d_datamedrep_s0|--penalty none --seed 0|
 walker2d_datamedrepnone_s1|walker2d_datamedrep_s1|--penalty none --seed 1|
 walker2d_datamedrepepi_lam0.03_s0|walker2d_datamedrep_s0|--penalty epi --lam 0.03 --seed 0|
@@ -1008,6 +1072,22 @@ walker2d_datamedrepepi_lam3_s1|walker2d_datamedrep_s1|--penalty epi --lam 3 --se
 walker2d_datamedrepepi_lam10_s1|walker2d_datamedrep_s1|--penalty epi --lam 10 --seed 1|
 walker2d_datamedrepepi_lam30_s1|walker2d_datamedrep_s1|--penalty epi --lam 30 --seed 1|
 walker2d_datamedrepepi_lam100_s1|walker2d_datamedrep_s1|--penalty epi --lam 100 --seed 1|
+walker2d_datamedrepknn_lam0.03_s0|walker2d_datamedrep_s0|--penalty knn --lam 0.03 --seed 0|
+walker2d_datamedrepknn_lam0.1_s0|walker2d_datamedrep_s0|--penalty knn --lam 0.1 --seed 0|
+walker2d_datamedrepknn_lam0.3_s0|walker2d_datamedrep_s0|--penalty knn --lam 0.3 --seed 0|
+walker2d_datamedrepknn_lam1_s0|walker2d_datamedrep_s0|--penalty knn --lam 1 --seed 0|
+walker2d_datamedrepknn_lam3_s0|walker2d_datamedrep_s0|--penalty knn --lam 3 --seed 0|
+walker2d_datamedrepknn_lam10_s0|walker2d_datamedrep_s0|--penalty knn --lam 10 --seed 0|
+walker2d_datamedrepknn_lam30_s0|walker2d_datamedrep_s0|--penalty knn --lam 30 --seed 0|
+walker2d_datamedrepknn_lam100_s0|walker2d_datamedrep_s0|--penalty knn --lam 100 --seed 0|
+walker2d_datamedrepknn_lam0.03_s1|walker2d_datamedrep_s1|--penalty knn --lam 0.03 --seed 1|
+walker2d_datamedrepknn_lam0.1_s1|walker2d_datamedrep_s1|--penalty knn --lam 0.1 --seed 1|
+walker2d_datamedrepknn_lam0.3_s1|walker2d_datamedrep_s1|--penalty knn --lam 0.3 --seed 1|
+walker2d_datamedrepknn_lam1_s1|walker2d_datamedrep_s1|--penalty knn --lam 1 --seed 1|
+walker2d_datamedrepknn_lam3_s1|walker2d_datamedrep_s1|--penalty knn --lam 3 --seed 1|
+walker2d_datamedrepknn_lam10_s1|walker2d_datamedrep_s1|--penalty knn --lam 10 --seed 1|
+walker2d_datamedrepknn_lam30_s1|walker2d_datamedrep_s1|--penalty knn --lam 30 --seed 1|
+walker2d_datamedrepknn_lam100_s1|walker2d_datamedrep_s1|--penalty knn --lam 100 --seed 1|
 walker2d_datamednoisynone_s0|walker2d_datamednoisy_s0|--penalty none --seed 0|
 walker2d_datamednoisynone_s1|walker2d_datamednoisy_s1|--penalty none --seed 1|
 walker2d_datamednoisyepi_lam0.03_s0|walker2d_datamednoisy_s0|--penalty epi --lam 0.03 --seed 0|
@@ -1026,6 +1106,22 @@ walker2d_datamednoisyepi_lam3_s1|walker2d_datamednoisy_s1|--penalty epi --lam 3 
 walker2d_datamednoisyepi_lam10_s1|walker2d_datamednoisy_s1|--penalty epi --lam 10 --seed 1|
 walker2d_datamednoisyepi_lam30_s1|walker2d_datamednoisy_s1|--penalty epi --lam 30 --seed 1|
 walker2d_datamednoisyepi_lam100_s1|walker2d_datamednoisy_s1|--penalty epi --lam 100 --seed 1|
+walker2d_datamednoisyknn_lam0.03_s0|walker2d_datamednoisy_s0|--penalty knn --lam 0.03 --seed 0|
+walker2d_datamednoisyknn_lam0.1_s0|walker2d_datamednoisy_s0|--penalty knn --lam 0.1 --seed 0|
+walker2d_datamednoisyknn_lam0.3_s0|walker2d_datamednoisy_s0|--penalty knn --lam 0.3 --seed 0|
+walker2d_datamednoisyknn_lam1_s0|walker2d_datamednoisy_s0|--penalty knn --lam 1 --seed 0|
+walker2d_datamednoisyknn_lam3_s0|walker2d_datamednoisy_s0|--penalty knn --lam 3 --seed 0|
+walker2d_datamednoisyknn_lam10_s0|walker2d_datamednoisy_s0|--penalty knn --lam 10 --seed 0|
+walker2d_datamednoisyknn_lam30_s0|walker2d_datamednoisy_s0|--penalty knn --lam 30 --seed 0|
+walker2d_datamednoisyknn_lam100_s0|walker2d_datamednoisy_s0|--penalty knn --lam 100 --seed 0|
+walker2d_datamednoisyknn_lam0.03_s1|walker2d_datamednoisy_s1|--penalty knn --lam 0.03 --seed 1|
+walker2d_datamednoisyknn_lam0.1_s1|walker2d_datamednoisy_s1|--penalty knn --lam 0.1 --seed 1|
+walker2d_datamednoisyknn_lam0.3_s1|walker2d_datamednoisy_s1|--penalty knn --lam 0.3 --seed 1|
+walker2d_datamednoisyknn_lam1_s1|walker2d_datamednoisy_s1|--penalty knn --lam 1 --seed 1|
+walker2d_datamednoisyknn_lam3_s1|walker2d_datamednoisy_s1|--penalty knn --lam 3 --seed 1|
+walker2d_datamednoisyknn_lam10_s1|walker2d_datamednoisy_s1|--penalty knn --lam 10 --seed 1|
+walker2d_datamednoisyknn_lam30_s1|walker2d_datamednoisy_s1|--penalty knn --lam 30 --seed 1|
+walker2d_datamednoisyknn_lam100_s1|walker2d_datamednoisy_s1|--penalty knn --lam 100 --seed 1|
 ant_none_s0|ant_main_s0|--penalty none --reward track --seed 0|
 ant_none_s1|ant_main_s1|--penalty none --reward track --seed 1|
 ant_paper_s0|ant_main_s0|--penalty epi --lam 1 --raw --reward track --seed 0|
@@ -1486,6 +1582,22 @@ ant_datamediumepi_lam3_s1|ant_datamedium_s1|--penalty epi --lam 3 --reward track
 ant_datamediumepi_lam10_s1|ant_datamedium_s1|--penalty epi --lam 10 --reward track --seed 1|
 ant_datamediumepi_lam30_s1|ant_datamedium_s1|--penalty epi --lam 30 --reward track --seed 1|
 ant_datamediumepi_lam100_s1|ant_datamedium_s1|--penalty epi --lam 100 --reward track --seed 1|
+ant_datamediumknn_lam0.03_s0|ant_datamedium_s0|--penalty knn --lam 0.03 --reward track --seed 0|
+ant_datamediumknn_lam0.1_s0|ant_datamedium_s0|--penalty knn --lam 0.1 --reward track --seed 0|
+ant_datamediumknn_lam0.3_s0|ant_datamedium_s0|--penalty knn --lam 0.3 --reward track --seed 0|
+ant_datamediumknn_lam1_s0|ant_datamedium_s0|--penalty knn --lam 1 --reward track --seed 0|
+ant_datamediumknn_lam3_s0|ant_datamedium_s0|--penalty knn --lam 3 --reward track --seed 0|
+ant_datamediumknn_lam10_s0|ant_datamedium_s0|--penalty knn --lam 10 --reward track --seed 0|
+ant_datamediumknn_lam30_s0|ant_datamedium_s0|--penalty knn --lam 30 --reward track --seed 0|
+ant_datamediumknn_lam100_s0|ant_datamedium_s0|--penalty knn --lam 100 --reward track --seed 0|
+ant_datamediumknn_lam0.03_s1|ant_datamedium_s1|--penalty knn --lam 0.03 --reward track --seed 1|
+ant_datamediumknn_lam0.1_s1|ant_datamedium_s1|--penalty knn --lam 0.1 --reward track --seed 1|
+ant_datamediumknn_lam0.3_s1|ant_datamedium_s1|--penalty knn --lam 0.3 --reward track --seed 1|
+ant_datamediumknn_lam1_s1|ant_datamedium_s1|--penalty knn --lam 1 --reward track --seed 1|
+ant_datamediumknn_lam3_s1|ant_datamedium_s1|--penalty knn --lam 3 --reward track --seed 1|
+ant_datamediumknn_lam10_s1|ant_datamedium_s1|--penalty knn --lam 10 --reward track --seed 1|
+ant_datamediumknn_lam30_s1|ant_datamedium_s1|--penalty knn --lam 30 --reward track --seed 1|
+ant_datamediumknn_lam100_s1|ant_datamedium_s1|--penalty knn --lam 100 --reward track --seed 1|
 ant_datamedrepnone_s0|ant_datamedrep_s0|--penalty none --reward track --seed 0|
 ant_datamedrepnone_s1|ant_datamedrep_s1|--penalty none --reward track --seed 1|
 ant_datamedrepepi_lam0.03_s0|ant_datamedrep_s0|--penalty epi --lam 0.03 --reward track --seed 0|
@@ -1504,6 +1616,22 @@ ant_datamedrepepi_lam3_s1|ant_datamedrep_s1|--penalty epi --lam 3 --reward track
 ant_datamedrepepi_lam10_s1|ant_datamedrep_s1|--penalty epi --lam 10 --reward track --seed 1|
 ant_datamedrepepi_lam30_s1|ant_datamedrep_s1|--penalty epi --lam 30 --reward track --seed 1|
 ant_datamedrepepi_lam100_s1|ant_datamedrep_s1|--penalty epi --lam 100 --reward track --seed 1|
+ant_datamedrepknn_lam0.03_s0|ant_datamedrep_s0|--penalty knn --lam 0.03 --reward track --seed 0|
+ant_datamedrepknn_lam0.1_s0|ant_datamedrep_s0|--penalty knn --lam 0.1 --reward track --seed 0|
+ant_datamedrepknn_lam0.3_s0|ant_datamedrep_s0|--penalty knn --lam 0.3 --reward track --seed 0|
+ant_datamedrepknn_lam1_s0|ant_datamedrep_s0|--penalty knn --lam 1 --reward track --seed 0|
+ant_datamedrepknn_lam3_s0|ant_datamedrep_s0|--penalty knn --lam 3 --reward track --seed 0|
+ant_datamedrepknn_lam10_s0|ant_datamedrep_s0|--penalty knn --lam 10 --reward track --seed 0|
+ant_datamedrepknn_lam30_s0|ant_datamedrep_s0|--penalty knn --lam 30 --reward track --seed 0|
+ant_datamedrepknn_lam100_s0|ant_datamedrep_s0|--penalty knn --lam 100 --reward track --seed 0|
+ant_datamedrepknn_lam0.03_s1|ant_datamedrep_s1|--penalty knn --lam 0.03 --reward track --seed 1|
+ant_datamedrepknn_lam0.1_s1|ant_datamedrep_s1|--penalty knn --lam 0.1 --reward track --seed 1|
+ant_datamedrepknn_lam0.3_s1|ant_datamedrep_s1|--penalty knn --lam 0.3 --reward track --seed 1|
+ant_datamedrepknn_lam1_s1|ant_datamedrep_s1|--penalty knn --lam 1 --reward track --seed 1|
+ant_datamedrepknn_lam3_s1|ant_datamedrep_s1|--penalty knn --lam 3 --reward track --seed 1|
+ant_datamedrepknn_lam10_s1|ant_datamedrep_s1|--penalty knn --lam 10 --reward track --seed 1|
+ant_datamedrepknn_lam30_s1|ant_datamedrep_s1|--penalty knn --lam 30 --reward track --seed 1|
+ant_datamedrepknn_lam100_s1|ant_datamedrep_s1|--penalty knn --lam 100 --reward track --seed 1|
 ant_datamednoisynone_s0|ant_datamednoisy_s0|--penalty none --reward track --seed 0|
 ant_datamednoisynone_s1|ant_datamednoisy_s1|--penalty none --reward track --seed 1|
 ant_datamednoisyepi_lam0.03_s0|ant_datamednoisy_s0|--penalty epi --lam 0.03 --reward track --seed 0|
@@ -1522,6 +1650,22 @@ ant_datamednoisyepi_lam3_s1|ant_datamednoisy_s1|--penalty epi --lam 3 --reward t
 ant_datamednoisyepi_lam10_s1|ant_datamednoisy_s1|--penalty epi --lam 10 --reward track --seed 1|
 ant_datamednoisyepi_lam30_s1|ant_datamednoisy_s1|--penalty epi --lam 30 --reward track --seed 1|
 ant_datamednoisyepi_lam100_s1|ant_datamednoisy_s1|--penalty epi --lam 100 --reward track --seed 1|
+ant_datamednoisyknn_lam0.03_s0|ant_datamednoisy_s0|--penalty knn --lam 0.03 --reward track --seed 0|
+ant_datamednoisyknn_lam0.1_s0|ant_datamednoisy_s0|--penalty knn --lam 0.1 --reward track --seed 0|
+ant_datamednoisyknn_lam0.3_s0|ant_datamednoisy_s0|--penalty knn --lam 0.3 --reward track --seed 0|
+ant_datamednoisyknn_lam1_s0|ant_datamednoisy_s0|--penalty knn --lam 1 --reward track --seed 0|
+ant_datamednoisyknn_lam3_s0|ant_datamednoisy_s0|--penalty knn --lam 3 --reward track --seed 0|
+ant_datamednoisyknn_lam10_s0|ant_datamednoisy_s0|--penalty knn --lam 10 --reward track --seed 0|
+ant_datamednoisyknn_lam30_s0|ant_datamednoisy_s0|--penalty knn --lam 30 --reward track --seed 0|
+ant_datamednoisyknn_lam100_s0|ant_datamednoisy_s0|--penalty knn --lam 100 --reward track --seed 0|
+ant_datamednoisyknn_lam0.03_s1|ant_datamednoisy_s1|--penalty knn --lam 0.03 --reward track --seed 1|
+ant_datamednoisyknn_lam0.1_s1|ant_datamednoisy_s1|--penalty knn --lam 0.1 --reward track --seed 1|
+ant_datamednoisyknn_lam0.3_s1|ant_datamednoisy_s1|--penalty knn --lam 0.3 --reward track --seed 1|
+ant_datamednoisyknn_lam1_s1|ant_datamednoisy_s1|--penalty knn --lam 1 --reward track --seed 1|
+ant_datamednoisyknn_lam3_s1|ant_datamednoisy_s1|--penalty knn --lam 3 --reward track --seed 1|
+ant_datamednoisyknn_lam10_s1|ant_datamednoisy_s1|--penalty knn --lam 10 --reward track --seed 1|
+ant_datamednoisyknn_lam30_s1|ant_datamednoisy_s1|--penalty knn --lam 30 --reward track --seed 1|
+ant_datamednoisyknn_lam100_s1|ant_datamednoisy_s1|--penalty knn --lam 100 --reward track --seed 1|
 halfcheetah_none_s0|halfcheetah_main_s0|--penalty none --seed 0|
 halfcheetah_none_s1|halfcheetah_main_s1|--penalty none --seed 1|
 halfcheetah_paper_s0|halfcheetah_main_s0|--penalty epi --lam 1 --raw --seed 0|
@@ -2000,6 +2144,22 @@ halfcheetah_datamediumepi_lam3_s1|halfcheetah_datamedium_s1|--penalty epi --lam 
 halfcheetah_datamediumepi_lam10_s1|halfcheetah_datamedium_s1|--penalty epi --lam 10 --seed 1|
 halfcheetah_datamediumepi_lam30_s1|halfcheetah_datamedium_s1|--penalty epi --lam 30 --seed 1|
 halfcheetah_datamediumepi_lam100_s1|halfcheetah_datamedium_s1|--penalty epi --lam 100 --seed 1|
+halfcheetah_datamediumknn_lam0.03_s0|halfcheetah_datamedium_s0|--penalty knn --lam 0.03 --seed 0|
+halfcheetah_datamediumknn_lam0.1_s0|halfcheetah_datamedium_s0|--penalty knn --lam 0.1 --seed 0|
+halfcheetah_datamediumknn_lam0.3_s0|halfcheetah_datamedium_s0|--penalty knn --lam 0.3 --seed 0|
+halfcheetah_datamediumknn_lam1_s0|halfcheetah_datamedium_s0|--penalty knn --lam 1 --seed 0|
+halfcheetah_datamediumknn_lam3_s0|halfcheetah_datamedium_s0|--penalty knn --lam 3 --seed 0|
+halfcheetah_datamediumknn_lam10_s0|halfcheetah_datamedium_s0|--penalty knn --lam 10 --seed 0|
+halfcheetah_datamediumknn_lam30_s0|halfcheetah_datamedium_s0|--penalty knn --lam 30 --seed 0|
+halfcheetah_datamediumknn_lam100_s0|halfcheetah_datamedium_s0|--penalty knn --lam 100 --seed 0|
+halfcheetah_datamediumknn_lam0.03_s1|halfcheetah_datamedium_s1|--penalty knn --lam 0.03 --seed 1|
+halfcheetah_datamediumknn_lam0.1_s1|halfcheetah_datamedium_s1|--penalty knn --lam 0.1 --seed 1|
+halfcheetah_datamediumknn_lam0.3_s1|halfcheetah_datamedium_s1|--penalty knn --lam 0.3 --seed 1|
+halfcheetah_datamediumknn_lam1_s1|halfcheetah_datamedium_s1|--penalty knn --lam 1 --seed 1|
+halfcheetah_datamediumknn_lam3_s1|halfcheetah_datamedium_s1|--penalty knn --lam 3 --seed 1|
+halfcheetah_datamediumknn_lam10_s1|halfcheetah_datamedium_s1|--penalty knn --lam 10 --seed 1|
+halfcheetah_datamediumknn_lam30_s1|halfcheetah_datamedium_s1|--penalty knn --lam 30 --seed 1|
+halfcheetah_datamediumknn_lam100_s1|halfcheetah_datamedium_s1|--penalty knn --lam 100 --seed 1|
 halfcheetah_datamedrepnone_s0|halfcheetah_datamedrep_s0|--penalty none --seed 0|
 halfcheetah_datamedrepnone_s1|halfcheetah_datamedrep_s1|--penalty none --seed 1|
 halfcheetah_datamedrepepi_lam0.03_s0|halfcheetah_datamedrep_s0|--penalty epi --lam 0.03 --seed 0|
@@ -2018,6 +2178,22 @@ halfcheetah_datamedrepepi_lam3_s1|halfcheetah_datamedrep_s1|--penalty epi --lam 
 halfcheetah_datamedrepepi_lam10_s1|halfcheetah_datamedrep_s1|--penalty epi --lam 10 --seed 1|
 halfcheetah_datamedrepepi_lam30_s1|halfcheetah_datamedrep_s1|--penalty epi --lam 30 --seed 1|
 halfcheetah_datamedrepepi_lam100_s1|halfcheetah_datamedrep_s1|--penalty epi --lam 100 --seed 1|
+halfcheetah_datamedrepknn_lam0.03_s0|halfcheetah_datamedrep_s0|--penalty knn --lam 0.03 --seed 0|
+halfcheetah_datamedrepknn_lam0.1_s0|halfcheetah_datamedrep_s0|--penalty knn --lam 0.1 --seed 0|
+halfcheetah_datamedrepknn_lam0.3_s0|halfcheetah_datamedrep_s0|--penalty knn --lam 0.3 --seed 0|
+halfcheetah_datamedrepknn_lam1_s0|halfcheetah_datamedrep_s0|--penalty knn --lam 1 --seed 0|
+halfcheetah_datamedrepknn_lam3_s0|halfcheetah_datamedrep_s0|--penalty knn --lam 3 --seed 0|
+halfcheetah_datamedrepknn_lam10_s0|halfcheetah_datamedrep_s0|--penalty knn --lam 10 --seed 0|
+halfcheetah_datamedrepknn_lam30_s0|halfcheetah_datamedrep_s0|--penalty knn --lam 30 --seed 0|
+halfcheetah_datamedrepknn_lam100_s0|halfcheetah_datamedrep_s0|--penalty knn --lam 100 --seed 0|
+halfcheetah_datamedrepknn_lam0.03_s1|halfcheetah_datamedrep_s1|--penalty knn --lam 0.03 --seed 1|
+halfcheetah_datamedrepknn_lam0.1_s1|halfcheetah_datamedrep_s1|--penalty knn --lam 0.1 --seed 1|
+halfcheetah_datamedrepknn_lam0.3_s1|halfcheetah_datamedrep_s1|--penalty knn --lam 0.3 --seed 1|
+halfcheetah_datamedrepknn_lam1_s1|halfcheetah_datamedrep_s1|--penalty knn --lam 1 --seed 1|
+halfcheetah_datamedrepknn_lam3_s1|halfcheetah_datamedrep_s1|--penalty knn --lam 3 --seed 1|
+halfcheetah_datamedrepknn_lam10_s1|halfcheetah_datamedrep_s1|--penalty knn --lam 10 --seed 1|
+halfcheetah_datamedrepknn_lam30_s1|halfcheetah_datamedrep_s1|--penalty knn --lam 30 --seed 1|
+halfcheetah_datamedrepknn_lam100_s1|halfcheetah_datamedrep_s1|--penalty knn --lam 100 --seed 1|
 halfcheetah_datamednoisynone_s0|halfcheetah_datamednoisy_s0|--penalty none --seed 0|
 halfcheetah_datamednoisynone_s1|halfcheetah_datamednoisy_s1|--penalty none --seed 1|
 halfcheetah_datamednoisyepi_lam0.03_s0|halfcheetah_datamednoisy_s0|--penalty epi --lam 0.03 --seed 0|
@@ -2036,6 +2212,22 @@ halfcheetah_datamednoisyepi_lam3_s1|halfcheetah_datamednoisy_s1|--penalty epi --
 halfcheetah_datamednoisyepi_lam10_s1|halfcheetah_datamednoisy_s1|--penalty epi --lam 10 --seed 1|
 halfcheetah_datamednoisyepi_lam30_s1|halfcheetah_datamednoisy_s1|--penalty epi --lam 30 --seed 1|
 halfcheetah_datamednoisyepi_lam100_s1|halfcheetah_datamednoisy_s1|--penalty epi --lam 100 --seed 1|
+halfcheetah_datamednoisyknn_lam0.03_s0|halfcheetah_datamednoisy_s0|--penalty knn --lam 0.03 --seed 0|
+halfcheetah_datamednoisyknn_lam0.1_s0|halfcheetah_datamednoisy_s0|--penalty knn --lam 0.1 --seed 0|
+halfcheetah_datamednoisyknn_lam0.3_s0|halfcheetah_datamednoisy_s0|--penalty knn --lam 0.3 --seed 0|
+halfcheetah_datamednoisyknn_lam1_s0|halfcheetah_datamednoisy_s0|--penalty knn --lam 1 --seed 0|
+halfcheetah_datamednoisyknn_lam3_s0|halfcheetah_datamednoisy_s0|--penalty knn --lam 3 --seed 0|
+halfcheetah_datamednoisyknn_lam10_s0|halfcheetah_datamednoisy_s0|--penalty knn --lam 10 --seed 0|
+halfcheetah_datamednoisyknn_lam30_s0|halfcheetah_datamednoisy_s0|--penalty knn --lam 30 --seed 0|
+halfcheetah_datamednoisyknn_lam100_s0|halfcheetah_datamednoisy_s0|--penalty knn --lam 100 --seed 0|
+halfcheetah_datamednoisyknn_lam0.03_s1|halfcheetah_datamednoisy_s1|--penalty knn --lam 0.03 --seed 1|
+halfcheetah_datamednoisyknn_lam0.1_s1|halfcheetah_datamednoisy_s1|--penalty knn --lam 0.1 --seed 1|
+halfcheetah_datamednoisyknn_lam0.3_s1|halfcheetah_datamednoisy_s1|--penalty knn --lam 0.3 --seed 1|
+halfcheetah_datamednoisyknn_lam1_s1|halfcheetah_datamednoisy_s1|--penalty knn --lam 1 --seed 1|
+halfcheetah_datamednoisyknn_lam3_s1|halfcheetah_datamednoisy_s1|--penalty knn --lam 3 --seed 1|
+halfcheetah_datamednoisyknn_lam10_s1|halfcheetah_datamednoisy_s1|--penalty knn --lam 10 --seed 1|
+halfcheetah_datamednoisyknn_lam30_s1|halfcheetah_datamednoisy_s1|--penalty knn --lam 30 --seed 1|
+halfcheetah_datamednoisyknn_lam100_s1|halfcheetah_datamednoisy_s1|--penalty knn --lam 100 --seed 1|
 antnc_none_s0|antnc_main_s0|--penalty none --reward track --seed 0|
 antnc_none_s1|antnc_main_s1|--penalty none --reward track --seed 1|
 antnc_paper_s0|antnc_main_s0|--penalty epi --lam 1 --raw --reward track --seed 0|
@@ -2496,6 +2688,22 @@ antnc_datamediumepi_lam3_s1|antnc_datamedium_s1|--penalty epi --lam 3 --reward t
 antnc_datamediumepi_lam10_s1|antnc_datamedium_s1|--penalty epi --lam 10 --reward track --seed 1|
 antnc_datamediumepi_lam30_s1|antnc_datamedium_s1|--penalty epi --lam 30 --reward track --seed 1|
 antnc_datamediumepi_lam100_s1|antnc_datamedium_s1|--penalty epi --lam 100 --reward track --seed 1|
+antnc_datamediumknn_lam0.03_s0|antnc_datamedium_s0|--penalty knn --lam 0.03 --reward track --seed 0|
+antnc_datamediumknn_lam0.1_s0|antnc_datamedium_s0|--penalty knn --lam 0.1 --reward track --seed 0|
+antnc_datamediumknn_lam0.3_s0|antnc_datamedium_s0|--penalty knn --lam 0.3 --reward track --seed 0|
+antnc_datamediumknn_lam1_s0|antnc_datamedium_s0|--penalty knn --lam 1 --reward track --seed 0|
+antnc_datamediumknn_lam3_s0|antnc_datamedium_s0|--penalty knn --lam 3 --reward track --seed 0|
+antnc_datamediumknn_lam10_s0|antnc_datamedium_s0|--penalty knn --lam 10 --reward track --seed 0|
+antnc_datamediumknn_lam30_s0|antnc_datamedium_s0|--penalty knn --lam 30 --reward track --seed 0|
+antnc_datamediumknn_lam100_s0|antnc_datamedium_s0|--penalty knn --lam 100 --reward track --seed 0|
+antnc_datamediumknn_lam0.03_s1|antnc_datamedium_s1|--penalty knn --lam 0.03 --reward track --seed 1|
+antnc_datamediumknn_lam0.1_s1|antnc_datamedium_s1|--penalty knn --lam 0.1 --reward track --seed 1|
+antnc_datamediumknn_lam0.3_s1|antnc_datamedium_s1|--penalty knn --lam 0.3 --reward track --seed 1|
+antnc_datamediumknn_lam1_s1|antnc_datamedium_s1|--penalty knn --lam 1 --reward track --seed 1|
+antnc_datamediumknn_lam3_s1|antnc_datamedium_s1|--penalty knn --lam 3 --reward track --seed 1|
+antnc_datamediumknn_lam10_s1|antnc_datamedium_s1|--penalty knn --lam 10 --reward track --seed 1|
+antnc_datamediumknn_lam30_s1|antnc_datamedium_s1|--penalty knn --lam 30 --reward track --seed 1|
+antnc_datamediumknn_lam100_s1|antnc_datamedium_s1|--penalty knn --lam 100 --reward track --seed 1|
 antnc_datamedrepnone_s0|antnc_datamedrep_s0|--penalty none --reward track --seed 0|
 antnc_datamedrepnone_s1|antnc_datamedrep_s1|--penalty none --reward track --seed 1|
 antnc_datamedrepepi_lam0.03_s0|antnc_datamedrep_s0|--penalty epi --lam 0.03 --reward track --seed 0|
@@ -2514,6 +2722,22 @@ antnc_datamedrepepi_lam3_s1|antnc_datamedrep_s1|--penalty epi --lam 3 --reward t
 antnc_datamedrepepi_lam10_s1|antnc_datamedrep_s1|--penalty epi --lam 10 --reward track --seed 1|
 antnc_datamedrepepi_lam30_s1|antnc_datamedrep_s1|--penalty epi --lam 30 --reward track --seed 1|
 antnc_datamedrepepi_lam100_s1|antnc_datamedrep_s1|--penalty epi --lam 100 --reward track --seed 1|
+antnc_datamedrepknn_lam0.03_s0|antnc_datamedrep_s0|--penalty knn --lam 0.03 --reward track --seed 0|
+antnc_datamedrepknn_lam0.1_s0|antnc_datamedrep_s0|--penalty knn --lam 0.1 --reward track --seed 0|
+antnc_datamedrepknn_lam0.3_s0|antnc_datamedrep_s0|--penalty knn --lam 0.3 --reward track --seed 0|
+antnc_datamedrepknn_lam1_s0|antnc_datamedrep_s0|--penalty knn --lam 1 --reward track --seed 0|
+antnc_datamedrepknn_lam3_s0|antnc_datamedrep_s0|--penalty knn --lam 3 --reward track --seed 0|
+antnc_datamedrepknn_lam10_s0|antnc_datamedrep_s0|--penalty knn --lam 10 --reward track --seed 0|
+antnc_datamedrepknn_lam30_s0|antnc_datamedrep_s0|--penalty knn --lam 30 --reward track --seed 0|
+antnc_datamedrepknn_lam100_s0|antnc_datamedrep_s0|--penalty knn --lam 100 --reward track --seed 0|
+antnc_datamedrepknn_lam0.03_s1|antnc_datamedrep_s1|--penalty knn --lam 0.03 --reward track --seed 1|
+antnc_datamedrepknn_lam0.1_s1|antnc_datamedrep_s1|--penalty knn --lam 0.1 --reward track --seed 1|
+antnc_datamedrepknn_lam0.3_s1|antnc_datamedrep_s1|--penalty knn --lam 0.3 --reward track --seed 1|
+antnc_datamedrepknn_lam1_s1|antnc_datamedrep_s1|--penalty knn --lam 1 --reward track --seed 1|
+antnc_datamedrepknn_lam3_s1|antnc_datamedrep_s1|--penalty knn --lam 3 --reward track --seed 1|
+antnc_datamedrepknn_lam10_s1|antnc_datamedrep_s1|--penalty knn --lam 10 --reward track --seed 1|
+antnc_datamedrepknn_lam30_s1|antnc_datamedrep_s1|--penalty knn --lam 30 --reward track --seed 1|
+antnc_datamedrepknn_lam100_s1|antnc_datamedrep_s1|--penalty knn --lam 100 --reward track --seed 1|
 antnc_datamednoisynone_s0|antnc_datamednoisy_s0|--penalty none --reward track --seed 0|
 antnc_datamednoisynone_s1|antnc_datamednoisy_s1|--penalty none --reward track --seed 1|
 antnc_datamednoisyepi_lam0.03_s0|antnc_datamednoisy_s0|--penalty epi --lam 0.03 --reward track --seed 0|
@@ -2532,6 +2756,22 @@ antnc_datamednoisyepi_lam3_s1|antnc_datamednoisy_s1|--penalty epi --lam 3 --rewa
 antnc_datamednoisyepi_lam10_s1|antnc_datamednoisy_s1|--penalty epi --lam 10 --reward track --seed 1|
 antnc_datamednoisyepi_lam30_s1|antnc_datamednoisy_s1|--penalty epi --lam 30 --reward track --seed 1|
 antnc_datamednoisyepi_lam100_s1|antnc_datamednoisy_s1|--penalty epi --lam 100 --reward track --seed 1|
+antnc_datamednoisyknn_lam0.03_s0|antnc_datamednoisy_s0|--penalty knn --lam 0.03 --reward track --seed 0|
+antnc_datamednoisyknn_lam0.1_s0|antnc_datamednoisy_s0|--penalty knn --lam 0.1 --reward track --seed 0|
+antnc_datamednoisyknn_lam0.3_s0|antnc_datamednoisy_s0|--penalty knn --lam 0.3 --reward track --seed 0|
+antnc_datamednoisyknn_lam1_s0|antnc_datamednoisy_s0|--penalty knn --lam 1 --reward track --seed 0|
+antnc_datamednoisyknn_lam3_s0|antnc_datamednoisy_s0|--penalty knn --lam 3 --reward track --seed 0|
+antnc_datamednoisyknn_lam10_s0|antnc_datamednoisy_s0|--penalty knn --lam 10 --reward track --seed 0|
+antnc_datamednoisyknn_lam30_s0|antnc_datamednoisy_s0|--penalty knn --lam 30 --reward track --seed 0|
+antnc_datamednoisyknn_lam100_s0|antnc_datamednoisy_s0|--penalty knn --lam 100 --reward track --seed 0|
+antnc_datamednoisyknn_lam0.03_s1|antnc_datamednoisy_s1|--penalty knn --lam 0.03 --reward track --seed 1|
+antnc_datamednoisyknn_lam0.1_s1|antnc_datamednoisy_s1|--penalty knn --lam 0.1 --reward track --seed 1|
+antnc_datamednoisyknn_lam0.3_s1|antnc_datamednoisy_s1|--penalty knn --lam 0.3 --reward track --seed 1|
+antnc_datamednoisyknn_lam1_s1|antnc_datamednoisy_s1|--penalty knn --lam 1 --reward track --seed 1|
+antnc_datamednoisyknn_lam3_s1|antnc_datamednoisy_s1|--penalty knn --lam 3 --reward track --seed 1|
+antnc_datamednoisyknn_lam10_s1|antnc_datamednoisy_s1|--penalty knn --lam 10 --reward track --seed 1|
+antnc_datamednoisyknn_lam30_s1|antnc_datamednoisy_s1|--penalty knn --lam 30 --reward track --seed 1|
+antnc_datamednoisyknn_lam100_s1|antnc_datamednoisy_s1|--penalty knn --lam 100 --reward track --seed 1|
 hopper_bc_s0|hopper_main_s0|--iters 0 --init-bc --bc-pretrain-iters 20000 --penalty none --seed 0|
 hopper_bc_s1|hopper_main_s1|--iters 0 --init-bc --bc-pretrain-iters 20000 --penalty none --seed 1|
 hopper_bc_s2|hopper_main_s2|--iters 0 --init-bc --bc-pretrain-iters 20000 --penalty none --seed 2|

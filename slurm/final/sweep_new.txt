@@ -1,1030 +1,192 @@
-halfcheetah_none_s0|halfcheetah_main_s0|--penalty none --seed 0|
-halfcheetah_none_s1|halfcheetah_main_s1|--penalty none --seed 1|
-halfcheetah_paper_s0|halfcheetah_main_s0|--penalty epi --lam 1 --raw --seed 0|
-halfcheetah_paper_s1|halfcheetah_main_s1|--penalty epi --lam 1 --raw --seed 1|
-halfcheetah_epi_lam0.03_s0|halfcheetah_main_s0|--penalty epi --lam 0.03 --seed 0|
-halfcheetah_epi_lam0.1_s0|halfcheetah_main_s0|--penalty epi --lam 0.1 --seed 0|
-halfcheetah_epi_lam0.3_s0|halfcheetah_main_s0|--penalty epi --lam 0.3 --seed 0|
-halfcheetah_epi_lam1_s0|halfcheetah_main_s0|--penalty epi --lam 1 --seed 0|
-halfcheetah_epi_lam3_s0|halfcheetah_main_s0|--penalty epi --lam 3 --seed 0|
-halfcheetah_epi_lam10_s0|halfcheetah_main_s0|--penalty epi --lam 10 --seed 0|
-halfcheetah_epi_lam30_s0|halfcheetah_main_s0|--penalty epi --lam 30 --seed 0|
-halfcheetah_epi_lam100_s0|halfcheetah_main_s0|--penalty epi --lam 100 --seed 0|
-halfcheetah_epi_lam0.03_s1|halfcheetah_main_s1|--penalty epi --lam 0.03 --seed 1|
-halfcheetah_epi_lam0.1_s1|halfcheetah_main_s1|--penalty epi --lam 0.1 --seed 1|
-halfcheetah_epi_lam0.3_s1|halfcheetah_main_s1|--penalty epi --lam 0.3 --seed 1|
-halfcheetah_epi_lam1_s1|halfcheetah_main_s1|--penalty epi --lam 1 --seed 1|
-halfcheetah_epi_lam3_s1|halfcheetah_main_s1|--penalty epi --lam 3 --seed 1|
-halfcheetah_epi_lam10_s1|halfcheetah_main_s1|--penalty epi --lam 10 --seed 1|
-halfcheetah_epi_lam30_s1|halfcheetah_main_s1|--penalty epi --lam 30 --seed 1|
-halfcheetah_epi_lam100_s1|halfcheetah_main_s1|--penalty epi --lam 100 --seed 1|
-halfcheetah_pair_lam0.03_s0|halfcheetah_main_s0|--penalty pair --lam 0.03 --seed 0|
-halfcheetah_pair_lam0.1_s0|halfcheetah_main_s0|--penalty pair --lam 0.1 --seed 0|
-halfcheetah_pair_lam0.3_s0|halfcheetah_main_s0|--penalty pair --lam 0.3 --seed 0|
-halfcheetah_pair_lam1_s0|halfcheetah_main_s0|--penalty pair --lam 1 --seed 0|
-halfcheetah_pair_lam3_s0|halfcheetah_main_s0|--penalty pair --lam 3 --seed 0|
-halfcheetah_pair_lam10_s0|halfcheetah_main_s0|--penalty pair --lam 10 --seed 0|
-halfcheetah_pair_lam30_s0|halfcheetah_main_s0|--penalty pair --lam 30 --seed 0|
-halfcheetah_pair_lam100_s0|halfcheetah_main_s0|--penalty pair --lam 100 --seed 0|
-halfcheetah_pair_lam0.03_s1|halfcheetah_main_s1|--penalty pair --lam 0.03 --seed 1|
-halfcheetah_pair_lam0.1_s1|halfcheetah_main_s1|--penalty pair --lam 0.1 --seed 1|
-halfcheetah_pair_lam0.3_s1|halfcheetah_main_s1|--penalty pair --lam 0.3 --seed 1|
-halfcheetah_pair_lam1_s1|halfcheetah_main_s1|--penalty pair --lam 1 --seed 1|
-halfcheetah_pair_lam3_s1|halfcheetah_main_s1|--penalty pair --lam 3 --seed 1|
-halfcheetah_pair_lam10_s1|halfcheetah_main_s1|--penalty pair --lam 10 --seed 1|
-halfcheetah_pair_lam30_s1|halfcheetah_main_s1|--penalty pair --lam 30 --seed 1|
-halfcheetah_pair_lam100_s1|halfcheetah_main_s1|--penalty pair --lam 100 --seed 1|
-halfcheetah_ale_lam0.03_s0|halfcheetah_main_s0|--penalty ale --lam 0.03 --seed 0|
-halfcheetah_ale_lam0.1_s0|halfcheetah_main_s0|--penalty ale --lam 0.1 --seed 0|
-halfcheetah_ale_lam0.3_s0|halfcheetah_main_s0|--penalty ale --lam 0.3 --seed 0|
-halfcheetah_ale_lam1_s0|halfcheetah_main_s0|--penalty ale --lam 1 --seed 0|
-halfcheetah_ale_lam3_s0|halfcheetah_main_s0|--penalty ale --lam 3 --seed 0|
-halfcheetah_ale_lam10_s0|halfcheetah_main_s0|--penalty ale --lam 10 --seed 0|
-halfcheetah_ale_lam30_s0|halfcheetah_main_s0|--penalty ale --lam 30 --seed 0|
-halfcheetah_ale_lam100_s0|halfcheetah_main_s0|--penalty ale --lam 100 --seed 0|
-halfcheetah_ale_lam0.03_s1|halfcheetah_main_s1|--penalty ale --lam 0.03 --seed 1|
-halfcheetah_ale_lam0.1_s1|halfcheetah_main_s1|--penalty ale --lam 0.1 --seed 1|
-halfcheetah_ale_lam0.3_s1|halfcheetah_main_s1|--penalty ale --lam 0.3 --seed 1|
-halfcheetah_ale_lam1_s1|halfcheetah_main_s1|--penalty ale --lam 1 --seed 1|
-halfcheetah_ale_lam3_s1|halfcheetah_main_s1|--penalty ale --lam 3 --seed 1|
-halfcheetah_ale_lam10_s1|halfcheetah_main_s1|--penalty ale --lam 10 --seed 1|
-halfcheetah_ale_lam30_s1|halfcheetah_main_s1|--penalty ale --lam 30 --seed 1|
-halfcheetah_ale_lam100_s1|halfcheetah_main_s1|--penalty ale --lam 100 --seed 1|
-halfcheetah_knn_lam0.03_s0|halfcheetah_main_s0|--penalty knn --lam 0.03 --seed 0|
-halfcheetah_knn_lam0.1_s0|halfcheetah_main_s0|--penalty knn --lam 0.1 --seed 0|
-halfcheetah_knn_lam0.3_s0|halfcheetah_main_s0|--penalty knn --lam 0.3 --seed 0|
-halfcheetah_knn_lam1_s0|halfcheetah_main_s0|--penalty knn --lam 1 --seed 0|
-halfcheetah_knn_lam3_s0|halfcheetah_main_s0|--penalty knn --lam 3 --seed 0|
-halfcheetah_knn_lam10_s0|halfcheetah_main_s0|--penalty knn --lam 10 --seed 0|
-halfcheetah_knn_lam30_s0|halfcheetah_main_s0|--penalty knn --lam 30 --seed 0|
-halfcheetah_knn_lam100_s0|halfcheetah_main_s0|--penalty knn --lam 100 --seed 0|
-halfcheetah_knn_lam0.03_s1|halfcheetah_main_s1|--penalty knn --lam 0.03 --seed 1|
-halfcheetah_knn_lam0.1_s1|halfcheetah_main_s1|--penalty knn --lam 0.1 --seed 1|
-halfcheetah_knn_lam0.3_s1|halfcheetah_main_s1|--penalty knn --lam 0.3 --seed 1|
-halfcheetah_knn_lam1_s1|halfcheetah_main_s1|--penalty knn --lam 1 --seed 1|
-halfcheetah_knn_lam3_s1|halfcheetah_main_s1|--penalty knn --lam 3 --seed 1|
-halfcheetah_knn_lam10_s1|halfcheetah_main_s1|--penalty knn --lam 10 --seed 1|
-halfcheetah_knn_lam30_s1|halfcheetah_main_s1|--penalty knn --lam 30 --seed 1|
-halfcheetah_knn_lam100_s1|halfcheetah_main_s1|--penalty knn --lam 100 --seed 1|
-halfcheetah_seq8_lam0.03_s0|halfcheetah_main_s0|--penalty knn_seq --seq-k 8 --lam 0.03 --seed 0|
-halfcheetah_seq8_lam0.1_s0|halfcheetah_main_s0|--penalty knn_seq --seq-k 8 --lam 0.1 --seed 0|
-halfcheetah_seq8_lam0.3_s0|halfcheetah_main_s0|--penalty knn_seq --seq-k 8 --lam 0.3 --seed 0|
-halfcheetah_seq8_lam1_s0|halfcheetah_main_s0|--penalty knn_seq --seq-k 8 --lam 1 --seed 0|
-halfcheetah_seq8_lam3_s0|halfcheetah_main_s0|--penalty knn_seq --seq-k 8 --lam 3 --seed 0|
-halfcheetah_seq8_lam10_s0|halfcheetah_main_s0|--penalty knn_seq --seq-k 8 --lam 10 --seed 0|
-halfcheetah_seq8_lam30_s0|halfcheetah_main_s0|--penalty knn_seq --seq-k 8 --lam 30 --seed 0|
-halfcheetah_seq8_lam100_s0|halfcheetah_main_s0|--penalty knn_seq --seq-k 8 --lam 100 --seed 0|
-halfcheetah_seq8_lam0.03_s1|halfcheetah_main_s1|--penalty knn_seq --seq-k 8 --lam 0.03 --seed 1|
-halfcheetah_seq8_lam0.1_s1|halfcheetah_main_s1|--penalty knn_seq --seq-k 8 --lam 0.1 --seed 1|
-halfcheetah_seq8_lam0.3_s1|halfcheetah_main_s1|--penalty knn_seq --seq-k 8 --lam 0.3 --seed 1|
-halfcheetah_seq8_lam1_s1|halfcheetah_main_s1|--penalty knn_seq --seq-k 8 --lam 1 --seed 1|
-halfcheetah_seq8_lam3_s1|halfcheetah_main_s1|--penalty knn_seq --seq-k 8 --lam 3 --seed 1|
-halfcheetah_seq8_lam10_s1|halfcheetah_main_s1|--penalty knn_seq --seq-k 8 --lam 10 --seed 1|
-halfcheetah_seq8_lam30_s1|halfcheetah_main_s1|--penalty knn_seq --seq-k 8 --lam 30 --seed 1|
-halfcheetah_seq8_lam100_s1|halfcheetah_main_s1|--penalty knn_seq --seq-k 8 --lam 100 --seed 1|
-halfcheetah_rew_lam0.03_s0|halfcheetah_main_s0|--penalty rew --lam 0.03 --seed 0|
-halfcheetah_rew_lam0.1_s0|halfcheetah_main_s0|--penalty rew --lam 0.1 --seed 0|
-halfcheetah_rew_lam0.3_s0|halfcheetah_main_s0|--penalty rew --lam 0.3 --seed 0|
-halfcheetah_rew_lam1_s0|halfcheetah_main_s0|--penalty rew --lam 1 --seed 0|
-halfcheetah_rew_lam3_s0|halfcheetah_main_s0|--penalty rew --lam 3 --seed 0|
-halfcheetah_rew_lam10_s0|halfcheetah_main_s0|--penalty rew --lam 10 --seed 0|
-halfcheetah_rew_lam30_s0|halfcheetah_main_s0|--penalty rew --lam 30 --seed 0|
-halfcheetah_rew_lam100_s0|halfcheetah_main_s0|--penalty rew --lam 100 --seed 0|
-halfcheetah_rew_lam0.03_s1|halfcheetah_main_s1|--penalty rew --lam 0.03 --seed 1|
-halfcheetah_rew_lam0.1_s1|halfcheetah_main_s1|--penalty rew --lam 0.1 --seed 1|
-halfcheetah_rew_lam0.3_s1|halfcheetah_main_s1|--penalty rew --lam 0.3 --seed 1|
-halfcheetah_rew_lam1_s1|halfcheetah_main_s1|--penalty rew --lam 1 --seed 1|
-halfcheetah_rew_lam3_s1|halfcheetah_main_s1|--penalty rew --lam 3 --seed 1|
-halfcheetah_rew_lam10_s1|halfcheetah_main_s1|--penalty rew --lam 10 --seed 1|
-halfcheetah_rew_lam30_s1|halfcheetah_main_s1|--penalty rew --lam 30 --seed 1|
-halfcheetah_rew_lam100_s1|halfcheetah_main_s1|--penalty rew --lam 100 --seed 1|
-halfcheetah_act_lam0.03_s0|halfcheetah_main_s0|--penalty none --bc-coef 0.03 --seed 0|
-halfcheetah_act_lam0.1_s0|halfcheetah_main_s0|--penalty none --bc-coef 0.1 --seed 0|
-halfcheetah_act_lam0.3_s0|halfcheetah_main_s0|--penalty none --bc-coef 0.3 --seed 0|
-halfcheetah_act_lam1_s0|halfcheetah_main_s0|--penalty none --bc-coef 1 --seed 0|
-halfcheetah_act_lam3_s0|halfcheetah_main_s0|--penalty none --bc-coef 3 --seed 0|
-halfcheetah_act_lam10_s0|halfcheetah_main_s0|--penalty none --bc-coef 10 --seed 0|
-halfcheetah_act_lam30_s0|halfcheetah_main_s0|--penalty none --bc-coef 30 --seed 0|
-halfcheetah_act_lam100_s0|halfcheetah_main_s0|--penalty none --bc-coef 100 --seed 0|
-halfcheetah_act_lam0.03_s1|halfcheetah_main_s1|--penalty none --bc-coef 0.03 --seed 1|
-halfcheetah_act_lam0.1_s1|halfcheetah_main_s1|--penalty none --bc-coef 0.1 --seed 1|
-halfcheetah_act_lam0.3_s1|halfcheetah_main_s1|--penalty none --bc-coef 0.3 --seed 1|
-halfcheetah_act_lam1_s1|halfcheetah_main_s1|--penalty none --bc-coef 1 --seed 1|
-halfcheetah_act_lam3_s1|halfcheetah_main_s1|--penalty none --bc-coef 3 --seed 1|
-halfcheetah_act_lam10_s1|halfcheetah_main_s1|--penalty none --bc-coef 10 --seed 1|
-halfcheetah_act_lam30_s1|halfcheetah_main_s1|--penalty none --bc-coef 30 --seed 1|
-halfcheetah_act_lam100_s1|halfcheetah_main_s1|--penalty none --bc-coef 100 --seed 1|
-halfcheetah_epih100_lam0.03_s0|halfcheetah_main_s0|--penalty epi --lam 0.03 --horizon 100 --seed 0|
-halfcheetah_epih100_lam0.1_s0|halfcheetah_main_s0|--penalty epi --lam 0.1 --horizon 100 --seed 0|
-halfcheetah_epih100_lam0.3_s0|halfcheetah_main_s0|--penalty epi --lam 0.3 --horizon 100 --seed 0|
-halfcheetah_epih100_lam1_s0|halfcheetah_main_s0|--penalty epi --lam 1 --horizon 100 --seed 0|
-halfcheetah_epih100_lam3_s0|halfcheetah_main_s0|--penalty epi --lam 3 --horizon 100 --seed 0|
-halfcheetah_epih100_lam10_s0|halfcheetah_main_s0|--penalty epi --lam 10 --horizon 100 --seed 0|
-halfcheetah_epih100_lam30_s0|halfcheetah_main_s0|--penalty epi --lam 30 --horizon 100 --seed 0|
-halfcheetah_epih100_lam100_s0|halfcheetah_main_s0|--penalty epi --lam 100 --horizon 100 --seed 0|
-halfcheetah_epih100_lam0.03_s1|halfcheetah_main_s1|--penalty epi --lam 0.03 --horizon 100 --seed 1|
-halfcheetah_epih100_lam0.1_s1|halfcheetah_main_s1|--penalty epi --lam 0.1 --horizon 100 --seed 1|
-halfcheetah_epih100_lam0.3_s1|halfcheetah_main_s1|--penalty epi --lam 0.3 --horizon 100 --seed 1|
-halfcheetah_epih100_lam1_s1|halfcheetah_main_s1|--penalty epi --lam 1 --horizon 100 --seed 1|
-halfcheetah_epih100_lam3_s1|halfcheetah_main_s1|--penalty epi --lam 3 --horizon 100 --seed 1|
-halfcheetah_epih100_lam10_s1|halfcheetah_main_s1|--penalty epi --lam 10 --horizon 100 --seed 1|
-halfcheetah_epih100_lam30_s1|halfcheetah_main_s1|--penalty epi --lam 30 --horizon 100 --seed 1|
-halfcheetah_epih100_lam100_s1|halfcheetah_main_s1|--penalty epi --lam 100 --horizon 100 --seed 1|
-halfcheetah_nonesync10_s0|halfcheetah_main_s0|--penalty none --rollout sync10 --seed 0|
-halfcheetah_nonesync10_s1|halfcheetah_main_s1|--penalty none --rollout sync10 --seed 1|
-halfcheetah_nonemember_s0|halfcheetah_main_s0|--penalty none --rollout member --seed 0|
-halfcheetah_nonemember_s1|halfcheetah_main_s1|--penalty none --rollout member --seed 1|
-halfcheetah_chargefall_lam0.03_s0|halfcheetah_main_s0|--penalty epi --lam 0.03 --fall-fix charge --seed 0|
-halfcheetah_chargefall_lam0.1_s0|halfcheetah_main_s0|--penalty epi --lam 0.1 --fall-fix charge --seed 0|
-halfcheetah_chargefall_lam0.3_s0|halfcheetah_main_s0|--penalty epi --lam 0.3 --fall-fix charge --seed 0|
-halfcheetah_chargefall_lam1_s0|halfcheetah_main_s0|--penalty epi --lam 1 --fall-fix charge --seed 0|
-halfcheetah_chargefall_lam3_s0|halfcheetah_main_s0|--penalty epi --lam 3 --fall-fix charge --seed 0|
-halfcheetah_chargefall_lam10_s0|halfcheetah_main_s0|--penalty epi --lam 10 --fall-fix charge --seed 0|
-halfcheetah_chargefall_lam30_s0|halfcheetah_main_s0|--penalty epi --lam 30 --fall-fix charge --seed 0|
-halfcheetah_chargefall_lam100_s0|halfcheetah_main_s0|--penalty epi --lam 100 --fall-fix charge --seed 0|
-halfcheetah_chargefall_lam0.03_s1|halfcheetah_main_s1|--penalty epi --lam 0.03 --fall-fix charge --seed 1|
-halfcheetah_chargefall_lam0.1_s1|halfcheetah_main_s1|--penalty epi --lam 0.1 --fall-fix charge --seed 1|
-halfcheetah_chargefall_lam0.3_s1|halfcheetah_main_s1|--penalty epi --lam 0.3 --fall-fix charge --seed 1|
-halfcheetah_chargefall_lam1_s1|halfcheetah_main_s1|--penalty epi --lam 1 --fall-fix charge --seed 1|
-halfcheetah_chargefall_lam3_s1|halfcheetah_main_s1|--penalty epi --lam 3 --fall-fix charge --seed 1|
-halfcheetah_chargefall_lam10_s1|halfcheetah_main_s1|--penalty epi --lam 10 --fall-fix charge --seed 1|
-halfcheetah_chargefall_lam30_s1|halfcheetah_main_s1|--penalty epi --lam 30 --fall-fix charge --seed 1|
-halfcheetah_chargefall_lam100_s1|halfcheetah_main_s1|--penalty epi --lam 100 --fall-fix charge --seed 1|
-halfcheetah_notermfall_lam0.03_s0|halfcheetah_main_s0|--penalty epi --lam 0.03 --fall-fix noterm --seed 0|
-halfcheetah_notermfall_lam0.1_s0|halfcheetah_main_s0|--penalty epi --lam 0.1 --fall-fix noterm --seed 0|
-halfcheetah_notermfall_lam0.3_s0|halfcheetah_main_s0|--penalty epi --lam 0.3 --fall-fix noterm --seed 0|
-halfcheetah_notermfall_lam1_s0|halfcheetah_main_s0|--penalty epi --lam 1 --fall-fix noterm --seed 0|
-halfcheetah_notermfall_lam3_s0|halfcheetah_main_s0|--penalty epi --lam 3 --fall-fix noterm --seed 0|
-halfcheetah_notermfall_lam10_s0|halfcheetah_main_s0|--penalty epi --lam 10 --fall-fix noterm --seed 0|
-halfcheetah_notermfall_lam30_s0|halfcheetah_main_s0|--penalty epi --lam 30 --fall-fix noterm --seed 0|
-halfcheetah_notermfall_lam100_s0|halfcheetah_main_s0|--penalty epi --lam 100 --fall-fix noterm --seed 0|
-halfcheetah_notermfall_lam0.03_s1|halfcheetah_main_s1|--penalty epi --lam 0.03 --fall-fix noterm --seed 1|
-halfcheetah_notermfall_lam0.1_s1|halfcheetah_main_s1|--penalty epi --lam 0.1 --fall-fix noterm --seed 1|
-halfcheetah_notermfall_lam0.3_s1|halfcheetah_main_s1|--penalty epi --lam 0.3 --fall-fix noterm --seed 1|
-halfcheetah_notermfall_lam1_s1|halfcheetah_main_s1|--penalty epi --lam 1 --fall-fix noterm --seed 1|
-halfcheetah_notermfall_lam3_s1|halfcheetah_main_s1|--penalty epi --lam 3 --fall-fix noterm --seed 1|
-halfcheetah_notermfall_lam10_s1|halfcheetah_main_s1|--penalty epi --lam 10 --fall-fix noterm --seed 1|
-halfcheetah_notermfall_lam30_s1|halfcheetah_main_s1|--penalty epi --lam 30 --fall-fix noterm --seed 1|
-halfcheetah_notermfall_lam100_s1|halfcheetah_main_s1|--penalty epi --lam 100 --fall-fix noterm --seed 1|
-halfcheetah_nonestate_s0|halfcheetah_main_s0|--penalty none --reward state --seed 0|
-halfcheetah_nonestate_s1|halfcheetah_main_s1|--penalty none --reward state --seed 1|
-halfcheetah_epistate_lam0.03_s0|halfcheetah_main_s0|--penalty epi --lam 0.03 --reward state --seed 0|
-halfcheetah_epistate_lam0.1_s0|halfcheetah_main_s0|--penalty epi --lam 0.1 --reward state --seed 0|
-halfcheetah_epistate_lam0.3_s0|halfcheetah_main_s0|--penalty epi --lam 0.3 --reward state --seed 0|
-halfcheetah_epistate_lam1_s0|halfcheetah_main_s0|--penalty epi --lam 1 --reward state --seed 0|
-halfcheetah_epistate_lam3_s0|halfcheetah_main_s0|--penalty epi --lam 3 --reward state --seed 0|
-halfcheetah_epistate_lam10_s0|halfcheetah_main_s0|--penalty epi --lam 10 --reward state --seed 0|
-halfcheetah_epistate_lam30_s0|halfcheetah_main_s0|--penalty epi --lam 30 --reward state --seed 0|
-halfcheetah_epistate_lam100_s0|halfcheetah_main_s0|--penalty epi --lam 100 --reward state --seed 0|
-halfcheetah_epistate_lam0.03_s1|halfcheetah_main_s1|--penalty epi --lam 0.03 --reward state --seed 1|
-halfcheetah_epistate_lam0.1_s1|halfcheetah_main_s1|--penalty epi --lam 0.1 --reward state --seed 1|
-halfcheetah_epistate_lam0.3_s1|halfcheetah_main_s1|--penalty epi --lam 0.3 --reward state --seed 1|
-halfcheetah_epistate_lam1_s1|halfcheetah_main_s1|--penalty epi --lam 1 --reward state --seed 1|
-halfcheetah_epistate_lam3_s1|halfcheetah_main_s1|--penalty epi --lam 3 --reward state --seed 1|
-halfcheetah_epistate_lam10_s1|halfcheetah_main_s1|--penalty epi --lam 10 --reward state --seed 1|
-halfcheetah_epistate_lam30_s1|halfcheetah_main_s1|--penalty epi --lam 30 --reward state --seed 1|
-halfcheetah_epistate_lam100_s1|halfcheetah_main_s1|--penalty epi --lam 100 --reward state --seed 1|
-halfcheetah_modemean_lam0.03_s0|halfcheetah_main_s0|--penalty epi --lam 0.03 --rollout mean --step-ref --seed 0|
-halfcheetah_modemean_lam0.1_s0|halfcheetah_main_s0|--penalty epi --lam 0.1 --rollout mean --step-ref --seed 0|
-halfcheetah_modemean_lam0.3_s0|halfcheetah_main_s0|--penalty epi --lam 0.3 --rollout mean --step-ref --seed 0|
-halfcheetah_modemean_lam1_s0|halfcheetah_main_s0|--penalty epi --lam 1 --rollout mean --step-ref --seed 0|
-halfcheetah_modemean_lam3_s0|halfcheetah_main_s0|--penalty epi --lam 3 --rollout mean --step-ref --seed 0|
-halfcheetah_modemean_lam10_s0|halfcheetah_main_s0|--penalty epi --lam 10 --rollout mean --step-ref --seed 0|
-halfcheetah_modemean_lam30_s0|halfcheetah_main_s0|--penalty epi --lam 30 --rollout mean --step-ref --seed 0|
-halfcheetah_modemean_lam100_s0|halfcheetah_main_s0|--penalty epi --lam 100 --rollout mean --step-ref --seed 0|
-halfcheetah_modemean_lam0.03_s1|halfcheetah_main_s1|--penalty epi --lam 0.03 --rollout mean --step-ref --seed 1|
-halfcheetah_modemean_lam0.1_s1|halfcheetah_main_s1|--penalty epi --lam 0.1 --rollout mean --step-ref --seed 1|
-halfcheetah_modemean_lam0.3_s1|halfcheetah_main_s1|--penalty epi --lam 0.3 --rollout mean --step-ref --seed 1|
-halfcheetah_modemean_lam1_s1|halfcheetah_main_s1|--penalty epi --lam 1 --rollout mean --step-ref --seed 1|
-halfcheetah_modemean_lam3_s1|halfcheetah_main_s1|--penalty epi --lam 3 --rollout mean --step-ref --seed 1|
-halfcheetah_modemean_lam10_s1|halfcheetah_main_s1|--penalty epi --lam 10 --rollout mean --step-ref --seed 1|
-halfcheetah_modemean_lam30_s1|halfcheetah_main_s1|--penalty epi --lam 30 --rollout mean --step-ref --seed 1|
-halfcheetah_modemean_lam100_s1|halfcheetah_main_s1|--penalty epi --lam 100 --rollout mean --step-ref --seed 1|
-halfcheetah_modesync5_lam0.03_s0|halfcheetah_main_s0|--penalty epi --lam 0.03 --rollout sync5 --step-ref --seed 0|
-halfcheetah_modesync5_lam0.1_s0|halfcheetah_main_s0|--penalty epi --lam 0.1 --rollout sync5 --step-ref --seed 0|
-halfcheetah_modesync5_lam0.3_s0|halfcheetah_main_s0|--penalty epi --lam 0.3 --rollout sync5 --step-ref --seed 0|
-halfcheetah_modesync5_lam1_s0|halfcheetah_main_s0|--penalty epi --lam 1 --rollout sync5 --step-ref --seed 0|
-halfcheetah_modesync5_lam3_s0|halfcheetah_main_s0|--penalty epi --lam 3 --rollout sync5 --step-ref --seed 0|
-halfcheetah_modesync5_lam10_s0|halfcheetah_main_s0|--penalty epi --lam 10 --rollout sync5 --step-ref --seed 0|
-halfcheetah_modesync5_lam30_s0|halfcheetah_main_s0|--penalty epi --lam 30 --rollout sync5 --step-ref --seed 0|
-halfcheetah_modesync5_lam100_s0|halfcheetah_main_s0|--penalty epi --lam 100 --rollout sync5 --step-ref --seed 0|
-halfcheetah_modesync5_lam0.03_s1|halfcheetah_main_s1|--penalty epi --lam 0.03 --rollout sync5 --step-ref --seed 1|
-halfcheetah_modesync5_lam0.1_s1|halfcheetah_main_s1|--penalty epi --lam 0.1 --rollout sync5 --step-ref --seed 1|
-halfcheetah_modesync5_lam0.3_s1|halfcheetah_main_s1|--penalty epi --lam 0.3 --rollout sync5 --step-ref --seed 1|
-halfcheetah_modesync5_lam1_s1|halfcheetah_main_s1|--penalty epi --lam 1 --rollout sync5 --step-ref --seed 1|
-halfcheetah_modesync5_lam3_s1|halfcheetah_main_s1|--penalty epi --lam 3 --rollout sync5 --step-ref --seed 1|
-halfcheetah_modesync5_lam10_s1|halfcheetah_main_s1|--penalty epi --lam 10 --rollout sync5 --step-ref --seed 1|
-halfcheetah_modesync5_lam30_s1|halfcheetah_main_s1|--penalty epi --lam 30 --rollout sync5 --step-ref --seed 1|
-halfcheetah_modesync5_lam100_s1|halfcheetah_main_s1|--penalty epi --lam 100 --rollout sync5 --step-ref --seed 1|
-halfcheetah_modesync10_lam0.03_s0|halfcheetah_main_s0|--penalty epi --lam 0.03 --rollout sync10 --step-ref --seed 0|
-halfcheetah_modesync10_lam0.1_s0|halfcheetah_main_s0|--penalty epi --lam 0.1 --rollout sync10 --step-ref --seed 0|
-halfcheetah_modesync10_lam0.3_s0|halfcheetah_main_s0|--penalty epi --lam 0.3 --rollout sync10 --step-ref --seed 0|
-halfcheetah_modesync10_lam1_s0|halfcheetah_main_s0|--penalty epi --lam 1 --rollout sync10 --step-ref --seed 0|
-halfcheetah_modesync10_lam3_s0|halfcheetah_main_s0|--penalty epi --lam 3 --rollout sync10 --step-ref --seed 0|
-halfcheetah_modesync10_lam10_s0|halfcheetah_main_s0|--penalty epi --lam 10 --rollout sync10 --step-ref --seed 0|
-halfcheetah_modesync10_lam30_s0|halfcheetah_main_s0|--penalty epi --lam 30 --rollout sync10 --step-ref --seed 0|
-halfcheetah_modesync10_lam100_s0|halfcheetah_main_s0|--penalty epi --lam 100 --rollout sync10 --step-ref --seed 0|
-halfcheetah_modesync10_lam0.03_s1|halfcheetah_main_s1|--penalty epi --lam 0.03 --rollout sync10 --step-ref --seed 1|
-halfcheetah_modesync10_lam0.1_s1|halfcheetah_main_s1|--penalty epi --lam 0.1 --rollout sync10 --step-ref --seed 1|
-halfcheetah_modesync10_lam0.3_s1|halfcheetah_main_s1|--penalty epi --lam 0.3 --rollout sync10 --step-ref --seed 1|
-halfcheetah_modesync10_lam1_s1|halfcheetah_main_s1|--penalty epi --lam 1 --rollout sync10 --step-ref --seed 1|
-halfcheetah_modesync10_lam3_s1|halfcheetah_main_s1|--penalty epi --lam 3 --rollout sync10 --step-ref --seed 1|
-halfcheetah_modesync10_lam10_s1|halfcheetah_main_s1|--penalty epi --lam 10 --rollout sync10 --step-ref --seed 1|
-halfcheetah_modesync10_lam30_s1|halfcheetah_main_s1|--penalty epi --lam 30 --rollout sync10 --step-ref --seed 1|
-halfcheetah_modesync10_lam100_s1|halfcheetah_main_s1|--penalty epi --lam 100 --rollout sync10 --step-ref --seed 1|
-halfcheetah_modesync25_lam0.03_s0|halfcheetah_main_s0|--penalty epi --lam 0.03 --rollout sync25 --step-ref --seed 0|
-halfcheetah_modesync25_lam0.1_s0|halfcheetah_main_s0|--penalty epi --lam 0.1 --rollout sync25 --step-ref --seed 0|
-halfcheetah_modesync25_lam0.3_s0|halfcheetah_main_s0|--penalty epi --lam 0.3 --rollout sync25 --step-ref --seed 0|
-halfcheetah_modesync25_lam1_s0|halfcheetah_main_s0|--penalty epi --lam 1 --rollout sync25 --step-ref --seed 0|
-halfcheetah_modesync25_lam3_s0|halfcheetah_main_s0|--penalty epi --lam 3 --rollout sync25 --step-ref --seed 0|
-halfcheetah_modesync25_lam10_s0|halfcheetah_main_s0|--penalty epi --lam 10 --rollout sync25 --step-ref --seed 0|
-halfcheetah_modesync25_lam30_s0|halfcheetah_main_s0|--penalty epi --lam 30 --rollout sync25 --step-ref --seed 0|
-halfcheetah_modesync25_lam100_s0|halfcheetah_main_s0|--penalty epi --lam 100 --rollout sync25 --step-ref --seed 0|
-halfcheetah_modesync25_lam0.03_s1|halfcheetah_main_s1|--penalty epi --lam 0.03 --rollout sync25 --step-ref --seed 1|
-halfcheetah_modesync25_lam0.1_s1|halfcheetah_main_s1|--penalty epi --lam 0.1 --rollout sync25 --step-ref --seed 1|
-halfcheetah_modesync25_lam0.3_s1|halfcheetah_main_s1|--penalty epi --lam 0.3 --rollout sync25 --step-ref --seed 1|
-halfcheetah_modesync25_lam1_s1|halfcheetah_main_s1|--penalty epi --lam 1 --rollout sync25 --step-ref --seed 1|
-halfcheetah_modesync25_lam3_s1|halfcheetah_main_s1|--penalty epi --lam 3 --rollout sync25 --step-ref --seed 1|
-halfcheetah_modesync25_lam10_s1|halfcheetah_main_s1|--penalty epi --lam 10 --rollout sync25 --step-ref --seed 1|
-halfcheetah_modesync25_lam30_s1|halfcheetah_main_s1|--penalty epi --lam 30 --rollout sync25 --step-ref --seed 1|
-halfcheetah_modesync25_lam100_s1|halfcheetah_main_s1|--penalty epi --lam 100 --rollout sync25 --step-ref --seed 1|
-halfcheetah_modemember_lam0.03_s0|halfcheetah_main_s0|--penalty epi --lam 0.03 --rollout member --step-ref --seed 0|
-halfcheetah_modemember_lam0.1_s0|halfcheetah_main_s0|--penalty epi --lam 0.1 --rollout member --step-ref --seed 0|
-halfcheetah_modemember_lam0.3_s0|halfcheetah_main_s0|--penalty epi --lam 0.3 --rollout member --step-ref --seed 0|
-halfcheetah_modemember_lam1_s0|halfcheetah_main_s0|--penalty epi --lam 1 --rollout member --step-ref --seed 0|
-halfcheetah_modemember_lam3_s0|halfcheetah_main_s0|--penalty epi --lam 3 --rollout member --step-ref --seed 0|
-halfcheetah_modemember_lam10_s0|halfcheetah_main_s0|--penalty epi --lam 10 --rollout member --step-ref --seed 0|
-halfcheetah_modemember_lam30_s0|halfcheetah_main_s0|--penalty epi --lam 30 --rollout member --step-ref --seed 0|
-halfcheetah_modemember_lam100_s0|halfcheetah_main_s0|--penalty epi --lam 100 --rollout member --step-ref --seed 0|
-halfcheetah_modemember_lam0.03_s1|halfcheetah_main_s1|--penalty epi --lam 0.03 --rollout member --step-ref --seed 1|
-halfcheetah_modemember_lam0.1_s1|halfcheetah_main_s1|--penalty epi --lam 0.1 --rollout member --step-ref --seed 1|
-halfcheetah_modemember_lam0.3_s1|halfcheetah_main_s1|--penalty epi --lam 0.3 --rollout member --step-ref --seed 1|
-halfcheetah_modemember_lam1_s1|halfcheetah_main_s1|--penalty epi --lam 1 --rollout member --step-ref --seed 1|
-halfcheetah_modemember_lam3_s1|halfcheetah_main_s1|--penalty epi --lam 3 --rollout member --step-ref --seed 1|
-halfcheetah_modemember_lam10_s1|halfcheetah_main_s1|--penalty epi --lam 10 --rollout member --step-ref --seed 1|
-halfcheetah_modemember_lam30_s1|halfcheetah_main_s1|--penalty epi --lam 30 --rollout member --step-ref --seed 1|
-halfcheetah_modemember_lam100_s1|halfcheetah_main_s1|--penalty epi --lam 100 --rollout member --step-ref --seed 1|
-halfcheetah_noneh200_s0|halfcheetah_main_s0|--penalty none --horizon 200 --seed 0|
-halfcheetah_noneh200_s1|halfcheetah_main_s1|--penalty none --horizon 200 --seed 1|
-halfcheetah_epih200_lam0.03_s0|halfcheetah_main_s0|--penalty epi --lam 0.03 --horizon 200 --seed 0|
-halfcheetah_epih200_lam0.1_s0|halfcheetah_main_s0|--penalty epi --lam 0.1 --horizon 200 --seed 0|
-halfcheetah_epih200_lam0.3_s0|halfcheetah_main_s0|--penalty epi --lam 0.3 --horizon 200 --seed 0|
-halfcheetah_epih200_lam1_s0|halfcheetah_main_s0|--penalty epi --lam 1 --horizon 200 --seed 0|
-halfcheetah_epih200_lam3_s0|halfcheetah_main_s0|--penalty epi --lam 3 --horizon 200 --seed 0|
-halfcheetah_epih200_lam10_s0|halfcheetah_main_s0|--penalty epi --lam 10 --horizon 200 --seed 0|
-halfcheetah_epih200_lam30_s0|halfcheetah_main_s0|--penalty epi --lam 30 --horizon 200 --seed 0|
-halfcheetah_epih200_lam100_s0|halfcheetah_main_s0|--penalty epi --lam 100 --horizon 200 --seed 0|
-halfcheetah_epih200_lam0.03_s1|halfcheetah_main_s1|--penalty epi --lam 0.03 --horizon 200 --seed 1|
-halfcheetah_epih200_lam0.1_s1|halfcheetah_main_s1|--penalty epi --lam 0.1 --horizon 200 --seed 1|
-halfcheetah_epih200_lam0.3_s1|halfcheetah_main_s1|--penalty epi --lam 0.3 --horizon 200 --seed 1|
-halfcheetah_epih200_lam1_s1|halfcheetah_main_s1|--penalty epi --lam 1 --horizon 200 --seed 1|
-halfcheetah_epih200_lam3_s1|halfcheetah_main_s1|--penalty epi --lam 3 --horizon 200 --seed 1|
-halfcheetah_epih200_lam10_s1|halfcheetah_main_s1|--penalty epi --lam 10 --horizon 200 --seed 1|
-halfcheetah_epih200_lam30_s1|halfcheetah_main_s1|--penalty epi --lam 30 --horizon 200 --seed 1|
-halfcheetah_epih200_lam100_s1|halfcheetah_main_s1|--penalty epi --lam 100 --horizon 200 --seed 1|
-halfcheetah_sync10h200_lam0.03_s0|halfcheetah_main_s0|--penalty epi --lam 0.03 --horizon 200 --rollout sync10 --step-ref --seed 0|
-halfcheetah_sync10h200_lam0.1_s0|halfcheetah_main_s0|--penalty epi --lam 0.1 --horizon 200 --rollout sync10 --step-ref --seed 0|
-halfcheetah_sync10h200_lam0.3_s0|halfcheetah_main_s0|--penalty epi --lam 0.3 --horizon 200 --rollout sync10 --step-ref --seed 0|
-halfcheetah_sync10h200_lam1_s0|halfcheetah_main_s0|--penalty epi --lam 1 --horizon 200 --rollout sync10 --step-ref --seed 0|
-halfcheetah_sync10h200_lam3_s0|halfcheetah_main_s0|--penalty epi --lam 3 --horizon 200 --rollout sync10 --step-ref --seed 0|
-halfcheetah_sync10h200_lam10_s0|halfcheetah_main_s0|--penalty epi --lam 10 --horizon 200 --rollout sync10 --step-ref --seed 0|
-halfcheetah_sync10h200_lam30_s0|halfcheetah_main_s0|--penalty epi --lam 30 --horizon 200 --rollout sync10 --step-ref --seed 0|
-halfcheetah_sync10h200_lam100_s0|halfcheetah_main_s0|--penalty epi --lam 100 --horizon 200 --rollout sync10 --step-ref --seed 0|
-halfcheetah_sync10h200_lam0.03_s1|halfcheetah_main_s1|--penalty epi --lam 0.03 --horizon 200 --rollout sync10 --step-ref --seed 1|
-halfcheetah_sync10h200_lam0.1_s1|halfcheetah_main_s1|--penalty epi --lam 0.1 --horizon 200 --rollout sync10 --step-ref --seed 1|
-halfcheetah_sync10h200_lam0.3_s1|halfcheetah_main_s1|--penalty epi --lam 0.3 --horizon 200 --rollout sync10 --step-ref --seed 1|
-halfcheetah_sync10h200_lam1_s1|halfcheetah_main_s1|--penalty epi --lam 1 --horizon 200 --rollout sync10 --step-ref --seed 1|
-halfcheetah_sync10h200_lam3_s1|halfcheetah_main_s1|--penalty epi --lam 3 --horizon 200 --rollout sync10 --step-ref --seed 1|
-halfcheetah_sync10h200_lam10_s1|halfcheetah_main_s1|--penalty epi --lam 10 --horizon 200 --rollout sync10 --step-ref --seed 1|
-halfcheetah_sync10h200_lam30_s1|halfcheetah_main_s1|--penalty epi --lam 30 --horizon 200 --rollout sync10 --step-ref --seed 1|
-halfcheetah_sync10h200_lam100_s1|halfcheetah_main_s1|--penalty epi --lam 100 --horizon 200 --rollout sync10 --step-ref --seed 1|
-halfcheetah_noneh300_s0|halfcheetah_main_s0|--penalty none --horizon 300 --seed 0|
-halfcheetah_noneh300_s1|halfcheetah_main_s1|--penalty none --horizon 300 --seed 1|
-halfcheetah_epih300_lam0.03_s0|halfcheetah_main_s0|--penalty epi --lam 0.03 --horizon 300 --seed 0|
-halfcheetah_epih300_lam0.1_s0|halfcheetah_main_s0|--penalty epi --lam 0.1 --horizon 300 --seed 0|
-halfcheetah_epih300_lam0.3_s0|halfcheetah_main_s0|--penalty epi --lam 0.3 --horizon 300 --seed 0|
-halfcheetah_epih300_lam1_s0|halfcheetah_main_s0|--penalty epi --lam 1 --horizon 300 --seed 0|
-halfcheetah_epih300_lam3_s0|halfcheetah_main_s0|--penalty epi --lam 3 --horizon 300 --seed 0|
-halfcheetah_epih300_lam10_s0|halfcheetah_main_s0|--penalty epi --lam 10 --horizon 300 --seed 0|
-halfcheetah_epih300_lam30_s0|halfcheetah_main_s0|--penalty epi --lam 30 --horizon 300 --seed 0|
-halfcheetah_epih300_lam100_s0|halfcheetah_main_s0|--penalty epi --lam 100 --horizon 300 --seed 0|
-halfcheetah_epih300_lam0.03_s1|halfcheetah_main_s1|--penalty epi --lam 0.03 --horizon 300 --seed 1|
-halfcheetah_epih300_lam0.1_s1|halfcheetah_main_s1|--penalty epi --lam 0.1 --horizon 300 --seed 1|
-halfcheetah_epih300_lam0.3_s1|halfcheetah_main_s1|--penalty epi --lam 0.3 --horizon 300 --seed 1|
-halfcheetah_epih300_lam1_s1|halfcheetah_main_s1|--penalty epi --lam 1 --horizon 300 --seed 1|
-halfcheetah_epih300_lam3_s1|halfcheetah_main_s1|--penalty epi --lam 3 --horizon 300 --seed 1|
-halfcheetah_epih300_lam10_s1|halfcheetah_main_s1|--penalty epi --lam 10 --horizon 300 --seed 1|
-halfcheetah_epih300_lam30_s1|halfcheetah_main_s1|--penalty epi --lam 30 --horizon 300 --seed 1|
-halfcheetah_epih300_lam100_s1|halfcheetah_main_s1|--penalty epi --lam 100 --horizon 300 --seed 1|
-halfcheetah_sync10h300_lam0.03_s0|halfcheetah_main_s0|--penalty epi --lam 0.03 --horizon 300 --rollout sync10 --step-ref --seed 0|
-halfcheetah_sync10h300_lam0.1_s0|halfcheetah_main_s0|--penalty epi --lam 0.1 --horizon 300 --rollout sync10 --step-ref --seed 0|
-halfcheetah_sync10h300_lam0.3_s0|halfcheetah_main_s0|--penalty epi --lam 0.3 --horizon 300 --rollout sync10 --step-ref --seed 0|
-halfcheetah_sync10h300_lam1_s0|halfcheetah_main_s0|--penalty epi --lam 1 --horizon 300 --rollout sync10 --step-ref --seed 0|
-halfcheetah_sync10h300_lam3_s0|halfcheetah_main_s0|--penalty epi --lam 3 --horizon 300 --rollout sync10 --step-ref --seed 0|
-halfcheetah_sync10h300_lam10_s0|halfcheetah_main_s0|--penalty epi --lam 10 --horizon 300 --rollout sync10 --step-ref --seed 0|
-halfcheetah_sync10h300_lam30_s0|halfcheetah_main_s0|--penalty epi --lam 30 --horizon 300 --rollout sync10 --step-ref --seed 0|
-halfcheetah_sync10h300_lam100_s0|halfcheetah_main_s0|--penalty epi --lam 100 --horizon 300 --rollout sync10 --step-ref --seed 0|
-halfcheetah_sync10h300_lam0.03_s1|halfcheetah_main_s1|--penalty epi --lam 0.03 --horizon 300 --rollout sync10 --step-ref --seed 1|
-halfcheetah_sync10h300_lam0.1_s1|halfcheetah_main_s1|--penalty epi --lam 0.1 --horizon 300 --rollout sync10 --step-ref --seed 1|
-halfcheetah_sync10h300_lam0.3_s1|halfcheetah_main_s1|--penalty epi --lam 0.3 --horizon 300 --rollout sync10 --step-ref --seed 1|
-halfcheetah_sync10h300_lam1_s1|halfcheetah_main_s1|--penalty epi --lam 1 --horizon 300 --rollout sync10 --step-ref --seed 1|
-halfcheetah_sync10h300_lam3_s1|halfcheetah_main_s1|--penalty epi --lam 3 --horizon 300 --rollout sync10 --step-ref --seed 1|
-halfcheetah_sync10h300_lam10_s1|halfcheetah_main_s1|--penalty epi --lam 10 --horizon 300 --rollout sync10 --step-ref --seed 1|
-halfcheetah_sync10h300_lam30_s1|halfcheetah_main_s1|--penalty epi --lam 30 --horizon 300 --rollout sync10 --step-ref --seed 1|
-halfcheetah_sync10h300_lam100_s1|halfcheetah_main_s1|--penalty epi --lam 100 --horizon 300 --rollout sync10 --step-ref --seed 1|
-halfcheetah_nonetrack_s0|halfcheetah_main_s0|--penalty none --reward track --seed 0|
-halfcheetah_nonetrack_s1|halfcheetah_main_s1|--penalty none --reward track --seed 1|
-halfcheetah_epitrack_lam0.03_s0|halfcheetah_main_s0|--penalty epi --lam 0.03 --reward track --seed 0|
-halfcheetah_epitrack_lam0.1_s0|halfcheetah_main_s0|--penalty epi --lam 0.1 --reward track --seed 0|
-halfcheetah_epitrack_lam0.3_s0|halfcheetah_main_s0|--penalty epi --lam 0.3 --reward track --seed 0|
-halfcheetah_epitrack_lam1_s0|halfcheetah_main_s0|--penalty epi --lam 1 --reward track --seed 0|
-halfcheetah_epitrack_lam3_s0|halfcheetah_main_s0|--penalty epi --lam 3 --reward track --seed 0|
-halfcheetah_epitrack_lam10_s0|halfcheetah_main_s0|--penalty epi --lam 10 --reward track --seed 0|
-halfcheetah_epitrack_lam30_s0|halfcheetah_main_s0|--penalty epi --lam 30 --reward track --seed 0|
-halfcheetah_epitrack_lam100_s0|halfcheetah_main_s0|--penalty epi --lam 100 --reward track --seed 0|
-halfcheetah_epitrack_lam0.03_s1|halfcheetah_main_s1|--penalty epi --lam 0.03 --reward track --seed 1|
-halfcheetah_epitrack_lam0.1_s1|halfcheetah_main_s1|--penalty epi --lam 0.1 --reward track --seed 1|
-halfcheetah_epitrack_lam0.3_s1|halfcheetah_main_s1|--penalty epi --lam 0.3 --reward track --seed 1|
-halfcheetah_epitrack_lam1_s1|halfcheetah_main_s1|--penalty epi --lam 1 --reward track --seed 1|
-halfcheetah_epitrack_lam3_s1|halfcheetah_main_s1|--penalty epi --lam 3 --reward track --seed 1|
-halfcheetah_epitrack_lam10_s1|halfcheetah_main_s1|--penalty epi --lam 10 --reward track --seed 1|
-halfcheetah_epitrack_lam30_s1|halfcheetah_main_s1|--penalty epi --lam 30 --reward track --seed 1|
-halfcheetah_epitrack_lam100_s1|halfcheetah_main_s1|--penalty epi --lam 100 --reward track --seed 1|
-halfcheetah_wmindepnone_s0|halfcheetah_indep_s0|--penalty none --seed 0|
-halfcheetah_wmindepnone_s1|halfcheetah_indep_s1|--penalty none --seed 1|
-halfcheetah_wmindepepi_lam0.03_s0|halfcheetah_indep_s0|--penalty epi --lam 0.03 --seed 0|
-halfcheetah_wmindepepi_lam0.1_s0|halfcheetah_indep_s0|--penalty epi --lam 0.1 --seed 0|
-halfcheetah_wmindepepi_lam0.3_s0|halfcheetah_indep_s0|--penalty epi --lam 0.3 --seed 0|
-halfcheetah_wmindepepi_lam1_s0|halfcheetah_indep_s0|--penalty epi --lam 1 --seed 0|
-halfcheetah_wmindepepi_lam3_s0|halfcheetah_indep_s0|--penalty epi --lam 3 --seed 0|
-halfcheetah_wmindepepi_lam10_s0|halfcheetah_indep_s0|--penalty epi --lam 10 --seed 0|
-halfcheetah_wmindepepi_lam30_s0|halfcheetah_indep_s0|--penalty epi --lam 30 --seed 0|
-halfcheetah_wmindepepi_lam100_s0|halfcheetah_indep_s0|--penalty epi --lam 100 --seed 0|
-halfcheetah_wmindepepi_lam0.03_s1|halfcheetah_indep_s1|--penalty epi --lam 0.03 --seed 1|
-halfcheetah_wmindepepi_lam0.1_s1|halfcheetah_indep_s1|--penalty epi --lam 0.1 --seed 1|
-halfcheetah_wmindepepi_lam0.3_s1|halfcheetah_indep_s1|--penalty epi --lam 0.3 --seed 1|
-halfcheetah_wmindepepi_lam1_s1|halfcheetah_indep_s1|--penalty epi --lam 1 --seed 1|
-halfcheetah_wmindepepi_lam3_s1|halfcheetah_indep_s1|--penalty epi --lam 3 --seed 1|
-halfcheetah_wmindepepi_lam10_s1|halfcheetah_indep_s1|--penalty epi --lam 10 --seed 1|
-halfcheetah_wmindepepi_lam30_s1|halfcheetah_indep_s1|--penalty epi --lam 30 --seed 1|
-halfcheetah_wmindepepi_lam100_s1|halfcheetah_indep_s1|--penalty epi --lam 100 --seed 1|
-halfcheetah_wmh2none_s0|halfcheetah_h2_s0|--penalty none --seed 0|
-halfcheetah_wmh2none_s1|halfcheetah_h2_s1|--penalty none --seed 1|
-halfcheetah_wmh2epi_lam0.03_s0|halfcheetah_h2_s0|--penalty epi --lam 0.03 --seed 0|
-halfcheetah_wmh2epi_lam0.1_s0|halfcheetah_h2_s0|--penalty epi --lam 0.1 --seed 0|
-halfcheetah_wmh2epi_lam0.3_s0|halfcheetah_h2_s0|--penalty epi --lam 0.3 --seed 0|
-halfcheetah_wmh2epi_lam1_s0|halfcheetah_h2_s0|--penalty epi --lam 1 --seed 0|
-halfcheetah_wmh2epi_lam3_s0|halfcheetah_h2_s0|--penalty epi --lam 3 --seed 0|
-halfcheetah_wmh2epi_lam10_s0|halfcheetah_h2_s0|--penalty epi --lam 10 --seed 0|
-halfcheetah_wmh2epi_lam30_s0|halfcheetah_h2_s0|--penalty epi --lam 30 --seed 0|
-halfcheetah_wmh2epi_lam100_s0|halfcheetah_h2_s0|--penalty epi --lam 100 --seed 0|
-halfcheetah_wmh2epi_lam0.03_s1|halfcheetah_h2_s1|--penalty epi --lam 0.03 --seed 1|
-halfcheetah_wmh2epi_lam0.1_s1|halfcheetah_h2_s1|--penalty epi --lam 0.1 --seed 1|
-halfcheetah_wmh2epi_lam0.3_s1|halfcheetah_h2_s1|--penalty epi --lam 0.3 --seed 1|
-halfcheetah_wmh2epi_lam1_s1|halfcheetah_h2_s1|--penalty epi --lam 1 --seed 1|
-halfcheetah_wmh2epi_lam3_s1|halfcheetah_h2_s1|--penalty epi --lam 3 --seed 1|
-halfcheetah_wmh2epi_lam10_s1|halfcheetah_h2_s1|--penalty epi --lam 10 --seed 1|
-halfcheetah_wmh2epi_lam30_s1|halfcheetah_h2_s1|--penalty epi --lam 30 --seed 1|
-halfcheetah_wmh2epi_lam100_s1|halfcheetah_h2_s1|--penalty epi --lam 100 --seed 1|
-halfcheetah_wmh10none_s0|halfcheetah_h10_s0|--penalty none --seed 0|
-halfcheetah_wmh10none_s1|halfcheetah_h10_s1|--penalty none --seed 1|
-halfcheetah_wmh10epi_lam0.03_s0|halfcheetah_h10_s0|--penalty epi --lam 0.03 --seed 0|
-halfcheetah_wmh10epi_lam0.1_s0|halfcheetah_h10_s0|--penalty epi --lam 0.1 --seed 0|
-halfcheetah_wmh10epi_lam0.3_s0|halfcheetah_h10_s0|--penalty epi --lam 0.3 --seed 0|
-halfcheetah_wmh10epi_lam1_s0|halfcheetah_h10_s0|--penalty epi --lam 1 --seed 0|
-halfcheetah_wmh10epi_lam3_s0|halfcheetah_h10_s0|--penalty epi --lam 3 --seed 0|
-halfcheetah_wmh10epi_lam10_s0|halfcheetah_h10_s0|--penalty epi --lam 10 --seed 0|
-halfcheetah_wmh10epi_lam30_s0|halfcheetah_h10_s0|--penalty epi --lam 30 --seed 0|
-halfcheetah_wmh10epi_lam100_s0|halfcheetah_h10_s0|--penalty epi --lam 100 --seed 0|
-halfcheetah_wmh10epi_lam0.03_s1|halfcheetah_h10_s1|--penalty epi --lam 0.03 --seed 1|
-halfcheetah_wmh10epi_lam0.1_s1|halfcheetah_h10_s1|--penalty epi --lam 0.1 --seed 1|
-halfcheetah_wmh10epi_lam0.3_s1|halfcheetah_h10_s1|--penalty epi --lam 0.3 --seed 1|
-halfcheetah_wmh10epi_lam1_s1|halfcheetah_h10_s1|--penalty epi --lam 1 --seed 1|
-halfcheetah_wmh10epi_lam3_s1|halfcheetah_h10_s1|--penalty epi --lam 3 --seed 1|
-halfcheetah_wmh10epi_lam10_s1|halfcheetah_h10_s1|--penalty epi --lam 10 --seed 1|
-halfcheetah_wmh10epi_lam30_s1|halfcheetah_h10_s1|--penalty epi --lam 30 --seed 1|
-halfcheetah_wmh10epi_lam100_s1|halfcheetah_h10_s1|--penalty epi --lam 100 --seed 1|
-halfcheetah_wmbootnone_s0|halfcheetah_boot_s0|--penalty none --seed 0|
-halfcheetah_wmbootnone_s1|halfcheetah_boot_s1|--penalty none --seed 1|
-halfcheetah_wmbootepi_lam0.03_s0|halfcheetah_boot_s0|--penalty epi --lam 0.03 --seed 0|
-halfcheetah_wmbootepi_lam0.1_s0|halfcheetah_boot_s0|--penalty epi --lam 0.1 --seed 0|
-halfcheetah_wmbootepi_lam0.3_s0|halfcheetah_boot_s0|--penalty epi --lam 0.3 --seed 0|
-halfcheetah_wmbootepi_lam1_s0|halfcheetah_boot_s0|--penalty epi --lam 1 --seed 0|
-halfcheetah_wmbootepi_lam3_s0|halfcheetah_boot_s0|--penalty epi --lam 3 --seed 0|
-halfcheetah_wmbootepi_lam10_s0|halfcheetah_boot_s0|--penalty epi --lam 10 --seed 0|
-halfcheetah_wmbootepi_lam30_s0|halfcheetah_boot_s0|--penalty epi --lam 30 --seed 0|
-halfcheetah_wmbootepi_lam100_s0|halfcheetah_boot_s0|--penalty epi --lam 100 --seed 0|
-halfcheetah_wmbootepi_lam0.03_s1|halfcheetah_boot_s1|--penalty epi --lam 0.03 --seed 1|
-halfcheetah_wmbootepi_lam0.1_s1|halfcheetah_boot_s1|--penalty epi --lam 0.1 --seed 1|
-halfcheetah_wmbootepi_lam0.3_s1|halfcheetah_boot_s1|--penalty epi --lam 0.3 --seed 1|
-halfcheetah_wmbootepi_lam1_s1|halfcheetah_boot_s1|--penalty epi --lam 1 --seed 1|
-halfcheetah_wmbootepi_lam3_s1|halfcheetah_boot_s1|--penalty epi --lam 3 --seed 1|
-halfcheetah_wmbootepi_lam10_s1|halfcheetah_boot_s1|--penalty epi --lam 10 --seed 1|
-halfcheetah_wmbootepi_lam30_s1|halfcheetah_boot_s1|--penalty epi --lam 30 --seed 1|
-halfcheetah_wmbootepi_lam100_s1|halfcheetah_boot_s1|--penalty epi --lam 100 --seed 1|
-halfcheetah_wmfbmembernone_s0|halfcheetah_fbmember_s0|--penalty none --seed 0|
-halfcheetah_wmfbmembernone_s1|halfcheetah_fbmember_s1|--penalty none --seed 1|
-halfcheetah_wmfbmemberepi_lam0.03_s0|halfcheetah_fbmember_s0|--penalty epi --lam 0.03 --seed 0|
-halfcheetah_wmfbmemberepi_lam0.1_s0|halfcheetah_fbmember_s0|--penalty epi --lam 0.1 --seed 0|
-halfcheetah_wmfbmemberepi_lam0.3_s0|halfcheetah_fbmember_s0|--penalty epi --lam 0.3 --seed 0|
-halfcheetah_wmfbmemberepi_lam1_s0|halfcheetah_fbmember_s0|--penalty epi --lam 1 --seed 0|
-halfcheetah_wmfbmemberepi_lam3_s0|halfcheetah_fbmember_s0|--penalty epi --lam 3 --seed 0|
-halfcheetah_wmfbmemberepi_lam10_s0|halfcheetah_fbmember_s0|--penalty epi --lam 10 --seed 0|
-halfcheetah_wmfbmemberepi_lam30_s0|halfcheetah_fbmember_s0|--penalty epi --lam 30 --seed 0|
-halfcheetah_wmfbmemberepi_lam100_s0|halfcheetah_fbmember_s0|--penalty epi --lam 100 --seed 0|
-halfcheetah_wmfbmemberepi_lam0.03_s1|halfcheetah_fbmember_s1|--penalty epi --lam 0.03 --seed 1|
-halfcheetah_wmfbmemberepi_lam0.1_s1|halfcheetah_fbmember_s1|--penalty epi --lam 0.1 --seed 1|
-halfcheetah_wmfbmemberepi_lam0.3_s1|halfcheetah_fbmember_s1|--penalty epi --lam 0.3 --seed 1|
-halfcheetah_wmfbmemberepi_lam1_s1|halfcheetah_fbmember_s1|--penalty epi --lam 1 --seed 1|
-halfcheetah_wmfbmemberepi_lam3_s1|halfcheetah_fbmember_s1|--penalty epi --lam 3 --seed 1|
-halfcheetah_wmfbmemberepi_lam10_s1|halfcheetah_fbmember_s1|--penalty epi --lam 10 --seed 1|
-halfcheetah_wmfbmemberepi_lam30_s1|halfcheetah_fbmember_s1|--penalty epi --lam 30 --seed 1|
-halfcheetah_wmfbmemberepi_lam100_s1|halfcheetah_fbmember_s1|--penalty epi --lam 100 --seed 1|
-halfcheetah_wmfbsync4none_s0|halfcheetah_fbsync4_s0|--penalty none --seed 0|
-halfcheetah_wmfbsync4none_s1|halfcheetah_fbsync4_s1|--penalty none --seed 1|
-halfcheetah_wmfbsync4epi_lam0.03_s0|halfcheetah_fbsync4_s0|--penalty epi --lam 0.03 --seed 0|
-halfcheetah_wmfbsync4epi_lam0.1_s0|halfcheetah_fbsync4_s0|--penalty epi --lam 0.1 --seed 0|
-halfcheetah_wmfbsync4epi_lam0.3_s0|halfcheetah_fbsync4_s0|--penalty epi --lam 0.3 --seed 0|
-halfcheetah_wmfbsync4epi_lam1_s0|halfcheetah_fbsync4_s0|--penalty epi --lam 1 --seed 0|
-halfcheetah_wmfbsync4epi_lam3_s0|halfcheetah_fbsync4_s0|--penalty epi --lam 3 --seed 0|
-halfcheetah_wmfbsync4epi_lam10_s0|halfcheetah_fbsync4_s0|--penalty epi --lam 10 --seed 0|
-halfcheetah_wmfbsync4epi_lam30_s0|halfcheetah_fbsync4_s0|--penalty epi --lam 30 --seed 0|
-halfcheetah_wmfbsync4epi_lam100_s0|halfcheetah_fbsync4_s0|--penalty epi --lam 100 --seed 0|
-halfcheetah_wmfbsync4epi_lam0.03_s1|halfcheetah_fbsync4_s1|--penalty epi --lam 0.03 --seed 1|
-halfcheetah_wmfbsync4epi_lam0.1_s1|halfcheetah_fbsync4_s1|--penalty epi --lam 0.1 --seed 1|
-halfcheetah_wmfbsync4epi_lam0.3_s1|halfcheetah_fbsync4_s1|--penalty epi --lam 0.3 --seed 1|
-halfcheetah_wmfbsync4epi_lam1_s1|halfcheetah_fbsync4_s1|--penalty epi --lam 1 --seed 1|
-halfcheetah_wmfbsync4epi_lam3_s1|halfcheetah_fbsync4_s1|--penalty epi --lam 3 --seed 1|
-halfcheetah_wmfbsync4epi_lam10_s1|halfcheetah_fbsync4_s1|--penalty epi --lam 10 --seed 1|
-halfcheetah_wmfbsync4epi_lam30_s1|halfcheetah_fbsync4_s1|--penalty epi --lam 30 --seed 1|
-halfcheetah_wmfbsync4epi_lam100_s1|halfcheetah_fbsync4_s1|--penalty epi --lam 100 --seed 1|
-halfcheetah_datamediumnone_s0|halfcheetah_datamedium_s0|--penalty none --seed 0|
-halfcheetah_datamediumnone_s1|halfcheetah_datamedium_s1|--penalty none --seed 1|
-halfcheetah_datamediumepi_lam0.03_s0|halfcheetah_datamedium_s0|--penalty epi --lam 0.03 --seed 0|
-halfcheetah_datamediumepi_lam0.1_s0|halfcheetah_datamedium_s0|--penalty epi --lam 0.1 --seed 0|
-halfcheetah_datamediumepi_lam0.3_s0|halfcheetah_datamedium_s0|--penalty epi --lam 0.3 --seed 0|
-halfcheetah_datamediumepi_lam1_s0|halfcheetah_datamedium_s0|--penalty epi --lam 1 --seed 0|
-halfcheetah_datamediumepi_lam3_s0|halfcheetah_datamedium_s0|--penalty epi --lam 3 --seed 0|
-halfcheetah_datamediumepi_lam10_s0|halfcheetah_datamedium_s0|--penalty epi --lam 10 --seed 0|
-halfcheetah_datamediumepi_lam30_s0|halfcheetah_datamedium_s0|--penalty epi --lam 30 --seed 0|
-halfcheetah_datamediumepi_lam100_s0|halfcheetah_datamedium_s0|--penalty epi --lam 100 --seed 0|
-halfcheetah_datamediumepi_lam0.03_s1|halfcheetah_datamedium_s1|--penalty epi --lam 0.03 --seed 1|
-halfcheetah_datamediumepi_lam0.1_s1|halfcheetah_datamedium_s1|--penalty epi --lam 0.1 --seed 1|
-halfcheetah_datamediumepi_lam0.3_s1|halfcheetah_datamedium_s1|--penalty epi --lam 0.3 --seed 1|
-halfcheetah_datamediumepi_lam1_s1|halfcheetah_datamedium_s1|--penalty epi --lam 1 --seed 1|
-halfcheetah_datamediumepi_lam3_s1|halfcheetah_datamedium_s1|--penalty epi --lam 3 --seed 1|
-halfcheetah_datamediumepi_lam10_s1|halfcheetah_datamedium_s1|--penalty epi --lam 10 --seed 1|
-halfcheetah_datamediumepi_lam30_s1|halfcheetah_datamedium_s1|--penalty epi --lam 30 --seed 1|
-halfcheetah_datamediumepi_lam100_s1|halfcheetah_datamedium_s1|--penalty epi --lam 100 --seed 1|
-halfcheetah_datamedrepnone_s0|halfcheetah_datamedrep_s0|--penalty none --seed 0|
-halfcheetah_datamedrepnone_s1|halfcheetah_datamedrep_s1|--penalty none --seed 1|
-halfcheetah_datamedrepepi_lam0.03_s0|halfcheetah_datamedrep_s0|--penalty epi --lam 0.03 --seed 0|
-halfcheetah_datamedrepepi_lam0.1_s0|halfcheetah_datamedrep_s0|--penalty epi --lam 0.1 --seed 0|
-halfcheetah_datamedrepepi_lam0.3_s0|halfcheetah_datamedrep_s0|--penalty epi --lam 0.3 --seed 0|
-halfcheetah_datamedrepepi_lam1_s0|halfcheetah_datamedrep_s0|--penalty epi --lam 1 --seed 0|
-halfcheetah_datamedrepepi_lam3_s0|halfcheetah_datamedrep_s0|--penalty epi --lam 3 --seed 0|
-halfcheetah_datamedrepepi_lam10_s0|halfcheetah_datamedrep_s0|--penalty epi --lam 10 --seed 0|
-halfcheetah_datamedrepepi_lam30_s0|halfcheetah_datamedrep_s0|--penalty epi --lam 30 --seed 0|
-halfcheetah_datamedrepepi_lam100_s0|halfcheetah_datamedrep_s0|--penalty epi --lam 100 --seed 0|
-halfcheetah_datamedrepepi_lam0.03_s1|halfcheetah_datamedrep_s1|--penalty epi --lam 0.03 --seed 1|
-halfcheetah_datamedrepepi_lam0.1_s1|halfcheetah_datamedrep_s1|--penalty epi --lam 0.1 --seed 1|
-halfcheetah_datamedrepepi_lam0.3_s1|halfcheetah_datamedrep_s1|--penalty epi --lam 0.3 --seed 1|
-halfcheetah_datamedrepepi_lam1_s1|halfcheetah_datamedrep_s1|--penalty epi --lam 1 --seed 1|
-halfcheetah_datamedrepepi_lam3_s1|halfcheetah_datamedrep_s1|--penalty epi --lam 3 --seed 1|
-halfcheetah_datamedrepepi_lam10_s1|halfcheetah_datamedrep_s1|--penalty epi --lam 10 --seed 1|
-halfcheetah_datamedrepepi_lam30_s1|halfcheetah_datamedrep_s1|--penalty epi --lam 30 --seed 1|
-halfcheetah_datamedrepepi_lam100_s1|halfcheetah_datamedrep_s1|--penalty epi --lam 100 --seed 1|
-halfcheetah_datamednoisynone_s0|halfcheetah_datamednoisy_s0|--penalty none --seed 0|
-halfcheetah_datamednoisynone_s1|halfcheetah_datamednoisy_s1|--penalty none --seed 1|
-halfcheetah_datamednoisyepi_lam0.03_s0|halfcheetah_datamednoisy_s0|--penalty epi --lam 0.03 --seed 0|
-halfcheetah_datamednoisyepi_lam0.1_s0|halfcheetah_datamednoisy_s0|--penalty epi --lam 0.1 --seed 0|
-halfcheetah_datamednoisyepi_lam0.3_s0|halfcheetah_datamednoisy_s0|--penalty epi --lam 0.3 --seed 0|
-halfcheetah_datamednoisyepi_lam1_s0|halfcheetah_datamednoisy_s0|--penalty epi --lam 1 --seed 0|
-halfcheetah_datamednoisyepi_lam3_s0|halfcheetah_datamednoisy_s0|--penalty epi --lam 3 --seed 0|
-halfcheetah_datamednoisyepi_lam10_s0|halfcheetah_datamednoisy_s0|--penalty epi --lam 10 --seed 0|
-halfcheetah_datamednoisyepi_lam30_s0|halfcheetah_datamednoisy_s0|--penalty epi --lam 30 --seed 0|
-halfcheetah_datamednoisyepi_lam100_s0|halfcheetah_datamednoisy_s0|--penalty epi --lam 100 --seed 0|
-halfcheetah_datamednoisyepi_lam0.03_s1|halfcheetah_datamednoisy_s1|--penalty epi --lam 0.03 --seed 1|
-halfcheetah_datamednoisyepi_lam0.1_s1|halfcheetah_datamednoisy_s1|--penalty epi --lam 0.1 --seed 1|
-halfcheetah_datamednoisyepi_lam0.3_s1|halfcheetah_datamednoisy_s1|--penalty epi --lam 0.3 --seed 1|
-halfcheetah_datamednoisyepi_lam1_s1|halfcheetah_datamednoisy_s1|--penalty epi --lam 1 --seed 1|
-halfcheetah_datamednoisyepi_lam3_s1|halfcheetah_datamednoisy_s1|--penalty epi --lam 3 --seed 1|
-halfcheetah_datamednoisyepi_lam10_s1|halfcheetah_datamednoisy_s1|--penalty epi --lam 10 --seed 1|
-halfcheetah_datamednoisyepi_lam30_s1|halfcheetah_datamednoisy_s1|--penalty epi --lam 30 --seed 1|
-halfcheetah_datamednoisyepi_lam100_s1|halfcheetah_datamednoisy_s1|--penalty epi --lam 100 --seed 1|
-antnc_none_s0|antnc_main_s0|--penalty none --reward track --seed 0|
-antnc_none_s1|antnc_main_s1|--penalty none --reward track --seed 1|
-antnc_paper_s0|antnc_main_s0|--penalty epi --lam 1 --raw --reward track --seed 0|
-antnc_paper_s1|antnc_main_s1|--penalty epi --lam 1 --raw --reward track --seed 1|
-antnc_epi_lam0.03_s0|antnc_main_s0|--penalty epi --lam 0.03 --reward track --seed 0|
-antnc_epi_lam0.1_s0|antnc_main_s0|--penalty epi --lam 0.1 --reward track --seed 0|
-antnc_epi_lam0.3_s0|antnc_main_s0|--penalty epi --lam 0.3 --reward track --seed 0|
-antnc_epi_lam1_s0|antnc_main_s0|--penalty epi --lam 1 --reward track --seed 0|
-antnc_epi_lam3_s0|antnc_main_s0|--penalty epi --lam 3 --reward track --seed 0|
-antnc_epi_lam10_s0|antnc_main_s0|--penalty epi --lam 10 --reward track --seed 0|
-antnc_epi_lam30_s0|antnc_main_s0|--penalty epi --lam 30 --reward track --seed 0|
-antnc_epi_lam100_s0|antnc_main_s0|--penalty epi --lam 100 --reward track --seed 0|
-antnc_epi_lam0.03_s1|antnc_main_s1|--penalty epi --lam 0.03 --reward track --seed 1|
-antnc_epi_lam0.1_s1|antnc_main_s1|--penalty epi --lam 0.1 --reward track --seed 1|
-antnc_epi_lam0.3_s1|antnc_main_s1|--penalty epi --lam 0.3 --reward track --seed 1|
-antnc_epi_lam1_s1|antnc_main_s1|--penalty epi --lam 1 --reward track --seed 1|
-antnc_epi_lam3_s1|antnc_main_s1|--penalty epi --lam 3 --reward track --seed 1|
-antnc_epi_lam10_s1|antnc_main_s1|--penalty epi --lam 10 --reward track --seed 1|
-antnc_epi_lam30_s1|antnc_main_s1|--penalty epi --lam 30 --reward track --seed 1|
-antnc_epi_lam100_s1|antnc_main_s1|--penalty epi --lam 100 --reward track --seed 1|
-antnc_pair_lam0.03_s0|antnc_main_s0|--penalty pair --lam 0.03 --reward track --seed 0|
-antnc_pair_lam0.1_s0|antnc_main_s0|--penalty pair --lam 0.1 --reward track --seed 0|
-antnc_pair_lam0.3_s0|antnc_main_s0|--penalty pair --lam 0.3 --reward track --seed 0|
-antnc_pair_lam1_s0|antnc_main_s0|--penalty pair --lam 1 --reward track --seed 0|
-antnc_pair_lam3_s0|antnc_main_s0|--penalty pair --lam 3 --reward track --seed 0|
-antnc_pair_lam10_s0|antnc_main_s0|--penalty pair --lam 10 --reward track --seed 0|
-antnc_pair_lam30_s0|antnc_main_s0|--penalty pair --lam 30 --reward track --seed 0|
-antnc_pair_lam100_s0|antnc_main_s0|--penalty pair --lam 100 --reward track --seed 0|
-antnc_pair_lam0.03_s1|antnc_main_s1|--penalty pair --lam 0.03 --reward track --seed 1|
-antnc_pair_lam0.1_s1|antnc_main_s1|--penalty pair --lam 0.1 --reward track --seed 1|
-antnc_pair_lam0.3_s1|antnc_main_s1|--penalty pair --lam 0.3 --reward track --seed 1|
-antnc_pair_lam1_s1|antnc_main_s1|--penalty pair --lam 1 --reward track --seed 1|
-antnc_pair_lam3_s1|antnc_main_s1|--penalty pair --lam 3 --reward track --seed 1|
-antnc_pair_lam10_s1|antnc_main_s1|--penalty pair --lam 10 --reward track --seed 1|
-antnc_pair_lam30_s1|antnc_main_s1|--penalty pair --lam 30 --reward track --seed 1|
-antnc_pair_lam100_s1|antnc_main_s1|--penalty pair --lam 100 --reward track --seed 1|
-antnc_ale_lam0.03_s0|antnc_main_s0|--penalty ale --lam 0.03 --reward track --seed 0|
-antnc_ale_lam0.1_s0|antnc_main_s0|--penalty ale --lam 0.1 --reward track --seed 0|
-antnc_ale_lam0.3_s0|antnc_main_s0|--penalty ale --lam 0.3 --reward track --seed 0|
-antnc_ale_lam1_s0|antnc_main_s0|--penalty ale --lam 1 --reward track --seed 0|
-antnc_ale_lam3_s0|antnc_main_s0|--penalty ale --lam 3 --reward track --seed 0|
-antnc_ale_lam10_s0|antnc_main_s0|--penalty ale --lam 10 --reward track --seed 0|
-antnc_ale_lam30_s0|antnc_main_s0|--penalty ale --lam 30 --reward track --seed 0|
-antnc_ale_lam100_s0|antnc_main_s0|--penalty ale --lam 100 --reward track --seed 0|
-antnc_ale_lam0.03_s1|antnc_main_s1|--penalty ale --lam 0.03 --reward track --seed 1|
-antnc_ale_lam0.1_s1|antnc_main_s1|--penalty ale --lam 0.1 --reward track --seed 1|
-antnc_ale_lam0.3_s1|antnc_main_s1|--penalty ale --lam 0.3 --reward track --seed 1|
-antnc_ale_lam1_s1|antnc_main_s1|--penalty ale --lam 1 --reward track --seed 1|
-antnc_ale_lam3_s1|antnc_main_s1|--penalty ale --lam 3 --reward track --seed 1|
-antnc_ale_lam10_s1|antnc_main_s1|--penalty ale --lam 10 --reward track --seed 1|
-antnc_ale_lam30_s1|antnc_main_s1|--penalty ale --lam 30 --reward track --seed 1|
-antnc_ale_lam100_s1|antnc_main_s1|--penalty ale --lam 100 --reward track --seed 1|
-antnc_knn_lam0.03_s0|antnc_main_s0|--penalty knn --lam 0.03 --reward track --seed 0|
-antnc_knn_lam0.1_s0|antnc_main_s0|--penalty knn --lam 0.1 --reward track --seed 0|
-antnc_knn_lam0.3_s0|antnc_main_s0|--penalty knn --lam 0.3 --reward track --seed 0|
-antnc_knn_lam1_s0|antnc_main_s0|--penalty knn --lam 1 --reward track --seed 0|
-antnc_knn_lam3_s0|antnc_main_s0|--penalty knn --lam 3 --reward track --seed 0|
-antnc_knn_lam10_s0|antnc_main_s0|--penalty knn --lam 10 --reward track --seed 0|
-antnc_knn_lam30_s0|antnc_main_s0|--penalty knn --lam 30 --reward track --seed 0|
-antnc_knn_lam100_s0|antnc_main_s0|--penalty knn --lam 100 --reward track --seed 0|
-antnc_knn_lam0.03_s1|antnc_main_s1|--penalty knn --lam 0.03 --reward track --seed 1|
-antnc_knn_lam0.1_s1|antnc_main_s1|--penalty knn --lam 0.1 --reward track --seed 1|
-antnc_knn_lam0.3_s1|antnc_main_s1|--penalty knn --lam 0.3 --reward track --seed 1|
-antnc_knn_lam1_s1|antnc_main_s1|--penalty knn --lam 1 --reward track --seed 1|
-antnc_knn_lam3_s1|antnc_main_s1|--penalty knn --lam 3 --reward track --seed 1|
-antnc_knn_lam10_s1|antnc_main_s1|--penalty knn --lam 10 --reward track --seed 1|
-antnc_knn_lam30_s1|antnc_main_s1|--penalty knn --lam 30 --reward track --seed 1|
-antnc_knn_lam100_s1|antnc_main_s1|--penalty knn --lam 100 --reward track --seed 1|
-antnc_seq8_lam0.03_s0|antnc_main_s0|--penalty knn_seq --seq-k 8 --lam 0.03 --reward track --seed 0|
-antnc_seq8_lam0.1_s0|antnc_main_s0|--penalty knn_seq --seq-k 8 --lam 0.1 --reward track --seed 0|
-antnc_seq8_lam0.3_s0|antnc_main_s0|--penalty knn_seq --seq-k 8 --lam 0.3 --reward track --seed 0|
-antnc_seq8_lam1_s0|antnc_main_s0|--penalty knn_seq --seq-k 8 --lam 1 --reward track --seed 0|
-antnc_seq8_lam3_s0|antnc_main_s0|--penalty knn_seq --seq-k 8 --lam 3 --reward track --seed 0|
-antnc_seq8_lam10_s0|antnc_main_s0|--penalty knn_seq --seq-k 8 --lam 10 --reward track --seed 0|
-antnc_seq8_lam30_s0|antnc_main_s0|--penalty knn_seq --seq-k 8 --lam 30 --reward track --seed 0|
-antnc_seq8_lam100_s0|antnc_main_s0|--penalty knn_seq --seq-k 8 --lam 100 --reward track --seed 0|
-antnc_seq8_lam0.03_s1|antnc_main_s1|--penalty knn_seq --seq-k 8 --lam 0.03 --reward track --seed 1|
-antnc_seq8_lam0.1_s1|antnc_main_s1|--penalty knn_seq --seq-k 8 --lam 0.1 --reward track --seed 1|
-antnc_seq8_lam0.3_s1|antnc_main_s1|--penalty knn_seq --seq-k 8 --lam 0.3 --reward track --seed 1|
-antnc_seq8_lam1_s1|antnc_main_s1|--penalty knn_seq --seq-k 8 --lam 1 --reward track --seed 1|
-antnc_seq8_lam3_s1|antnc_main_s1|--penalty knn_seq --seq-k 8 --lam 3 --reward track --seed 1|
-antnc_seq8_lam10_s1|antnc_main_s1|--penalty knn_seq --seq-k 8 --lam 10 --reward track --seed 1|
-antnc_seq8_lam30_s1|antnc_main_s1|--penalty knn_seq --seq-k 8 --lam 30 --reward track --seed 1|
-antnc_seq8_lam100_s1|antnc_main_s1|--penalty knn_seq --seq-k 8 --lam 100 --reward track --seed 1|
-antnc_rew_lam0.03_s0|antnc_main_s0|--penalty rew --lam 0.03 --reward track --seed 0|
-antnc_rew_lam0.1_s0|antnc_main_s0|--penalty rew --lam 0.1 --reward track --seed 0|
-antnc_rew_lam0.3_s0|antnc_main_s0|--penalty rew --lam 0.3 --reward track --seed 0|
-antnc_rew_lam1_s0|antnc_main_s0|--penalty rew --lam 1 --reward track --seed 0|
-antnc_rew_lam3_s0|antnc_main_s0|--penalty rew --lam 3 --reward track --seed 0|
-antnc_rew_lam10_s0|antnc_main_s0|--penalty rew --lam 10 --reward track --seed 0|
-antnc_rew_lam30_s0|antnc_main_s0|--penalty rew --lam 30 --reward track --seed 0|
-antnc_rew_lam100_s0|antnc_main_s0|--penalty rew --lam 100 --reward track --seed 0|
-antnc_rew_lam0.03_s1|antnc_main_s1|--penalty rew --lam 0.03 --reward track --seed 1|
-antnc_rew_lam0.1_s1|antnc_main_s1|--penalty rew --lam 0.1 --reward track --seed 1|
-antnc_rew_lam0.3_s1|antnc_main_s1|--penalty rew --lam 0.3 --reward track --seed 1|
-antnc_rew_lam1_s1|antnc_main_s1|--penalty rew --lam 1 --reward track --seed 1|
-antnc_rew_lam3_s1|antnc_main_s1|--penalty rew --lam 3 --reward track --seed 1|
-antnc_rew_lam10_s1|antnc_main_s1|--penalty rew --lam 10 --reward track --seed 1|
-antnc_rew_lam30_s1|antnc_main_s1|--penalty rew --lam 30 --reward track --seed 1|
-antnc_rew_lam100_s1|antnc_main_s1|--penalty rew --lam 100 --reward track --seed 1|
-antnc_act_lam0.03_s0|antnc_main_s0|--penalty none --bc-coef 0.03 --reward track --seed 0|
-antnc_act_lam0.1_s0|antnc_main_s0|--penalty none --bc-coef 0.1 --reward track --seed 0|
-antnc_act_lam0.3_s0|antnc_main_s0|--penalty none --bc-coef 0.3 --reward track --seed 0|
-antnc_act_lam1_s0|antnc_main_s0|--penalty none --bc-coef 1 --reward track --seed 0|
-antnc_act_lam3_s0|antnc_main_s0|--penalty none --bc-coef 3 --reward track --seed 0|
-antnc_act_lam10_s0|antnc_main_s0|--penalty none --bc-coef 10 --reward track --seed 0|
-antnc_act_lam30_s0|antnc_main_s0|--penalty none --bc-coef 30 --reward track --seed 0|
-antnc_act_lam100_s0|antnc_main_s0|--penalty none --bc-coef 100 --reward track --seed 0|
-antnc_act_lam0.03_s1|antnc_main_s1|--penalty none --bc-coef 0.03 --reward track --seed 1|
-antnc_act_lam0.1_s1|antnc_main_s1|--penalty none --bc-coef 0.1 --reward track --seed 1|
-antnc_act_lam0.3_s1|antnc_main_s1|--penalty none --bc-coef 0.3 --reward track --seed 1|
-antnc_act_lam1_s1|antnc_main_s1|--penalty none --bc-coef 1 --reward track --seed 1|
-antnc_act_lam3_s1|antnc_main_s1|--penalty none --bc-coef 3 --reward track --seed 1|
-antnc_act_lam10_s1|antnc_main_s1|--penalty none --bc-coef 10 --reward track --seed 1|
-antnc_act_lam30_s1|antnc_main_s1|--penalty none --bc-coef 30 --reward track --seed 1|
-antnc_act_lam100_s1|antnc_main_s1|--penalty none --bc-coef 100 --reward track --seed 1|
-antnc_epih100_lam0.03_s0|antnc_main_s0|--penalty epi --lam 0.03 --horizon 100 --reward track --seed 0|
-antnc_epih100_lam0.1_s0|antnc_main_s0|--penalty epi --lam 0.1 --horizon 100 --reward track --seed 0|
-antnc_epih100_lam0.3_s0|antnc_main_s0|--penalty epi --lam 0.3 --horizon 100 --reward track --seed 0|
-antnc_epih100_lam1_s0|antnc_main_s0|--penalty epi --lam 1 --horizon 100 --reward track --seed 0|
-antnc_epih100_lam3_s0|antnc_main_s0|--penalty epi --lam 3 --horizon 100 --reward track --seed 0|
-antnc_epih100_lam10_s0|antnc_main_s0|--penalty epi --lam 10 --horizon 100 --reward track --seed 0|
-antnc_epih100_lam30_s0|antnc_main_s0|--penalty epi --lam 30 --horizon 100 --reward track --seed 0|
-antnc_epih100_lam100_s0|antnc_main_s0|--penalty epi --lam 100 --horizon 100 --reward track --seed 0|
-antnc_epih100_lam0.03_s1|antnc_main_s1|--penalty epi --lam 0.03 --horizon 100 --reward track --seed 1|
-antnc_epih100_lam0.1_s1|antnc_main_s1|--penalty epi --lam 0.1 --horizon 100 --reward track --seed 1|
-antnc_epih100_lam0.3_s1|antnc_main_s1|--penalty epi --lam 0.3 --horizon 100 --reward track --seed 1|
-antnc_epih100_lam1_s1|antnc_main_s1|--penalty epi --lam 1 --horizon 100 --reward track --seed 1|
-antnc_epih100_lam3_s1|antnc_main_s1|--penalty epi --lam 3 --horizon 100 --reward track --seed 1|
-antnc_epih100_lam10_s1|antnc_main_s1|--penalty epi --lam 10 --horizon 100 --reward track --seed 1|
-antnc_epih100_lam30_s1|antnc_main_s1|--penalty epi --lam 30 --horizon 100 --reward track --seed 1|
-antnc_epih100_lam100_s1|antnc_main_s1|--penalty epi --lam 100 --horizon 100 --reward track --seed 1|
-antnc_nonesync10_s0|antnc_main_s0|--penalty none --rollout sync10 --reward track --seed 0|
-antnc_nonesync10_s1|antnc_main_s1|--penalty none --rollout sync10 --reward track --seed 1|
-antnc_nonemember_s0|antnc_main_s0|--penalty none --rollout member --reward track --seed 0|
-antnc_nonemember_s1|antnc_main_s1|--penalty none --rollout member --reward track --seed 1|
-antnc_chargefall_lam0.03_s0|antnc_main_s0|--penalty epi --lam 0.03 --fall-fix charge --reward track --seed 0|
-antnc_chargefall_lam0.1_s0|antnc_main_s0|--penalty epi --lam 0.1 --fall-fix charge --reward track --seed 0|
-antnc_chargefall_lam0.3_s0|antnc_main_s0|--penalty epi --lam 0.3 --fall-fix charge --reward track --seed 0|
-antnc_chargefall_lam1_s0|antnc_main_s0|--penalty epi --lam 1 --fall-fix charge --reward track --seed 0|
-antnc_chargefall_lam3_s0|antnc_main_s0|--penalty epi --lam 3 --fall-fix charge --reward track --seed 0|
-antnc_chargefall_lam10_s0|antnc_main_s0|--penalty epi --lam 10 --fall-fix charge --reward track --seed 0|
-antnc_chargefall_lam30_s0|antnc_main_s0|--penalty epi --lam 30 --fall-fix charge --reward track --seed 0|
-antnc_chargefall_lam100_s0|antnc_main_s0|--penalty epi --lam 100 --fall-fix charge --reward track --seed 0|
-antnc_chargefall_lam0.03_s1|antnc_main_s1|--penalty epi --lam 0.03 --fall-fix charge --reward track --seed 1|
-antnc_chargefall_lam0.1_s1|antnc_main_s1|--penalty epi --lam 0.1 --fall-fix charge --reward track --seed 1|
-antnc_chargefall_lam0.3_s1|antnc_main_s1|--penalty epi --lam 0.3 --fall-fix charge --reward track --seed 1|
-antnc_chargefall_lam1_s1|antnc_main_s1|--penalty epi --lam 1 --fall-fix charge --reward track --seed 1|
-antnc_chargefall_lam3_s1|antnc_main_s1|--penalty epi --lam 3 --fall-fix charge --reward track --seed 1|
-antnc_chargefall_lam10_s1|antnc_main_s1|--penalty epi --lam 10 --fall-fix charge --reward track --seed 1|
-antnc_chargefall_lam30_s1|antnc_main_s1|--penalty epi --lam 30 --fall-fix charge --reward track --seed 1|
-antnc_chargefall_lam100_s1|antnc_main_s1|--penalty epi --lam 100 --fall-fix charge --reward track --seed 1|
-antnc_notermfall_lam0.03_s0|antnc_main_s0|--penalty epi --lam 0.03 --fall-fix noterm --reward track --seed 0|
-antnc_notermfall_lam0.1_s0|antnc_main_s0|--penalty epi --lam 0.1 --fall-fix noterm --reward track --seed 0|
-antnc_notermfall_lam0.3_s0|antnc_main_s0|--penalty epi --lam 0.3 --fall-fix noterm --reward track --seed 0|
-antnc_notermfall_lam1_s0|antnc_main_s0|--penalty epi --lam 1 --fall-fix noterm --reward track --seed 0|
-antnc_notermfall_lam3_s0|antnc_main_s0|--penalty epi --lam 3 --fall-fix noterm --reward track --seed 0|
-antnc_notermfall_lam10_s0|antnc_main_s0|--penalty epi --lam 10 --fall-fix noterm --reward track --seed 0|
-antnc_notermfall_lam30_s0|antnc_main_s0|--penalty epi --lam 30 --fall-fix noterm --reward track --seed 0|
-antnc_notermfall_lam100_s0|antnc_main_s0|--penalty epi --lam 100 --fall-fix noterm --reward track --seed 0|
-antnc_notermfall_lam0.03_s1|antnc_main_s1|--penalty epi --lam 0.03 --fall-fix noterm --reward track --seed 1|
-antnc_notermfall_lam0.1_s1|antnc_main_s1|--penalty epi --lam 0.1 --fall-fix noterm --reward track --seed 1|
-antnc_notermfall_lam0.3_s1|antnc_main_s1|--penalty epi --lam 0.3 --fall-fix noterm --reward track --seed 1|
-antnc_notermfall_lam1_s1|antnc_main_s1|--penalty epi --lam 1 --fall-fix noterm --reward track --seed 1|
-antnc_notermfall_lam3_s1|antnc_main_s1|--penalty epi --lam 3 --fall-fix noterm --reward track --seed 1|
-antnc_notermfall_lam10_s1|antnc_main_s1|--penalty epi --lam 10 --fall-fix noterm --reward track --seed 1|
-antnc_notermfall_lam30_s1|antnc_main_s1|--penalty epi --lam 30 --fall-fix noterm --reward track --seed 1|
-antnc_notermfall_lam100_s1|antnc_main_s1|--penalty epi --lam 100 --fall-fix noterm --reward track --seed 1|
-antnc_nonestate_s0|antnc_main_s0|--penalty none --reward state --seed 0|
-antnc_nonestate_s1|antnc_main_s1|--penalty none --reward state --seed 1|
-antnc_epistate_lam0.03_s0|antnc_main_s0|--penalty epi --lam 0.03 --reward state --seed 0|
-antnc_epistate_lam0.1_s0|antnc_main_s0|--penalty epi --lam 0.1 --reward state --seed 0|
-antnc_epistate_lam0.3_s0|antnc_main_s0|--penalty epi --lam 0.3 --reward state --seed 0|
-antnc_epistate_lam1_s0|antnc_main_s0|--penalty epi --lam 1 --reward state --seed 0|
-antnc_epistate_lam3_s0|antnc_main_s0|--penalty epi --lam 3 --reward state --seed 0|
-antnc_epistate_lam10_s0|antnc_main_s0|--penalty epi --lam 10 --reward state --seed 0|
-antnc_epistate_lam30_s0|antnc_main_s0|--penalty epi --lam 30 --reward state --seed 0|
-antnc_epistate_lam100_s0|antnc_main_s0|--penalty epi --lam 100 --reward state --seed 0|
-antnc_epistate_lam0.03_s1|antnc_main_s1|--penalty epi --lam 0.03 --reward state --seed 1|
-antnc_epistate_lam0.1_s1|antnc_main_s1|--penalty epi --lam 0.1 --reward state --seed 1|
-antnc_epistate_lam0.3_s1|antnc_main_s1|--penalty epi --lam 0.3 --reward state --seed 1|
-antnc_epistate_lam1_s1|antnc_main_s1|--penalty epi --lam 1 --reward state --seed 1|
-antnc_epistate_lam3_s1|antnc_main_s1|--penalty epi --lam 3 --reward state --seed 1|
-antnc_epistate_lam10_s1|antnc_main_s1|--penalty epi --lam 10 --reward state --seed 1|
-antnc_epistate_lam30_s1|antnc_main_s1|--penalty epi --lam 30 --reward state --seed 1|
-antnc_epistate_lam100_s1|antnc_main_s1|--penalty epi --lam 100 --reward state --seed 1|
-antnc_modemean_lam0.03_s0|antnc_main_s0|--penalty epi --lam 0.03 --rollout mean --step-ref --reward track --seed 0|
-antnc_modemean_lam0.1_s0|antnc_main_s0|--penalty epi --lam 0.1 --rollout mean --step-ref --reward track --seed 0|
-antnc_modemean_lam0.3_s0|antnc_main_s0|--penalty epi --lam 0.3 --rollout mean --step-ref --reward track --seed 0|
-antnc_modemean_lam1_s0|antnc_main_s0|--penalty epi --lam 1 --rollout mean --step-ref --reward track --seed 0|
-antnc_modemean_lam3_s0|antnc_main_s0|--penalty epi --lam 3 --rollout mean --step-ref --reward track --seed 0|
-antnc_modemean_lam10_s0|antnc_main_s0|--penalty epi --lam 10 --rollout mean --step-ref --reward track --seed 0|
-antnc_modemean_lam30_s0|antnc_main_s0|--penalty epi --lam 30 --rollout mean --step-ref --reward track --seed 0|
-antnc_modemean_lam100_s0|antnc_main_s0|--penalty epi --lam 100 --rollout mean --step-ref --reward track --seed 0|
-antnc_modemean_lam0.03_s1|antnc_main_s1|--penalty epi --lam 0.03 --rollout mean --step-ref --reward track --seed 1|
-antnc_modemean_lam0.1_s1|antnc_main_s1|--penalty epi --lam 0.1 --rollout mean --step-ref --reward track --seed 1|
-antnc_modemean_lam0.3_s1|antnc_main_s1|--penalty epi --lam 0.3 --rollout mean --step-ref --reward track --seed 1|
-antnc_modemean_lam1_s1|antnc_main_s1|--penalty epi --lam 1 --rollout mean --step-ref --reward track --seed 1|
-antnc_modemean_lam3_s1|antnc_main_s1|--penalty epi --lam 3 --rollout mean --step-ref --reward track --seed 1|
-antnc_modemean_lam10_s1|antnc_main_s1|--penalty epi --lam 10 --rollout mean --step-ref --reward track --seed 1|
-antnc_modemean_lam30_s1|antnc_main_s1|--penalty epi --lam 30 --rollout mean --step-ref --reward track --seed 1|
-antnc_modemean_lam100_s1|antnc_main_s1|--penalty epi --lam 100 --rollout mean --step-ref --reward track --seed 1|
-antnc_modesync5_lam0.03_s0|antnc_main_s0|--penalty epi --lam 0.03 --rollout sync5 --step-ref --reward track --seed 0|
-antnc_modesync5_lam0.1_s0|antnc_main_s0|--penalty epi --lam 0.1 --rollout sync5 --step-ref --reward track --seed 0|
-antnc_modesync5_lam0.3_s0|antnc_main_s0|--penalty epi --lam 0.3 --rollout sync5 --step-ref --reward track --seed 0|
-antnc_modesync5_lam1_s0|antnc_main_s0|--penalty epi --lam 1 --rollout sync5 --step-ref --reward track --seed 0|
-antnc_modesync5_lam3_s0|antnc_main_s0|--penalty epi --lam 3 --rollout sync5 --step-ref --reward track --seed 0|
-antnc_modesync5_lam10_s0|antnc_main_s0|--penalty epi --lam 10 --rollout sync5 --step-ref --reward track --seed 0|
-antnc_modesync5_lam30_s0|antnc_main_s0|--penalty epi --lam 30 --rollout sync5 --step-ref --reward track --seed 0|
-antnc_modesync5_lam100_s0|antnc_main_s0|--penalty epi --lam 100 --rollout sync5 --step-ref --reward track --seed 0|
-antnc_modesync5_lam0.03_s1|antnc_main_s1|--penalty epi --lam 0.03 --rollout sync5 --step-ref --reward track --seed 1|
-antnc_modesync5_lam0.1_s1|antnc_main_s1|--penalty epi --lam 0.1 --rollout sync5 --step-ref --reward track --seed 1|
-antnc_modesync5_lam0.3_s1|antnc_main_s1|--penalty epi --lam 0.3 --rollout sync5 --step-ref --reward track --seed 1|
-antnc_modesync5_lam1_s1|antnc_main_s1|--penalty epi --lam 1 --rollout sync5 --step-ref --reward track --seed 1|
-antnc_modesync5_lam3_s1|antnc_main_s1|--penalty epi --lam 3 --rollout sync5 --step-ref --reward track --seed 1|
-antnc_modesync5_lam10_s1|antnc_main_s1|--penalty epi --lam 10 --rollout sync5 --step-ref --reward track --seed 1|
-antnc_modesync5_lam30_s1|antnc_main_s1|--penalty epi --lam 30 --rollout sync5 --step-ref --reward track --seed 1|
-antnc_modesync5_lam100_s1|antnc_main_s1|--penalty epi --lam 100 --rollout sync5 --step-ref --reward track --seed 1|
-antnc_modesync10_lam0.03_s0|antnc_main_s0|--penalty epi --lam 0.03 --rollout sync10 --step-ref --reward track --seed 0|
-antnc_modesync10_lam0.1_s0|antnc_main_s0|--penalty epi --lam 0.1 --rollout sync10 --step-ref --reward track --seed 0|
-antnc_modesync10_lam0.3_s0|antnc_main_s0|--penalty epi --lam 0.3 --rollout sync10 --step-ref --reward track --seed 0|
-antnc_modesync10_lam1_s0|antnc_main_s0|--penalty epi --lam 1 --rollout sync10 --step-ref --reward track --seed 0|
-antnc_modesync10_lam3_s0|antnc_main_s0|--penalty epi --lam 3 --rollout sync10 --step-ref --reward track --seed 0|
-antnc_modesync10_lam10_s0|antnc_main_s0|--penalty epi --lam 10 --rollout sync10 --step-ref --reward track --seed 0|
-antnc_modesync10_lam30_s0|antnc_main_s0|--penalty epi --lam 30 --rollout sync10 --step-ref --reward track --seed 0|
-antnc_modesync10_lam100_s0|antnc_main_s0|--penalty epi --lam 100 --rollout sync10 --step-ref --reward track --seed 0|
-antnc_modesync10_lam0.03_s1|antnc_main_s1|--penalty epi --lam 0.03 --rollout sync10 --step-ref --reward track --seed 1|
-antnc_modesync10_lam0.1_s1|antnc_main_s1|--penalty epi --lam 0.1 --rollout sync10 --step-ref --reward track --seed 1|
-antnc_modesync10_lam0.3_s1|antnc_main_s1|--penalty epi --lam 0.3 --rollout sync10 --step-ref --reward track --seed 1|
-antnc_modesync10_lam1_s1|antnc_main_s1|--penalty epi --lam 1 --rollout sync10 --step-ref --reward track --seed 1|
-antnc_modesync10_lam3_s1|antnc_main_s1|--penalty epi --lam 3 --rollout sync10 --step-ref --reward track --seed 1|
-antnc_modesync10_lam10_s1|antnc_main_s1|--penalty epi --lam 10 --rollout sync10 --step-ref --reward track --seed 1|
-antnc_modesync10_lam30_s1|antnc_main_s1|--penalty epi --lam 30 --rollout sync10 --step-ref --reward track --seed 1|
-antnc_modesync10_lam100_s1|antnc_main_s1|--penalty epi --lam 100 --rollout sync10 --step-ref --reward track --seed 1|
-antnc_modesync25_lam0.03_s0|antnc_main_s0|--penalty epi --lam 0.03 --rollout sync25 --step-ref --reward track --seed 0|
-antnc_modesync25_lam0.1_s0|antnc_main_s0|--penalty epi --lam 0.1 --rollout sync25 --step-ref --reward track --seed 0|
-antnc_modesync25_lam0.3_s0|antnc_main_s0|--penalty epi --lam 0.3 --rollout sync25 --step-ref --reward track --seed 0|
-antnc_modesync25_lam1_s0|antnc_main_s0|--penalty epi --lam 1 --rollout sync25 --step-ref --reward track --seed 0|
-antnc_modesync25_lam3_s0|antnc_main_s0|--penalty epi --lam 3 --rollout sync25 --step-ref --reward track --seed 0|
-antnc_modesync25_lam10_s0|antnc_main_s0|--penalty epi --lam 10 --rollout sync25 --step-ref --reward track --seed 0|
-antnc_modesync25_lam30_s0|antnc_main_s0|--penalty epi --lam 30 --rollout sync25 --step-ref --reward track --seed 0|
-antnc_modesync25_lam100_s0|antnc_main_s0|--penalty epi --lam 100 --rollout sync25 --step-ref --reward track --seed 0|
-antnc_modesync25_lam0.03_s1|antnc_main_s1|--penalty epi --lam 0.03 --rollout sync25 --step-ref --reward track --seed 1|
-antnc_modesync25_lam0.1_s1|antnc_main_s1|--penalty epi --lam 0.1 --rollout sync25 --step-ref --reward track --seed 1|
-antnc_modesync25_lam0.3_s1|antnc_main_s1|--penalty epi --lam 0.3 --rollout sync25 --step-ref --reward track --seed 1|
-antnc_modesync25_lam1_s1|antnc_main_s1|--penalty epi --lam 1 --rollout sync25 --step-ref --reward track --seed 1|
-antnc_modesync25_lam3_s1|antnc_main_s1|--penalty epi --lam 3 --rollout sync25 --step-ref --reward track --seed 1|
-antnc_modesync25_lam10_s1|antnc_main_s1|--penalty epi --lam 10 --rollout sync25 --step-ref --reward track --seed 1|
-antnc_modesync25_lam30_s1|antnc_main_s1|--penalty epi --lam 30 --rollout sync25 --step-ref --reward track --seed 1|
-antnc_modesync25_lam100_s1|antnc_main_s1|--penalty epi --lam 100 --rollout sync25 --step-ref --reward track --seed 1|
-antnc_modemember_lam0.03_s0|antnc_main_s0|--penalty epi --lam 0.03 --rollout member --step-ref --reward track --seed 0|
-antnc_modemember_lam0.1_s0|antnc_main_s0|--penalty epi --lam 0.1 --rollout member --step-ref --reward track --seed 0|
-antnc_modemember_lam0.3_s0|antnc_main_s0|--penalty epi --lam 0.3 --rollout member --step-ref --reward track --seed 0|
-antnc_modemember_lam1_s0|antnc_main_s0|--penalty epi --lam 1 --rollout member --step-ref --reward track --seed 0|
-antnc_modemember_lam3_s0|antnc_main_s0|--penalty epi --lam 3 --rollout member --step-ref --reward track --seed 0|
-antnc_modemember_lam10_s0|antnc_main_s0|--penalty epi --lam 10 --rollout member --step-ref --reward track --seed 0|
-antnc_modemember_lam30_s0|antnc_main_s0|--penalty epi --lam 30 --rollout member --step-ref --reward track --seed 0|
-antnc_modemember_lam100_s0|antnc_main_s0|--penalty epi --lam 100 --rollout member --step-ref --reward track --seed 0|
-antnc_modemember_lam0.03_s1|antnc_main_s1|--penalty epi --lam 0.03 --rollout member --step-ref --reward track --seed 1|
-antnc_modemember_lam0.1_s1|antnc_main_s1|--penalty epi --lam 0.1 --rollout member --step-ref --reward track --seed 1|
-antnc_modemember_lam0.3_s1|antnc_main_s1|--penalty epi --lam 0.3 --rollout member --step-ref --reward track --seed 1|
-antnc_modemember_lam1_s1|antnc_main_s1|--penalty epi --lam 1 --rollout member --step-ref --reward track --seed 1|
-antnc_modemember_lam3_s1|antnc_main_s1|--penalty epi --lam 3 --rollout member --step-ref --reward track --seed 1|
-antnc_modemember_lam10_s1|antnc_main_s1|--penalty epi --lam 10 --rollout member --step-ref --reward track --seed 1|
-antnc_modemember_lam30_s1|antnc_main_s1|--penalty epi --lam 30 --rollout member --step-ref --reward track --seed 1|
-antnc_modemember_lam100_s1|antnc_main_s1|--penalty epi --lam 100 --rollout member --step-ref --reward track --seed 1|
-antnc_noneh200_s0|antnc_main_s0|--penalty none --horizon 200 --reward track --seed 0|
-antnc_noneh200_s1|antnc_main_s1|--penalty none --horizon 200 --reward track --seed 1|
-antnc_epih200_lam0.03_s0|antnc_main_s0|--penalty epi --lam 0.03 --horizon 200 --reward track --seed 0|
-antnc_epih200_lam0.1_s0|antnc_main_s0|--penalty epi --lam 0.1 --horizon 200 --reward track --seed 0|
-antnc_epih200_lam0.3_s0|antnc_main_s0|--penalty epi --lam 0.3 --horizon 200 --reward track --seed 0|
-antnc_epih200_lam1_s0|antnc_main_s0|--penalty epi --lam 1 --horizon 200 --reward track --seed 0|
-antnc_epih200_lam3_s0|antnc_main_s0|--penalty epi --lam 3 --horizon 200 --reward track --seed 0|
-antnc_epih200_lam10_s0|antnc_main_s0|--penalty epi --lam 10 --horizon 200 --reward track --seed 0|
-antnc_epih200_lam30_s0|antnc_main_s0|--penalty epi --lam 30 --horizon 200 --reward track --seed 0|
-antnc_epih200_lam100_s0|antnc_main_s0|--penalty epi --lam 100 --horizon 200 --reward track --seed 0|
-antnc_epih200_lam0.03_s1|antnc_main_s1|--penalty epi --lam 0.03 --horizon 200 --reward track --seed 1|
-antnc_epih200_lam0.1_s1|antnc_main_s1|--penalty epi --lam 0.1 --horizon 200 --reward track --seed 1|
-antnc_epih200_lam0.3_s1|antnc_main_s1|--penalty epi --lam 0.3 --horizon 200 --reward track --seed 1|
-antnc_epih200_lam1_s1|antnc_main_s1|--penalty epi --lam 1 --horizon 200 --reward track --seed 1|
-antnc_epih200_lam3_s1|antnc_main_s1|--penalty epi --lam 3 --horizon 200 --reward track --seed 1|
-antnc_epih200_lam10_s1|antnc_main_s1|--penalty epi --lam 10 --horizon 200 --reward track --seed 1|
-antnc_epih200_lam30_s1|antnc_main_s1|--penalty epi --lam 30 --horizon 200 --reward track --seed 1|
-antnc_epih200_lam100_s1|antnc_main_s1|--penalty epi --lam 100 --horizon 200 --reward track --seed 1|
-antnc_sync10h200_lam0.03_s0|antnc_main_s0|--penalty epi --lam 0.03 --horizon 200 --rollout sync10 --step-ref --reward track --seed 0|
-antnc_sync10h200_lam0.1_s0|antnc_main_s0|--penalty epi --lam 0.1 --horizon 200 --rollout sync10 --step-ref --reward track --seed 0|
-antnc_sync10h200_lam0.3_s0|antnc_main_s0|--penalty epi --lam 0.3 --horizon 200 --rollout sync10 --step-ref --reward track --seed 0|
-antnc_sync10h200_lam1_s0|antnc_main_s0|--penalty epi --lam 1 --horizon 200 --rollout sync10 --step-ref --reward track --seed 0|
-antnc_sync10h200_lam3_s0|antnc_main_s0|--penalty epi --lam 3 --horizon 200 --rollout sync10 --step-ref --reward track --seed 0|
-antnc_sync10h200_lam10_s0|antnc_main_s0|--penalty epi --lam 10 --horizon 200 --rollout sync10 --step-ref --reward track --seed 0|
-antnc_sync10h200_lam30_s0|antnc_main_s0|--penalty epi --lam 30 --horizon 200 --rollout sync10 --step-ref --reward track --seed 0|
-antnc_sync10h200_lam100_s0|antnc_main_s0|--penalty epi --lam 100 --horizon 200 --rollout sync10 --step-ref --reward track --seed 0|
-antnc_sync10h200_lam0.03_s1|antnc_main_s1|--penalty epi --lam 0.03 --horizon 200 --rollout sync10 --step-ref --reward track --seed 1|
-antnc_sync10h200_lam0.1_s1|antnc_main_s1|--penalty epi --lam 0.1 --horizon 200 --rollout sync10 --step-ref --reward track --seed 1|
-antnc_sync10h200_lam0.3_s1|antnc_main_s1|--penalty epi --lam 0.3 --horizon 200 --rollout sync10 --step-ref --reward track --seed 1|
-antnc_sync10h200_lam1_s1|antnc_main_s1|--penalty epi --lam 1 --horizon 200 --rollout sync10 --step-ref --reward track --seed 1|
-antnc_sync10h200_lam3_s1|antnc_main_s1|--penalty epi --lam 3 --horizon 200 --rollout sync10 --step-ref --reward track --seed 1|
-antnc_sync10h200_lam10_s1|antnc_main_s1|--penalty epi --lam 10 --horizon 200 --rollout sync10 --step-ref --reward track --seed 1|
-antnc_sync10h200_lam30_s1|antnc_main_s1|--penalty epi --lam 30 --horizon 200 --rollout sync10 --step-ref --reward track --seed 1|
-antnc_sync10h200_lam100_s1|antnc_main_s1|--penalty epi --lam 100 --horizon 200 --rollout sync10 --step-ref --reward track --seed 1|
-antnc_noneh300_s0|antnc_main_s0|--penalty none --horizon 300 --reward track --seed 0|
-antnc_noneh300_s1|antnc_main_s1|--penalty none --horizon 300 --reward track --seed 1|
-antnc_epih300_lam0.03_s0|antnc_main_s0|--penalty epi --lam 0.03 --horizon 300 --reward track --seed 0|
-antnc_epih300_lam0.1_s0|antnc_main_s0|--penalty epi --lam 0.1 --horizon 300 --reward track --seed 0|
-antnc_epih300_lam0.3_s0|antnc_main_s0|--penalty epi --lam 0.3 --horizon 300 --reward track --seed 0|
-antnc_epih300_lam1_s0|antnc_main_s0|--penalty epi --lam 1 --horizon 300 --reward track --seed 0|
-antnc_epih300_lam3_s0|antnc_main_s0|--penalty epi --lam 3 --horizon 300 --reward track --seed 0|
-antnc_epih300_lam10_s0|antnc_main_s0|--penalty epi --lam 10 --horizon 300 --reward track --seed 0|
-antnc_epih300_lam30_s0|antnc_main_s0|--penalty epi --lam 30 --horizon 300 --reward track --seed 0|
-antnc_epih300_lam100_s0|antnc_main_s0|--penalty epi --lam 100 --horizon 300 --reward track --seed 0|
-antnc_epih300_lam0.03_s1|antnc_main_s1|--penalty epi --lam 0.03 --horizon 300 --reward track --seed 1|
-antnc_epih300_lam0.1_s1|antnc_main_s1|--penalty epi --lam 0.1 --horizon 300 --reward track --seed 1|
-antnc_epih300_lam0.3_s1|antnc_main_s1|--penalty epi --lam 0.3 --horizon 300 --reward track --seed 1|
-antnc_epih300_lam1_s1|antnc_main_s1|--penalty epi --lam 1 --horizon 300 --reward track --seed 1|
-antnc_epih300_lam3_s1|antnc_main_s1|--penalty epi --lam 3 --horizon 300 --reward track --seed 1|
-antnc_epih300_lam10_s1|antnc_main_s1|--penalty epi --lam 10 --horizon 300 --reward track --seed 1|
-antnc_epih300_lam30_s1|antnc_main_s1|--penalty epi --lam 30 --horizon 300 --reward track --seed 1|
-antnc_epih300_lam100_s1|antnc_main_s1|--penalty epi --lam 100 --horizon 300 --reward track --seed 1|
-antnc_sync10h300_lam0.03_s0|antnc_main_s0|--penalty epi --lam 0.03 --horizon 300 --rollout sync10 --step-ref --reward track --seed 0|
-antnc_sync10h300_lam0.1_s0|antnc_main_s0|--penalty epi --lam 0.1 --horizon 300 --rollout sync10 --step-ref --reward track --seed 0|
-antnc_sync10h300_lam0.3_s0|antnc_main_s0|--penalty epi --lam 0.3 --horizon 300 --rollout sync10 --step-ref --reward track --seed 0|
-antnc_sync10h300_lam1_s0|antnc_main_s0|--penalty epi --lam 1 --horizon 300 --rollout sync10 --step-ref --reward track --seed 0|
-antnc_sync10h300_lam3_s0|antnc_main_s0|--penalty epi --lam 3 --horizon 300 --rollout sync10 --step-ref --reward track --seed 0|
-antnc_sync10h300_lam10_s0|antnc_main_s0|--penalty epi --lam 10 --horizon 300 --rollout sync10 --step-ref --reward track --seed 0|
-antnc_sync10h300_lam30_s0|antnc_main_s0|--penalty epi --lam 30 --horizon 300 --rollout sync10 --step-ref --reward track --seed 0|
-antnc_sync10h300_lam100_s0|antnc_main_s0|--penalty epi --lam 100 --horizon 300 --rollout sync10 --step-ref --reward track --seed 0|
-antnc_sync10h300_lam0.03_s1|antnc_main_s1|--penalty epi --lam 0.03 --horizon 300 --rollout sync10 --step-ref --reward track --seed 1|
-antnc_sync10h300_lam0.1_s1|antnc_main_s1|--penalty epi --lam 0.1 --horizon 300 --rollout sync10 --step-ref --reward track --seed 1|
-antnc_sync10h300_lam0.3_s1|antnc_main_s1|--penalty epi --lam 0.3 --horizon 300 --rollout sync10 --step-ref --reward track --seed 1|
-antnc_sync10h300_lam1_s1|antnc_main_s1|--penalty epi --lam 1 --horizon 300 --rollout sync10 --step-ref --reward track --seed 1|
-antnc_sync10h300_lam3_s1|antnc_main_s1|--penalty epi --lam 3 --horizon 300 --rollout sync10 --step-ref --reward track --seed 1|
-antnc_sync10h300_lam10_s1|antnc_main_s1|--penalty epi --lam 10 --horizon 300 --rollout sync10 --step-ref --reward track --seed 1|
-antnc_sync10h300_lam30_s1|antnc_main_s1|--penalty epi --lam 30 --horizon 300 --rollout sync10 --step-ref --reward track --seed 1|
-antnc_sync10h300_lam100_s1|antnc_main_s1|--penalty epi --lam 100 --horizon 300 --rollout sync10 --step-ref --reward track --seed 1|
-antnc_wmindepnone_s0|antnc_indep_s0|--penalty none --reward track --seed 0|
-antnc_wmindepnone_s1|antnc_indep_s1|--penalty none --reward track --seed 1|
-antnc_wmindepepi_lam0.03_s0|antnc_indep_s0|--penalty epi --lam 0.03 --reward track --seed 0|
-antnc_wmindepepi_lam0.1_s0|antnc_indep_s0|--penalty epi --lam 0.1 --reward track --seed 0|
-antnc_wmindepepi_lam0.3_s0|antnc_indep_s0|--penalty epi --lam 0.3 --reward track --seed 0|
-antnc_wmindepepi_lam1_s0|antnc_indep_s0|--penalty epi --lam 1 --reward track --seed 0|
-antnc_wmindepepi_lam3_s0|antnc_indep_s0|--penalty epi --lam 3 --reward track --seed 0|
-antnc_wmindepepi_lam10_s0|antnc_indep_s0|--penalty epi --lam 10 --reward track --seed 0|
-antnc_wmindepepi_lam30_s0|antnc_indep_s0|--penalty epi --lam 30 --reward track --seed 0|
-antnc_wmindepepi_lam100_s0|antnc_indep_s0|--penalty epi --lam 100 --reward track --seed 0|
-antnc_wmindepepi_lam0.03_s1|antnc_indep_s1|--penalty epi --lam 0.03 --reward track --seed 1|
-antnc_wmindepepi_lam0.1_s1|antnc_indep_s1|--penalty epi --lam 0.1 --reward track --seed 1|
-antnc_wmindepepi_lam0.3_s1|antnc_indep_s1|--penalty epi --lam 0.3 --reward track --seed 1|
-antnc_wmindepepi_lam1_s1|antnc_indep_s1|--penalty epi --lam 1 --reward track --seed 1|
-antnc_wmindepepi_lam3_s1|antnc_indep_s1|--penalty epi --lam 3 --reward track --seed 1|
-antnc_wmindepepi_lam10_s1|antnc_indep_s1|--penalty epi --lam 10 --reward track --seed 1|
-antnc_wmindepepi_lam30_s1|antnc_indep_s1|--penalty epi --lam 30 --reward track --seed 1|
-antnc_wmindepepi_lam100_s1|antnc_indep_s1|--penalty epi --lam 100 --reward track --seed 1|
-antnc_wmh2none_s0|antnc_h2_s0|--penalty none --reward track --seed 0|
-antnc_wmh2none_s1|antnc_h2_s1|--penalty none --reward track --seed 1|
-antnc_wmh2epi_lam0.03_s0|antnc_h2_s0|--penalty epi --lam 0.03 --reward track --seed 0|
-antnc_wmh2epi_lam0.1_s0|antnc_h2_s0|--penalty epi --lam 0.1 --reward track --seed 0|
-antnc_wmh2epi_lam0.3_s0|antnc_h2_s0|--penalty epi --lam 0.3 --reward track --seed 0|
-antnc_wmh2epi_lam1_s0|antnc_h2_s0|--penalty epi --lam 1 --reward track --seed 0|
-antnc_wmh2epi_lam3_s0|antnc_h2_s0|--penalty epi --lam 3 --reward track --seed 0|
-antnc_wmh2epi_lam10_s0|antnc_h2_s0|--penalty epi --lam 10 --reward track --seed 0|
-antnc_wmh2epi_lam30_s0|antnc_h2_s0|--penalty epi --lam 30 --reward track --seed 0|
-antnc_wmh2epi_lam100_s0|antnc_h2_s0|--penalty epi --lam 100 --reward track --seed 0|
-antnc_wmh2epi_lam0.03_s1|antnc_h2_s1|--penalty epi --lam 0.03 --reward track --seed 1|
-antnc_wmh2epi_lam0.1_s1|antnc_h2_s1|--penalty epi --lam 0.1 --reward track --seed 1|
-antnc_wmh2epi_lam0.3_s1|antnc_h2_s1|--penalty epi --lam 0.3 --reward track --seed 1|
-antnc_wmh2epi_lam1_s1|antnc_h2_s1|--penalty epi --lam 1 --reward track --seed 1|
-antnc_wmh2epi_lam3_s1|antnc_h2_s1|--penalty epi --lam 3 --reward track --seed 1|
-antnc_wmh2epi_lam10_s1|antnc_h2_s1|--penalty epi --lam 10 --reward track --seed 1|
-antnc_wmh2epi_lam30_s1|antnc_h2_s1|--penalty epi --lam 30 --reward track --seed 1|
-antnc_wmh2epi_lam100_s1|antnc_h2_s1|--penalty epi --lam 100 --reward track --seed 1|
-antnc_wmh10none_s0|antnc_h10_s0|--penalty none --reward track --seed 0|
-antnc_wmh10none_s1|antnc_h10_s1|--penalty none --reward track --seed 1|
-antnc_wmh10epi_lam0.03_s0|antnc_h10_s0|--penalty epi --lam 0.03 --reward track --seed 0|
-antnc_wmh10epi_lam0.1_s0|antnc_h10_s0|--penalty epi --lam 0.1 --reward track --seed 0|
-antnc_wmh10epi_lam0.3_s0|antnc_h10_s0|--penalty epi --lam 0.3 --reward track --seed 0|
-antnc_wmh10epi_lam1_s0|antnc_h10_s0|--penalty epi --lam 1 --reward track --seed 0|
-antnc_wmh10epi_lam3_s0|antnc_h10_s0|--penalty epi --lam 3 --reward track --seed 0|
-antnc_wmh10epi_lam10_s0|antnc_h10_s0|--penalty epi --lam 10 --reward track --seed 0|
-antnc_wmh10epi_lam30_s0|antnc_h10_s0|--penalty epi --lam 30 --reward track --seed 0|
-antnc_wmh10epi_lam100_s0|antnc_h10_s0|--penalty epi --lam 100 --reward track --seed 0|
-antnc_wmh10epi_lam0.03_s1|antnc_h10_s1|--penalty epi --lam 0.03 --reward track --seed 1|
-antnc_wmh10epi_lam0.1_s1|antnc_h10_s1|--penalty epi --lam 0.1 --reward track --seed 1|
-antnc_wmh10epi_lam0.3_s1|antnc_h10_s1|--penalty epi --lam 0.3 --reward track --seed 1|
-antnc_wmh10epi_lam1_s1|antnc_h10_s1|--penalty epi --lam 1 --reward track --seed 1|
-antnc_wmh10epi_lam3_s1|antnc_h10_s1|--penalty epi --lam 3 --reward track --seed 1|
-antnc_wmh10epi_lam10_s1|antnc_h10_s1|--penalty epi --lam 10 --reward track --seed 1|
-antnc_wmh10epi_lam30_s1|antnc_h10_s1|--penalty epi --lam 30 --reward track --seed 1|
-antnc_wmh10epi_lam100_s1|antnc_h10_s1|--penalty epi --lam 100 --reward track --seed 1|
-antnc_wmbootnone_s0|antnc_boot_s0|--penalty none --reward track --seed 0|
-antnc_wmbootnone_s1|antnc_boot_s1|--penalty none --reward track --seed 1|
-antnc_wmbootepi_lam0.03_s0|antnc_boot_s0|--penalty epi --lam 0.03 --reward track --seed 0|
-antnc_wmbootepi_lam0.1_s0|antnc_boot_s0|--penalty epi --lam 0.1 --reward track --seed 0|
-antnc_wmbootepi_lam0.3_s0|antnc_boot_s0|--penalty epi --lam 0.3 --reward track --seed 0|
-antnc_wmbootepi_lam1_s0|antnc_boot_s0|--penalty epi --lam 1 --reward track --seed 0|
-antnc_wmbootepi_lam3_s0|antnc_boot_s0|--penalty epi --lam 3 --reward track --seed 0|
-antnc_wmbootepi_lam10_s0|antnc_boot_s0|--penalty epi --lam 10 --reward track --seed 0|
-antnc_wmbootepi_lam30_s0|antnc_boot_s0|--penalty epi --lam 30 --reward track --seed 0|
-antnc_wmbootepi_lam100_s0|antnc_boot_s0|--penalty epi --lam 100 --reward track --seed 0|
-antnc_wmbootepi_lam0.03_s1|antnc_boot_s1|--penalty epi --lam 0.03 --reward track --seed 1|
-antnc_wmbootepi_lam0.1_s1|antnc_boot_s1|--penalty epi --lam 0.1 --reward track --seed 1|
-antnc_wmbootepi_lam0.3_s1|antnc_boot_s1|--penalty epi --lam 0.3 --reward track --seed 1|
-antnc_wmbootepi_lam1_s1|antnc_boot_s1|--penalty epi --lam 1 --reward track --seed 1|
-antnc_wmbootepi_lam3_s1|antnc_boot_s1|--penalty epi --lam 3 --reward track --seed 1|
-antnc_wmbootepi_lam10_s1|antnc_boot_s1|--penalty epi --lam 10 --reward track --seed 1|
-antnc_wmbootepi_lam30_s1|antnc_boot_s1|--penalty epi --lam 30 --reward track --seed 1|
-antnc_wmbootepi_lam100_s1|antnc_boot_s1|--penalty epi --lam 100 --reward track --seed 1|
-antnc_wmfbmembernone_s0|antnc_fbmember_s0|--penalty none --reward track --seed 0|
-antnc_wmfbmembernone_s1|antnc_fbmember_s1|--penalty none --reward track --seed 1|
-antnc_wmfbmemberepi_lam0.03_s0|antnc_fbmember_s0|--penalty epi --lam 0.03 --reward track --seed 0|
-antnc_wmfbmemberepi_lam0.1_s0|antnc_fbmember_s0|--penalty epi --lam 0.1 --reward track --seed 0|
-antnc_wmfbmemberepi_lam0.3_s0|antnc_fbmember_s0|--penalty epi --lam 0.3 --reward track --seed 0|
-antnc_wmfbmemberepi_lam1_s0|antnc_fbmember_s0|--penalty epi --lam 1 --reward track --seed 0|
-antnc_wmfbmemberepi_lam3_s0|antnc_fbmember_s0|--penalty epi --lam 3 --reward track --seed 0|
-antnc_wmfbmemberepi_lam10_s0|antnc_fbmember_s0|--penalty epi --lam 10 --reward track --seed 0|
-antnc_wmfbmemberepi_lam30_s0|antnc_fbmember_s0|--penalty epi --lam 30 --reward track --seed 0|
-antnc_wmfbmemberepi_lam100_s0|antnc_fbmember_s0|--penalty epi --lam 100 --reward track --seed 0|
-antnc_wmfbmemberepi_lam0.03_s1|antnc_fbmember_s1|--penalty epi --lam 0.03 --reward track --seed 1|
-antnc_wmfbmemberepi_lam0.1_s1|antnc_fbmember_s1|--penalty epi --lam 0.1 --reward track --seed 1|
-antnc_wmfbmemberepi_lam0.3_s1|antnc_fbmember_s1|--penalty epi --lam 0.3 --reward track --seed 1|
-antnc_wmfbmemberepi_lam1_s1|antnc_fbmember_s1|--penalty epi --lam 1 --reward track --seed 1|
-antnc_wmfbmemberepi_lam3_s1|antnc_fbmember_s1|--penalty epi --lam 3 --reward track --seed 1|
-antnc_wmfbmemberepi_lam10_s1|antnc_fbmember_s1|--penalty epi --lam 10 --reward track --seed 1|
-antnc_wmfbmemberepi_lam30_s1|antnc_fbmember_s1|--penalty epi --lam 30 --reward track --seed 1|
-antnc_wmfbmemberepi_lam100_s1|antnc_fbmember_s1|--penalty epi --lam 100 --reward track --seed 1|
-antnc_wmfbsync4none_s0|antnc_fbsync4_s0|--penalty none --reward track --seed 0|
-antnc_wmfbsync4none_s1|antnc_fbsync4_s1|--penalty none --reward track --seed 1|
-antnc_wmfbsync4epi_lam0.03_s0|antnc_fbsync4_s0|--penalty epi --lam 0.03 --reward track --seed 0|
-antnc_wmfbsync4epi_lam0.1_s0|antnc_fbsync4_s0|--penalty epi --lam 0.1 --reward track --seed 0|
-antnc_wmfbsync4epi_lam0.3_s0|antnc_fbsync4_s0|--penalty epi --lam 0.3 --reward track --seed 0|
-antnc_wmfbsync4epi_lam1_s0|antnc_fbsync4_s0|--penalty epi --lam 1 --reward track --seed 0|
-antnc_wmfbsync4epi_lam3_s0|antnc_fbsync4_s0|--penalty epi --lam 3 --reward track --seed 0|
-antnc_wmfbsync4epi_lam10_s0|antnc_fbsync4_s0|--penalty epi --lam 10 --reward track --seed 0|
-antnc_wmfbsync4epi_lam30_s0|antnc_fbsync4_s0|--penalty epi --lam 30 --reward track --seed 0|
-antnc_wmfbsync4epi_lam100_s0|antnc_fbsync4_s0|--penalty epi --lam 100 --reward track --seed 0|
-antnc_wmfbsync4epi_lam0.03_s1|antnc_fbsync4_s1|--penalty epi --lam 0.03 --reward track --seed 1|
-antnc_wmfbsync4epi_lam0.1_s1|antnc_fbsync4_s1|--penalty epi --lam 0.1 --reward track --seed 1|
-antnc_wmfbsync4epi_lam0.3_s1|antnc_fbsync4_s1|--penalty epi --lam 0.3 --reward track --seed 1|
-antnc_wmfbsync4epi_lam1_s1|antnc_fbsync4_s1|--penalty epi --lam 1 --reward track --seed 1|
-antnc_wmfbsync4epi_lam3_s1|antnc_fbsync4_s1|--penalty epi --lam 3 --reward track --seed 1|
-antnc_wmfbsync4epi_lam10_s1|antnc_fbsync4_s1|--penalty epi --lam 10 --reward track --seed 1|
-antnc_wmfbsync4epi_lam30_s1|antnc_fbsync4_s1|--penalty epi --lam 30 --reward track --seed 1|
-antnc_wmfbsync4epi_lam100_s1|antnc_fbsync4_s1|--penalty epi --lam 100 --reward track --seed 1|
-antnc_datamediumnone_s0|antnc_datamedium_s0|--penalty none --reward track --seed 0|
-antnc_datamediumnone_s1|antnc_datamedium_s1|--penalty none --reward track --seed 1|
-antnc_datamediumepi_lam0.03_s0|antnc_datamedium_s0|--penalty epi --lam 0.03 --reward track --seed 0|
-antnc_datamediumepi_lam0.1_s0|antnc_datamedium_s0|--penalty epi --lam 0.1 --reward track --seed 0|
-antnc_datamediumepi_lam0.3_s0|antnc_datamedium_s0|--penalty epi --lam 0.3 --reward track --seed 0|
-antnc_datamediumepi_lam1_s0|antnc_datamedium_s0|--penalty epi --lam 1 --reward track --seed 0|
-antnc_datamediumepi_lam3_s0|antnc_datamedium_s0|--penalty epi --lam 3 --reward track --seed 0|
-antnc_datamediumepi_lam10_s0|antnc_datamedium_s0|--penalty epi --lam 10 --reward track --seed 0|
-antnc_datamediumepi_lam30_s0|antnc_datamedium_s0|--penalty epi --lam 30 --reward track --seed 0|
-antnc_datamediumepi_lam100_s0|antnc_datamedium_s0|--penalty epi --lam 100 --reward track --seed 0|
-antnc_datamediumepi_lam0.03_s1|antnc_datamedium_s1|--penalty epi --lam 0.03 --reward track --seed 1|
-antnc_datamediumepi_lam0.1_s1|antnc_datamedium_s1|--penalty epi --lam 0.1 --reward track --seed 1|
-antnc_datamediumepi_lam0.3_s1|antnc_datamedium_s1|--penalty epi --lam 0.3 --reward track --seed 1|
-antnc_datamediumepi_lam1_s1|antnc_datamedium_s1|--penalty epi --lam 1 --reward track --seed 1|
-antnc_datamediumepi_lam3_s1|antnc_datamedium_s1|--penalty epi --lam 3 --reward track --seed 1|
-antnc_datamediumepi_lam10_s1|antnc_datamedium_s1|--penalty epi --lam 10 --reward track --seed 1|
-antnc_datamediumepi_lam30_s1|antnc_datamedium_s1|--penalty epi --lam 30 --reward track --seed 1|
-antnc_datamediumepi_lam100_s1|antnc_datamedium_s1|--penalty epi --lam 100 --reward track --seed 1|
-antnc_datamedrepnone_s0|antnc_datamedrep_s0|--penalty none --reward track --seed 0|
-antnc_datamedrepnone_s1|antnc_datamedrep_s1|--penalty none --reward track --seed 1|
-antnc_datamedrepepi_lam0.03_s0|antnc_datamedrep_s0|--penalty epi --lam 0.03 --reward track --seed 0|
-antnc_datamedrepepi_lam0.1_s0|antnc_datamedrep_s0|--penalty epi --lam 0.1 --reward track --seed 0|
-antnc_datamedrepepi_lam0.3_s0|antnc_datamedrep_s0|--penalty epi --lam 0.3 --reward track --seed 0|
-antnc_datamedrepepi_lam1_s0|antnc_datamedrep_s0|--penalty epi --lam 1 --reward track --seed 0|
-antnc_datamedrepepi_lam3_s0|antnc_datamedrep_s0|--penalty epi --lam 3 --reward track --seed 0|
-antnc_datamedrepepi_lam10_s0|antnc_datamedrep_s0|--penalty epi --lam 10 --reward track --seed 0|
-antnc_datamedrepepi_lam30_s0|antnc_datamedrep_s0|--penalty epi --lam 30 --reward track --seed 0|
-antnc_datamedrepepi_lam100_s0|antnc_datamedrep_s0|--penalty epi --lam 100 --reward track --seed 0|
-antnc_datamedrepepi_lam0.03_s1|antnc_datamedrep_s1|--penalty epi --lam 0.03 --reward track --seed 1|
-antnc_datamedrepepi_lam0.1_s1|antnc_datamedrep_s1|--penalty epi --lam 0.1 --reward track --seed 1|
-antnc_datamedrepepi_lam0.3_s1|antnc_datamedrep_s1|--penalty epi --lam 0.3 --reward track --seed 1|
-antnc_datamedrepepi_lam1_s1|antnc_datamedrep_s1|--penalty epi --lam 1 --reward track --seed 1|
-antnc_datamedrepepi_lam3_s1|antnc_datamedrep_s1|--penalty epi --lam 3 --reward track --seed 1|
-antnc_datamedrepepi_lam10_s1|antnc_datamedrep_s1|--penalty epi --lam 10 --reward track --seed 1|
-antnc_datamedrepepi_lam30_s1|antnc_datamedrep_s1|--penalty epi --lam 30 --reward track --seed 1|
-antnc_datamedrepepi_lam100_s1|antnc_datamedrep_s1|--penalty epi --lam 100 --reward track --seed 1|
-antnc_datamednoisynone_s0|antnc_datamednoisy_s0|--penalty none --reward track --seed 0|
-antnc_datamednoisynone_s1|antnc_datamednoisy_s1|--penalty none --reward track --seed 1|
-antnc_datamednoisyepi_lam0.03_s0|antnc_datamednoisy_s0|--penalty epi --lam 0.03 --reward track --seed 0|
-antnc_datamednoisyepi_lam0.1_s0|antnc_datamednoisy_s0|--penalty epi --lam 0.1 --reward track --seed 0|
-antnc_datamednoisyepi_lam0.3_s0|antnc_datamednoisy_s0|--penalty epi --lam 0.3 --reward track --seed 0|
-antnc_datamednoisyepi_lam1_s0|antnc_datamednoisy_s0|--penalty epi --lam 1 --reward track --seed 0|
-antnc_datamednoisyepi_lam3_s0|antnc_datamednoisy_s0|--penalty epi --lam 3 --reward track --seed 0|
-antnc_datamednoisyepi_lam10_s0|antnc_datamednoisy_s0|--penalty epi --lam 10 --reward track --seed 0|
-antnc_datamednoisyepi_lam30_s0|antnc_datamednoisy_s0|--penalty epi --lam 30 --reward track --seed 0|
-antnc_datamednoisyepi_lam100_s0|antnc_datamednoisy_s0|--penalty epi --lam 100 --reward track --seed 0|
-antnc_datamednoisyepi_lam0.03_s1|antnc_datamednoisy_s1|--penalty epi --lam 0.03 --reward track --seed 1|
-antnc_datamednoisyepi_lam0.1_s1|antnc_datamednoisy_s1|--penalty epi --lam 0.1 --reward track --seed 1|
-antnc_datamednoisyepi_lam0.3_s1|antnc_datamednoisy_s1|--penalty epi --lam 0.3 --reward track --seed 1|
-antnc_datamednoisyepi_lam1_s1|antnc_datamednoisy_s1|--penalty epi --lam 1 --reward track --seed 1|
-antnc_datamednoisyepi_lam3_s1|antnc_datamednoisy_s1|--penalty epi --lam 3 --reward track --seed 1|
-antnc_datamednoisyepi_lam10_s1|antnc_datamednoisy_s1|--penalty epi --lam 10 --reward track --seed 1|
-antnc_datamednoisyepi_lam30_s1|antnc_datamednoisy_s1|--penalty epi --lam 30 --reward track --seed 1|
-antnc_datamednoisyepi_lam100_s1|antnc_datamednoisy_s1|--penalty epi --lam 100 --reward track --seed 1|
-halfcheetah_bc_s0|halfcheetah_main_s0|--iters 0 --init-bc --bc-pretrain-iters 20000 --penalty none --seed 0|
-halfcheetah_bc_s1|halfcheetah_main_s1|--iters 0 --init-bc --bc-pretrain-iters 20000 --penalty none --seed 1|
-halfcheetah_bc_s2|halfcheetah_main_s2|--iters 0 --init-bc --bc-pretrain-iters 20000 --penalty none --seed 2|
-halfcheetah_bc_s3|halfcheetah_main_s3|--iters 0 --init-bc --bc-pretrain-iters 20000 --penalty none --seed 3|
-halfcheetah_bc_s4|halfcheetah_main_s4|--iters 0 --init-bc --bc-pretrain-iters 20000 --penalty none --seed 4|
-halfcheetah_bcmedium_s0|halfcheetah_datamedium_s0|--iters 0 --init-bc --bc-pretrain-iters 20000 --penalty none --seed 0|
-halfcheetah_bcmedium_s1|halfcheetah_datamedium_s1|--iters 0 --init-bc --bc-pretrain-iters 20000 --penalty none --seed 1|
-halfcheetah_bcmedium_s2|halfcheetah_datamedium_s2|--iters 0 --init-bc --bc-pretrain-iters 20000 --penalty none --seed 2|
-halfcheetah_bcmedium_s3|halfcheetah_datamedium_s0|--iters 0 --init-bc --bc-pretrain-iters 20000 --penalty none --seed 3|
-halfcheetah_bcmedium_s4|halfcheetah_datamedium_s1|--iters 0 --init-bc --bc-pretrain-iters 20000 --penalty none --seed 4|
-antnc_bc_s0|antnc_main_s0|--iters 0 --init-bc --bc-pretrain-iters 20000 --penalty none --reward track --seed 0|
-antnc_bc_s1|antnc_main_s1|--iters 0 --init-bc --bc-pretrain-iters 20000 --penalty none --reward track --seed 1|
-antnc_bc_s2|antnc_main_s2|--iters 0 --init-bc --bc-pretrain-iters 20000 --penalty none --reward track --seed 2|
-antnc_bc_s3|antnc_main_s3|--iters 0 --init-bc --bc-pretrain-iters 20000 --penalty none --reward track --seed 3|
-antnc_bc_s4|antnc_main_s4|--iters 0 --init-bc --bc-pretrain-iters 20000 --penalty none --reward track --seed 4|
-antnc_bcmedium_s0|antnc_datamedium_s0|--iters 0 --init-bc --bc-pretrain-iters 20000 --penalty none --reward track --seed 0|
-antnc_bcmedium_s1|antnc_datamedium_s1|--iters 0 --init-bc --bc-pretrain-iters 20000 --penalty none --reward track --seed 1|
-antnc_bcmedium_s2|antnc_datamedium_s2|--iters 0 --init-bc --bc-pretrain-iters 20000 --penalty none --reward track --seed 2|
-antnc_bcmedium_s3|antnc_datamedium_s0|--iters 0 --init-bc --bc-pretrain-iters 20000 --penalty none --reward track --seed 3|
-antnc_bcmedium_s4|antnc_datamedium_s1|--iters 0 --init-bc --bc-pretrain-iters 20000 --penalty none --reward track --seed 4|
+hopper_datamediumknn_lam0.03_s0|hopper_datamedium_s0|--penalty knn --lam 0.03 --seed 0|
+hopper_datamediumknn_lam0.1_s0|hopper_datamedium_s0|--penalty knn --lam 0.1 --seed 0|
+hopper_datamediumknn_lam0.3_s0|hopper_datamedium_s0|--penalty knn --lam 0.3 --seed 0|
+hopper_datamediumknn_lam1_s0|hopper_datamedium_s0|--penalty knn --lam 1 --seed 0|
+hopper_datamediumknn_lam3_s0|hopper_datamedium_s0|--penalty knn --lam 3 --seed 0|
+hopper_datamediumknn_lam10_s0|hopper_datamedium_s0|--penalty knn --lam 10 --seed 0|
+hopper_datamediumknn_lam30_s0|hopper_datamedium_s0|--penalty knn --lam 30 --seed 0|
+hopper_datamediumknn_lam100_s0|hopper_datamedium_s0|--penalty knn --lam 100 --seed 0|
+hopper_datamediumknn_lam0.03_s1|hopper_datamedium_s1|--penalty knn --lam 0.03 --seed 1|
+hopper_datamediumknn_lam0.1_s1|hopper_datamedium_s1|--penalty knn --lam 0.1 --seed 1|
+hopper_datamediumknn_lam0.3_s1|hopper_datamedium_s1|--penalty knn --lam 0.3 --seed 1|
+hopper_datamediumknn_lam1_s1|hopper_datamedium_s1|--penalty knn --lam 1 --seed 1|
+hopper_datamediumknn_lam3_s1|hopper_datamedium_s1|--penalty knn --lam 3 --seed 1|
+hopper_datamediumknn_lam10_s1|hopper_datamedium_s1|--penalty knn --lam 10 --seed 1|
+hopper_datamediumknn_lam30_s1|hopper_datamedium_s1|--penalty knn --lam 30 --seed 1|
+hopper_datamediumknn_lam100_s1|hopper_datamedium_s1|--penalty knn --lam 100 --seed 1|
+hopper_datamedrepknn_lam0.03_s0|hopper_datamedrep_s0|--penalty knn --lam 0.03 --seed 0|
+hopper_datamedrepknn_lam0.1_s0|hopper_datamedrep_s0|--penalty knn --lam 0.1 --seed 0|
+hopper_datamedrepknn_lam0.3_s0|hopper_datamedrep_s0|--penalty knn --lam 0.3 --seed 0|
+hopper_datamedrepknn_lam1_s0|hopper_datamedrep_s0|--penalty knn --lam 1 --seed 0|
+hopper_datamedrepknn_lam3_s0|hopper_datamedrep_s0|--penalty knn --lam 3 --seed 0|
+hopper_datamedrepknn_lam10_s0|hopper_datamedrep_s0|--penalty knn --lam 10 --seed 0|
+hopper_datamedrepknn_lam30_s0|hopper_datamedrep_s0|--penalty knn --lam 30 --seed 0|
+hopper_datamedrepknn_lam100_s0|hopper_datamedrep_s0|--penalty knn --lam 100 --seed 0|
+hopper_datamedrepknn_lam0.03_s1|hopper_datamedrep_s1|--penalty knn --lam 0.03 --seed 1|
+hopper_datamedrepknn_lam0.1_s1|hopper_datamedrep_s1|--penalty knn --lam 0.1 --seed 1|
+hopper_datamedrepknn_lam0.3_s1|hopper_datamedrep_s1|--penalty knn --lam 0.3 --seed 1|
+hopper_datamedrepknn_lam1_s1|hopper_datamedrep_s1|--penalty knn --lam 1 --seed 1|
+hopper_datamedrepknn_lam3_s1|hopper_datamedrep_s1|--penalty knn --lam 3 --seed 1|
+hopper_datamedrepknn_lam10_s1|hopper_datamedrep_s1|--penalty knn --lam 10 --seed 1|
+hopper_datamedrepknn_lam30_s1|hopper_datamedrep_s1|--penalty knn --lam 30 --seed 1|
+hopper_datamedrepknn_lam100_s1|hopper_datamedrep_s1|--penalty knn --lam 100 --seed 1|
+hopper_datamednoisyknn_lam0.03_s0|hopper_datamednoisy_s0|--penalty knn --lam 0.03 --seed 0|
+hopper_datamednoisyknn_lam0.1_s0|hopper_datamednoisy_s0|--penalty knn --lam 0.1 --seed 0|
+hopper_datamednoisyknn_lam0.3_s0|hopper_datamednoisy_s0|--penalty knn --lam 0.3 --seed 0|
+hopper_datamednoisyknn_lam1_s0|hopper_datamednoisy_s0|--penalty knn --lam 1 --seed 0|
+hopper_datamednoisyknn_lam3_s0|hopper_datamednoisy_s0|--penalty knn --lam 3 --seed 0|
+hopper_datamednoisyknn_lam10_s0|hopper_datamednoisy_s0|--penalty knn --lam 10 --seed 0|
+hopper_datamednoisyknn_lam30_s0|hopper_datamednoisy_s0|--penalty knn --lam 30 --seed 0|
+hopper_datamednoisyknn_lam100_s0|hopper_datamednoisy_s0|--penalty knn --lam 100 --seed 0|
+hopper_datamednoisyknn_lam0.03_s1|hopper_datamednoisy_s1|--penalty knn --lam 0.03 --seed 1|
+hopper_datamednoisyknn_lam0.1_s1|hopper_datamednoisy_s1|--penalty knn --lam 0.1 --seed 1|
+hopper_datamednoisyknn_lam0.3_s1|hopper_datamednoisy_s1|--penalty knn --lam 0.3 --seed 1|
+hopper_datamednoisyknn_lam1_s1|hopper_datamednoisy_s1|--penalty knn --lam 1 --seed 1|
+hopper_datamednoisyknn_lam3_s1|hopper_datamednoisy_s1|--penalty knn --lam 3 --seed 1|
+hopper_datamednoisyknn_lam10_s1|hopper_datamednoisy_s1|--penalty knn --lam 10 --seed 1|
+hopper_datamednoisyknn_lam30_s1|hopper_datamednoisy_s1|--penalty knn --lam 30 --seed 1|
+hopper_datamednoisyknn_lam100_s1|hopper_datamednoisy_s1|--penalty knn --lam 100 --seed 1|
+walker2d_datamediumknn_lam0.03_s0|walker2d_datamedium_s0|--penalty knn --lam 0.03 --seed 0|
+walker2d_datamediumknn_lam0.1_s0|walker2d_datamedium_s0|--penalty knn --lam 0.1 --seed 0|
+walker2d_datamediumknn_lam0.3_s0|walker2d_datamedium_s0|--penalty knn --lam 0.3 --seed 0|
+walker2d_datamediumknn_lam1_s0|walker2d_datamedium_s0|--penalty knn --lam 1 --seed 0|
+walker2d_datamediumknn_lam3_s0|walker2d_datamedium_s0|--penalty knn --lam 3 --seed 0|
+walker2d_datamediumknn_lam10_s0|walker2d_datamedium_s0|--penalty knn --lam 10 --seed 0|
+walker2d_datamediumknn_lam30_s0|walker2d_datamedium_s0|--penalty knn --lam 30 --seed 0|
+walker2d_datamediumknn_lam100_s0|walker2d_datamedium_s0|--penalty knn --lam 100 --seed 0|
+walker2d_datamediumknn_lam0.03_s1|walker2d_datamedium_s1|--penalty knn --lam 0.03 --seed 1|
+walker2d_datamediumknn_lam0.1_s1|walker2d_datamedium_s1|--penalty knn --lam 0.1 --seed 1|
+walker2d_datamediumknn_lam0.3_s1|walker2d_datamedium_s1|--penalty knn --lam 0.3 --seed 1|
+walker2d_datamediumknn_lam1_s1|walker2d_datamedium_s1|--penalty knn --lam 1 --seed 1|
+walker2d_datamediumknn_lam3_s1|walker2d_datamedium_s1|--penalty knn --lam 3 --seed 1|
+walker2d_datamediumknn_lam10_s1|walker2d_datamedium_s1|--penalty knn --lam 10 --seed 1|
+walker2d_datamediumknn_lam30_s1|walker2d_datamedium_s1|--penalty knn --lam 30 --seed 1|
+walker2d_datamediumknn_lam100_s1|walker2d_datamedium_s1|--penalty knn --lam 100 --seed 1|
+walker2d_datamedrepknn_lam0.03_s0|walker2d_datamedrep_s0|--penalty knn --lam 0.03 --seed 0|
+walker2d_datamedrepknn_lam0.1_s0|walker2d_datamedrep_s0|--penalty knn --lam 0.1 --seed 0|
+walker2d_datamedrepknn_lam0.3_s0|walker2d_datamedrep_s0|--penalty knn --lam 0.3 --seed 0|
+walker2d_datamedrepknn_lam1_s0|walker2d_datamedrep_s0|--penalty knn --lam 1 --seed 0|
+walker2d_datamedrepknn_lam3_s0|walker2d_datamedrep_s0|--penalty knn --lam 3 --seed 0|
+walker2d_datamedrepknn_lam10_s0|walker2d_datamedrep_s0|--penalty knn --lam 10 --seed 0|
+walker2d_datamedrepknn_lam30_s0|walker2d_datamedrep_s0|--penalty knn --lam 30 --seed 0|
+walker2d_datamedrepknn_lam100_s0|walker2d_datamedrep_s0|--penalty knn --lam 100 --seed 0|
+walker2d_datamedrepknn_lam0.03_s1|walker2d_datamedrep_s1|--penalty knn --lam 0.03 --seed 1|
+walker2d_datamedrepknn_lam0.1_s1|walker2d_datamedrep_s1|--penalty knn --lam 0.1 --seed 1|
+walker2d_datamedrepknn_lam0.3_s1|walker2d_datamedrep_s1|--penalty knn --lam 0.3 --seed 1|
+walker2d_datamedrepknn_lam1_s1|walker2d_datamedrep_s1|--penalty knn --lam 1 --seed 1|
+walker2d_datamedrepknn_lam3_s1|walker2d_datamedrep_s1|--penalty knn --lam 3 --seed 1|
+walker2d_datamedrepknn_lam10_s1|walker2d_datamedrep_s1|--penalty knn --lam 10 --seed 1|
+walker2d_datamedrepknn_lam30_s1|walker2d_datamedrep_s1|--penalty knn --lam 30 --seed 1|
+walker2d_datamedrepknn_lam100_s1|walker2d_datamedrep_s1|--penalty knn --lam 100 --seed 1|
+walker2d_datamednoisyknn_lam0.03_s0|walker2d_datamednoisy_s0|--penalty knn --lam 0.03 --seed 0|
+walker2d_datamednoisyknn_lam0.1_s0|walker2d_datamednoisy_s0|--penalty knn --lam 0.1 --seed 0|
+walker2d_datamednoisyknn_lam0.3_s0|walker2d_datamednoisy_s0|--penalty knn --lam 0.3 --seed 0|
+walker2d_datamednoisyknn_lam1_s0|walker2d_datamednoisy_s0|--penalty knn --lam 1 --seed 0|
+walker2d_datamednoisyknn_lam3_s0|walker2d_datamednoisy_s0|--penalty knn --lam 3 --seed 0|
+walker2d_datamednoisyknn_lam10_s0|walker2d_datamednoisy_s0|--penalty knn --lam 10 --seed 0|
+walker2d_datamednoisyknn_lam30_s0|walker2d_datamednoisy_s0|--penalty knn --lam 30 --seed 0|
+walker2d_datamednoisyknn_lam100_s0|walker2d_datamednoisy_s0|--penalty knn --lam 100 --seed 0|
+walker2d_datamednoisyknn_lam0.03_s1|walker2d_datamednoisy_s1|--penalty knn --lam 0.03 --seed 1|
+walker2d_datamednoisyknn_lam0.1_s1|walker2d_datamednoisy_s1|--penalty knn --lam 0.1 --seed 1|
+walker2d_datamednoisyknn_lam0.3_s1|walker2d_datamednoisy_s1|--penalty knn --lam 0.3 --seed 1|
+walker2d_datamednoisyknn_lam1_s1|walker2d_datamednoisy_s1|--penalty knn --lam 1 --seed 1|
+walker2d_datamednoisyknn_lam3_s1|walker2d_datamednoisy_s1|--penalty knn --lam 3 --seed 1|
+walker2d_datamednoisyknn_lam10_s1|walker2d_datamednoisy_s1|--penalty knn --lam 10 --seed 1|
+walker2d_datamednoisyknn_lam30_s1|walker2d_datamednoisy_s1|--penalty knn --lam 30 --seed 1|
+walker2d_datamednoisyknn_lam100_s1|walker2d_datamednoisy_s1|--penalty knn --lam 100 --seed 1|
+halfcheetah_datamediumknn_lam0.03_s0|halfcheetah_datamedium_s0|--penalty knn --lam 0.03 --seed 0|
+halfcheetah_datamediumknn_lam0.1_s0|halfcheetah_datamedium_s0|--penalty knn --lam 0.1 --seed 0|
+halfcheetah_datamediumknn_lam0.3_s0|halfcheetah_datamedium_s0|--penalty knn --lam 0.3 --seed 0|
+halfcheetah_datamediumknn_lam1_s0|halfcheetah_datamedium_s0|--penalty knn --lam 1 --seed 0|
+halfcheetah_datamediumknn_lam3_s0|halfcheetah_datamedium_s0|--penalty knn --lam 3 --seed 0|
+halfcheetah_datamediumknn_lam10_s0|halfcheetah_datamedium_s0|--penalty knn --lam 10 --seed 0|
+halfcheetah_datamediumknn_lam30_s0|halfcheetah_datamedium_s0|--penalty knn --lam 30 --seed 0|
+halfcheetah_datamediumknn_lam100_s0|halfcheetah_datamedium_s0|--penalty knn --lam 100 --seed 0|
+halfcheetah_datamediumknn_lam0.03_s1|halfcheetah_datamedium_s1|--penalty knn --lam 0.03 --seed 1|
+halfcheetah_datamediumknn_lam0.1_s1|halfcheetah_datamedium_s1|--penalty knn --lam 0.1 --seed 1|
+halfcheetah_datamediumknn_lam0.3_s1|halfcheetah_datamedium_s1|--penalty knn --lam 0.3 --seed 1|
+halfcheetah_datamediumknn_lam1_s1|halfcheetah_datamedium_s1|--penalty knn --lam 1 --seed 1|
+halfcheetah_datamediumknn_lam3_s1|halfcheetah_datamedium_s1|--penalty knn --lam 3 --seed 1|
+halfcheetah_datamediumknn_lam10_s1|halfcheetah_datamedium_s1|--penalty knn --lam 10 --seed 1|
+halfcheetah_datamediumknn_lam30_s1|halfcheetah_datamedium_s1|--penalty knn --lam 30 --seed 1|
+halfcheetah_datamediumknn_lam100_s1|halfcheetah_datamedium_s1|--penalty knn --lam 100 --seed 1|
+halfcheetah_datamedrepknn_lam0.03_s0|halfcheetah_datamedrep_s0|--penalty knn --lam 0.03 --seed 0|
+halfcheetah_datamedrepknn_lam0.1_s0|halfcheetah_datamedrep_s0|--penalty knn --lam 0.1 --seed 0|
+halfcheetah_datamedrepknn_lam0.3_s0|halfcheetah_datamedrep_s0|--penalty knn --lam 0.3 --seed 0|
+halfcheetah_datamedrepknn_lam1_s0|halfcheetah_datamedrep_s0|--penalty knn --lam 1 --seed 0|
+halfcheetah_datamedrepknn_lam3_s0|halfcheetah_datamedrep_s0|--penalty knn --lam 3 --seed 0|
+halfcheetah_datamedrepknn_lam10_s0|halfcheetah_datamedrep_s0|--penalty knn --lam 10 --seed 0|
+halfcheetah_datamedrepknn_lam30_s0|halfcheetah_datamedrep_s0|--penalty knn --lam 30 --seed 0|
+halfcheetah_datamedrepknn_lam100_s0|halfcheetah_datamedrep_s0|--penalty knn --lam 100 --seed 0|
+halfcheetah_datamedrepknn_lam0.03_s1|halfcheetah_datamedrep_s1|--penalty knn --lam 0.03 --seed 1|
+halfcheetah_datamedrepknn_lam0.1_s1|halfcheetah_datamedrep_s1|--penalty knn --lam 0.1 --seed 1|
+halfcheetah_datamedrepknn_lam0.3_s1|halfcheetah_datamedrep_s1|--penalty knn --lam 0.3 --seed 1|
+halfcheetah_datamedrepknn_lam1_s1|halfcheetah_datamedrep_s1|--penalty knn --lam 1 --seed 1|
+halfcheetah_datamedrepknn_lam3_s1|halfcheetah_datamedrep_s1|--penalty knn --lam 3 --seed 1|
+halfcheetah_datamedrepknn_lam10_s1|halfcheetah_datamedrep_s1|--penalty knn --lam 10 --seed 1|
+halfcheetah_datamedrepknn_lam30_s1|halfcheetah_datamedrep_s1|--penalty knn --lam 30 --seed 1|
+halfcheetah_datamedrepknn_lam100_s1|halfcheetah_datamedrep_s1|--penalty knn --lam 100 --seed 1|
+halfcheetah_datamednoisyknn_lam0.03_s0|halfcheetah_datamednoisy_s0|--penalty knn --lam 0.03 --seed 0|
+halfcheetah_datamednoisyknn_lam0.1_s0|halfcheetah_datamednoisy_s0|--penalty knn --lam 0.1 --seed 0|
+halfcheetah_datamednoisyknn_lam0.3_s0|halfcheetah_datamednoisy_s0|--penalty knn --lam 0.3 --seed 0|
+halfcheetah_datamednoisyknn_lam1_s0|halfcheetah_datamednoisy_s0|--penalty knn --lam 1 --seed 0|
+halfcheetah_datamednoisyknn_lam3_s0|halfcheetah_datamednoisy_s0|--penalty knn --lam 3 --seed 0|
+halfcheetah_datamednoisyknn_lam10_s0|halfcheetah_datamednoisy_s0|--penalty knn --lam 10 --seed 0|
+halfcheetah_datamednoisyknn_lam30_s0|halfcheetah_datamednoisy_s0|--penalty knn --lam 30 --seed 0|
+halfcheetah_datamednoisyknn_lam100_s0|halfcheetah_datamednoisy_s0|--penalty knn --lam 100 --seed 0|
+halfcheetah_datamednoisyknn_lam0.03_s1|halfcheetah_datamednoisy_s1|--penalty knn --lam 0.03 --seed 1|
+halfcheetah_datamednoisyknn_lam0.1_s1|halfcheetah_datamednoisy_s1|--penalty knn --lam 0.1 --seed 1|
+halfcheetah_datamednoisyknn_lam0.3_s1|halfcheetah_datamednoisy_s1|--penalty knn --lam 0.3 --seed 1|
+halfcheetah_datamednoisyknn_lam1_s1|halfcheetah_datamednoisy_s1|--penalty knn --lam 1 --seed 1|
+halfcheetah_datamednoisyknn_lam3_s1|halfcheetah_datamednoisy_s1|--penalty knn --lam 3 --seed 1|
+halfcheetah_datamednoisyknn_lam10_s1|halfcheetah_datamednoisy_s1|--penalty knn --lam 10 --seed 1|
+halfcheetah_datamednoisyknn_lam30_s1|halfcheetah_datamednoisy_s1|--penalty knn --lam 30 --seed 1|
+halfcheetah_datamednoisyknn_lam100_s1|halfcheetah_datamednoisy_s1|--penalty knn --lam 100 --seed 1|
+antnc_datamediumknn_lam0.03_s0|antnc_datamedium_s0|--penalty knn --lam 0.03 --reward track --seed 0|
+antnc_datamediumknn_lam0.1_s0|antnc_datamedium_s0|--penalty knn --lam 0.1 --reward track --seed 0|
+antnc_datamediumknn_lam0.3_s0|antnc_datamedium_s0|--penalty knn --lam 0.3 --reward track --seed 0|
+antnc_datamediumknn_lam1_s0|antnc_datamedium_s0|--penalty knn --lam 1 --reward track --seed 0|
+antnc_datamediumknn_lam3_s0|antnc_datamedium_s0|--penalty knn --lam 3 --reward track --seed 0|
+antnc_datamediumknn_lam10_s0|antnc_datamedium_s0|--penalty knn --lam 10 --reward track --seed 0|
+antnc_datamediumknn_lam30_s0|antnc_datamedium_s0|--penalty knn --lam 30 --reward track --seed 0|
+antnc_datamediumknn_lam100_s0|antnc_datamedium_s0|--penalty knn --lam 100 --reward track --seed 0|
+antnc_datamediumknn_lam0.03_s1|antnc_datamedium_s1|--penalty knn --lam 0.03 --reward track --seed 1|
+antnc_datamediumknn_lam0.1_s1|antnc_datamedium_s1|--penalty knn --lam 0.1 --reward track --seed 1|
+antnc_datamediumknn_lam0.3_s1|antnc_datamedium_s1|--penalty knn --lam 0.3 --reward track --seed 1|
+antnc_datamediumknn_lam1_s1|antnc_datamedium_s1|--penalty knn --lam 1 --reward track --seed 1|
+antnc_datamediumknn_lam3_s1|antnc_datamedium_s1|--penalty knn --lam 3 --reward track --seed 1|
+antnc_datamediumknn_lam10_s1|antnc_datamedium_s1|--penalty knn --lam 10 --reward track --seed 1|
+antnc_datamediumknn_lam30_s1|antnc_datamedium_s1|--penalty knn --lam 30 --reward track --seed 1|
+antnc_datamediumknn_lam100_s1|antnc_datamedium_s1|--penalty knn --lam 100 --reward track --seed 1|
+antnc_datamedrepknn_lam0.03_s0|antnc_datamedrep_s0|--penalty knn --lam 0.03 --reward track --seed 0|
+antnc_datamedrepknn_lam0.1_s0|antnc_datamedrep_s0|--penalty knn --lam 0.1 --reward track --seed 0|
+antnc_datamedrepknn_lam0.3_s0|antnc_datamedrep_s0|--penalty knn --lam 0.3 --reward track --seed 0|
+antnc_datamedrepknn_lam1_s0|antnc_datamedrep_s0|--penalty knn --lam 1 --reward track --seed 0|
+antnc_datamedrepknn_lam3_s0|antnc_datamedrep_s0|--penalty knn --lam 3 --reward track --seed 0|
+antnc_datamedrepknn_lam10_s0|antnc_datamedrep_s0|--penalty knn --lam 10 --reward track --seed 0|
+antnc_datamedrepknn_lam30_s0|antnc_datamedrep_s0|--penalty knn --lam 30 --reward track --seed 0|
+antnc_datamedrepknn_lam100_s0|antnc_datamedrep_s0|--penalty knn --lam 100 --reward track --seed 0|
+antnc_datamedrepknn_lam0.03_s1|antnc_datamedrep_s1|--penalty knn --lam 0.03 --reward track --seed 1|
+antnc_datamedrepknn_lam0.1_s1|antnc_datamedrep_s1|--penalty knn --lam 0.1 --reward track --seed 1|
+antnc_datamedrepknn_lam0.3_s1|antnc_datamedrep_s1|--penalty knn --lam 0.3 --reward track --seed 1|
+antnc_datamedrepknn_lam1_s1|antnc_datamedrep_s1|--penalty knn --lam 1 --reward track --seed 1|
+antnc_datamedrepknn_lam3_s1|antnc_datamedrep_s1|--penalty knn --lam 3 --reward track --seed 1|
+antnc_datamedrepknn_lam10_s1|antnc_datamedrep_s1|--penalty knn --lam 10 --reward track --seed 1|
+antnc_datamedrepknn_lam30_s1|antnc_datamedrep_s1|--penalty knn --lam 30 --reward track --seed 1|
+antnc_datamedrepknn_lam100_s1|antnc_datamedrep_s1|--penalty knn --lam 100 --reward track --seed 1|
+antnc_datamednoisyknn_lam0.03_s0|antnc_datamednoisy_s0|--penalty knn --lam 0.03 --reward track --seed 0|
+antnc_datamednoisyknn_lam0.1_s0|antnc_datamednoisy_s0|--penalty knn --lam 0.1 --reward track --seed 0|
+antnc_datamednoisyknn_lam0.3_s0|antnc_datamednoisy_s0|--penalty knn --lam 0.3 --reward track --seed 0|
+antnc_datamednoisyknn_lam1_s0|antnc_datamednoisy_s0|--penalty knn --lam 1 --reward track --seed 0|
+antnc_datamednoisyknn_lam3_s0|antnc_datamednoisy_s0|--penalty knn --lam 3 --reward track --seed 0|
+antnc_datamednoisyknn_lam10_s0|antnc_datamednoisy_s0|--penalty knn --lam 10 --reward track --seed 0|
+antnc_datamednoisyknn_lam30_s0|antnc_datamednoisy_s0|--penalty knn --lam 30 --reward track --seed 0|
+antnc_datamednoisyknn_lam100_s0|antnc_datamednoisy_s0|--penalty knn --lam 100 --reward track --seed 0|
+antnc_datamednoisyknn_lam0.03_s1|antnc_datamednoisy_s1|--penalty knn --lam 0.03 --reward track --seed 1|
+antnc_datamednoisyknn_lam0.1_s1|antnc_datamednoisy_s1|--penalty knn --lam 0.1 --reward track --seed 1|
+antnc_datamednoisyknn_lam0.3_s1|antnc_datamednoisy_s1|--penalty knn --lam 0.3 --reward track --seed 1|
+antnc_datamednoisyknn_lam1_s1|antnc_datamednoisy_s1|--penalty knn --lam 1 --reward track --seed 1|
+antnc_datamednoisyknn_lam3_s1|antnc_datamednoisy_s1|--penalty knn --lam 3 --reward track --seed 1|
+antnc_datamednoisyknn_lam10_s1|antnc_datamednoisy_s1|--penalty knn --lam 10 --reward track --seed 1|
+antnc_datamednoisyknn_lam30_s1|antnc_datamednoisy_s1|--penalty knn --lam 30 --reward track --seed 1|
+antnc_datamednoisyknn_lam100_s1|antnc_datamednoisy_s1|--penalty knn --lam 100 --reward track --seed 1|
