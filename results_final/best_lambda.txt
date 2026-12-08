@@ -31,8 +31,11 @@ antnc act 0.3
 antnc ale 0.3
 antnc chargefall 100
 antnc datamediumepi 10
+antnc datamediumknn 10
 antnc datamednoisyepi 0.1
+antnc datamednoisyknn 0.1
 antnc datamedrepepi 100
+antnc datamedrepknn 3
 antnc epi 30
 antnc epih100 0.1
 antnc epih200 3
@@ -60,8 +63,11 @@ halfcheetah act 30
 halfcheetah ale 100
 halfcheetah chargefall 10
 halfcheetah datamediumepi 100
+halfcheetah datamediumknn 100
 halfcheetah datamednoisyepi 10
+halfcheetah datamednoisyknn 30
 halfcheetah datamedrepepi 100
+halfcheetah datamedrepknn 10
 halfcheetah epi 10
 halfcheetah epih100 3
 halfcheetah epih200 3
@@ -90,8 +96,11 @@ hopper act 1
 hopper ale 3
 hopper chargefall 1
 hopper datamediumepi 10
+hopper datamediumknn 3
 hopper datamednoisyepi 10
+hopper datamednoisyknn 3
 hopper datamedrepepi 1
+hopper datamedrepknn 3
 hopper epi 1
 hopper epih100 3
 hopper epih200 3
@@ -120,8 +129,11 @@ walker2d act 3
 walker2d ale 0.3
 walker2d chargefall 100
 walker2d datamediumepi 0.03
+walker2d datamediumknn 0.3
 walker2d datamednoisyepi 0.1
+walker2d datamednoisyknn 0.3
 walker2d datamedrepepi 3
+walker2d datamedrepknn 1
 walker2d epi 10
 walker2d epih100 3
 walker2d epih200 3
