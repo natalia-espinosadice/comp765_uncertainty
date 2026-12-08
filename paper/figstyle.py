@@ -1,7 +1,7 @@
 import matplotlib as mpl
 mpl.use("Agg")
 import matplotlib.pyplot as plt
-C = dict(dist="#257de0", paper="#f47230", resync="#00b894", tuned="#f2a600", bc="#ee7fac", bcmed="#008a17", none="#8a8f98")
+C = dict(dist="#257de0", paper="#f47230", resync="#00b894", tuned="#f47230", bc="#ee7fac", bcmed="#008a17", none="#8a8f98")
 LABEL = dict(none="No penalty", paper="Paper (as published)", tuned="Paper's signal, tuned $\\lambda$",
              resync="Re-sync every 10 steps", dist="Distance to data", bc="BC (final data)", bcmed="BC (medium only)")
 ENVS = ["hopper", "walker2d", "halfcheetah", "antnc"]
