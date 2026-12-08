@@ -1,0 +1,518 @@
+% COMP 765 Final Project -- two-column conference template (IEEEtran)
+% Compile with pdfLaTeX + BibTeX.
+\documentclass[conference]{IEEEtran}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+\usepackage[capitalise,noabbrev]{cleveref}
+\graphicspath{{figures/}}
+
+\makeatletter
+\renewcommand\paragraph{\@startsection{paragraph}{4}{\z@}{1.2ex plus 1ex minus .5ex}{-0.5em}{\normalfont\normalsize\bfseries}}
+\makeatother
+\newcommand{\rwmu}{RWM-U}
+
+\title{Honest Uncertainty Is Not Enough: Testing the Uncertainty Penalty of the Uncertainty-Aware Robotic World Model}
+
+\author{\IEEEauthorblockN{Natalia Espinosa-Dice}
+\IEEEauthorblockA{COMP 765, McGill University}}
+
+\begin{document}
+\maketitle
+
+% =============================================================================
+\begin{abstract}
+Offline model-based reinforcement learning trains a policy inside a world model learned from a fixed
+dataset, and the policy is kept from exploiting the model's errors by penalizing its reward wherever the
+model is uncertain. The Uncertainty-Aware Robotic World Model (\rwmu{}) uses the disagreement of an
+ensemble of prediction heads as this penalty and reports policies that transfer to real legged robots. We
+re-implement \rwmu{} on four MuJoCo locomotion tasks and test both the uncertainty estimate and the
+penalty, training over 3{,}500 policies. The estimate is far too small: its $\pm1\sigma$ band contains
+14--18\% of the real errors where an honest band contains 68\%, and the gap grows to 8--20$\times$ over
+100 steps. We trace most of this to feeding the ensemble mean back into the model, and fixing it makes
+the uncertainty honest, but the policies do not improve. With the paper's penalty, policies reach at most
+36\% of the data's return on Hopper and under 10\% on the other tasks, while behavior cloning reaches
+104--119\%. A penalty on the distance to the data, combined with data that contains falls from good
+states, is the one variant that works, reaching 125\% on Hopper, but no variant works on Walker2d,
+HalfCheetah or Ant. Better-calibrated uncertainty did not translate into better policies; what mattered
+was whether the data covers the states the policy needs.
+\end{abstract}
+
+% =============================================================================
+\section{Introduction}
+\label{sec:intro}
+
+Learning a robot controller in simulation requires a simulator, and building one by hand is costly. A
+learned world model offers an alternative: fit a neural network to recorded robot data, then train a
+policy on trajectories the network imagines. When the data is fixed and no new interaction is allowed,
+this is offline model-based reinforcement learning (MBRL). Its main failure is \emph{model exploitation}:
+the policy is rewarded for finding states and actions where the model is wrong in its favor, and in the
+real world those gains do not exist.
+
+The standard defense is pessimism. MOPO~\cite{yu2020mopo} and MOReL~\cite{kidambi2020morel} estimate the
+model's uncertainty with an ensemble and penalize the policy where the ensemble disagrees. The
+Uncertainty-Aware Robotic World Model (\rwmu{})~\cite{li2025rwmu} carries this idea to long-horizon robot
+locomotion: it attaches an ensemble of heads to a recurrent world model~\cite{li2025rwm}, uses their
+disagreement as the uncertainty, and subtracts it from the reward while training with PPO (MOPO-PPO). The
+resulting policies were deployed on a quadruped and a humanoid.
+
+The evidence that the uncertainty does its job is indirect. The paper shows that the average uncertainty
+grows together with the average prediction error over a rollout, and that penalized policies outperform
+unpenalized ones. Whether the uncertainty has the right \emph{size}, and whether penalizing it is what
+makes the policies work, was not tested. Two recent reproductions on the paper's own ANYmal model found it
+strongly overconfident~\cite{singh2026ranking,singh2026audit}, but did not study the penalty's effect on
+policies across tasks.
+
+We re-implement \rwmu{} and MOPO-PPO on four MuJoCo~\cite{todorov2012mujoco} locomotion tasks (Hopper,
+Walker2d, HalfCheetah and Ant) and test four hypotheses:
+\begin{itemize}
+  \item[\textbf{H1}] The ensemble's uncertainty matches the size of the model's real error.
+  \item[\textbf{H2}] Where it does not, the cause is the design of the ensemble (shared trunk, number of
+        heads, no data resampling).
+  \item[\textbf{H3}] A better-calibrated uncertainty gives better policies when used as the penalty.
+  \item[\textbf{H4}] The penalty can only prevent exploitation if the data covers the states the policy
+        reaches, including the falls it must learn to avoid.
+\end{itemize}
+H1 and H2 are rejected: the uncertainty is 2--5$\times$ too small one step ahead and 8--20$\times$ at
+100 steps, mainly because the ensemble's average prediction is fed back as the next state rather than
+because of the ensemble design. H3 is rejected: rollouts that keep the heads apart make the uncertainty
+honest but do not improve the policies. H4 is supported on Hopper, where adding falls from medium-quality
+states and penalizing the distance to the data reaches 125\% of the data's return, but not on the other
+three tasks, where every model-based policy fails while behavior cloning on the same data succeeds.
+
+% =============================================================================
+\section{Related Work}
+\label{sec:related}
+
+\paragraph{Model-based RL and world models}
+MBRL learns a predictive model of the dynamics and uses it to plan or to generate synthetic experience.
+Early methods used Gaussian processes, as in PILCO~\cite{deisenroth2011pilco}, which are data-efficient
+but scale poorly, or local linear models, as in guided policy search~\cite{levine2013gps}. Neural network
+models are now standard. MBPO~\cite{janner2019mbpo} branches short model rollouts from real states to train
+a model-free agent, limiting how far the policy relies on the model. Latent world models such as
+PlaNet~\cite{hafner2019planet} and Dreamer~\cite{hafner2020dreamer,hafner2023dreamerv3} learn compact latent
+dynamics and train behavior entirely in imagination. The Robotic World Model (RWM)~\cite{li2025rwm}
+instead predicts observations directly with a recurrent network trained on its own multi-step predictions,
+which keeps long rollouts accurate enough to train locomotion policies that transfer to hardware. All of
+these are used online: when the policy exploits a model error, the resulting real experience corrects the
+model. Offline, this correction is unavailable.
+
+\paragraph{Offline RL and distribution shift}
+Offline RL learns from a fixed dataset~\cite{levine2020offline}, typically evaluated on
+D4RL-style benchmarks~\cite{fu2020d4rl}. Its central difficulty is distribution shift: the policy prefers
+states and actions the data covers poorly, where value estimates or model predictions are unreliable.
+Model-free methods either keep the policy close to the data, through explicit constraints
+(BCQ~\cite{fujimoto2019bcq}, BEAR~\cite{kumar2019bear}, BRAC~\cite{wu2019brac}) or an added
+behavior-cloning term (TD3+BC~\cite{fujimoto2021td3bc}), or learn pessimistic value functions
+(CQL~\cite{kumar2020cql}, IQL~\cite{kostrikov2021iql}). COMBO~\cite{yu2021combo} carries conservative values
+into the model-based setting. Our action penalty (\cref{sec:method-ours}) follows the behavior-regularization
+idea of BRAC and TD3+BC, applied as a reward penalty inside the model.
+
+\paragraph{Uncertainty-penalized offline MBRL}
+Ensembles are the most common neural uncertainty estimate~\cite{lakshminarayanan2017ensembles}, and
+PETS~\cite{chua2018pets} made probabilistic ensembles a standard dynamics model. MOPO~\cite{yu2020mopo}
+subtracts the largest standard deviation predicted by any member from the reward, motivated by a bound on
+the policy's real performance that holds if the penalty upper-bounds the model's error.
+MOReL~\cite{kidambi2020morel} ends rollouts with a large penalty wherever members disagree beyond a
+threshold. Later methods refine the estimate or its use: modulated pessimism over plausible
+dynamics~\cite{guo2022pmdb}, dropout ensembles with a state-distribution constraint
+(MOUP)~\cite{zhu2024moup}, and nearest-neighbor search in the data instead of an ensemble
+(SUMO)~\cite{qiao2024sumo}. \rwmu{}~\cite{li2025rwmu} adapts MOPO's penalty to RWM's recurrent model and to
+on-policy PPO. All of these assume the uncertainty is large where the model is wrong. Whether it is well
+sized is a separate question: calibration methods make predicted intervals contain the truth at the stated
+rate~\cite{kuleshov2018calibrated}, and ensemble uncertainty is known to degrade under distribution
+shift~\cite{ovadia2019trust}, the very regime offline penalties must detect.
+
+\paragraph{Work citing \rwmu{}}
+Two preprints by Singh~\cite{singh2026ranking,singh2026audit} re-implement RWM and examine the \rwmu{}
+model released for the ANYmal~D quadruped. They find that the ensemble's disagreement ranks prediction
+errors well but covers only a small fraction of outcomes within one standard deviation, that independent
+members or member-wise rollouts reduce but do not remove the overconfidence, and that policies trained
+with the penalty in their re-trained models either stood still or fell. We test the same estimator on
+four tasks and go further, to the penalty's effect on policies, its scale, and the role of the data.
+Other work uses the same kind of uncertainty differently. Zymla et al.~\cite{zymla2026truncation} use the
+epistemic uncertainty of an \rwmu{}-style five-head ensemble to stop autoregressive rollouts early during
+world-model training. Frauenknecht et al.~\cite{frauenknecht2024macura,frauenknecht2026wrong} argue for
+deciding \emph{where} to trust a model by adapting rollout lengths to local uncertainty, and Ni et
+al.~\cite{ni2026longhorizon} replace explicit conservatism in offline MBRL with a Bayesian treatment over
+plausible models. Wan et al.~\cite{wan2026hauwm} train world models whose uncertainty grows with the
+prediction horizon by design, and WIMLE~\cite{aghabozorgi2026wimle} weights synthetic transitions by the
+model's confidence rather than penalizing them. Closest to our conclusion, Wang~\cite{wang2026worldfeedback}
+finds that dynamics-uncertainty penalties \emph{increase} collisions in safe model-based control, and argues
+for signals grounded in real outcomes instead. Rather than proposing a new estimator, we test whether
+\rwmu{}'s estimator, used as a reward penalty, prevents exploitation, and what changes that.
+
+% =============================================================================
+\section{Method: Original Paper}
+\label{sec:method-paper}
+
+\paragraph{Offline model-based RL}
+The robot is a partially observable decision process with observations $o_t$, actions $a_t$ and rewards
+$r_t$. Only a fixed dataset $\mathcal{D}$ of trajectories from one or more behavior policies is available.
+A world model $p_\phi$ is fitted to $\mathcal{D}$, and a policy $\pi_\theta$ is trained on trajectories the
+model generates (``imagination'').
+
+\paragraph{Robotic World Model (RWM)}
+RWM~\cite{li2025rwm} predicts the next observation from the last $M$ observations and actions with a
+recurrent network. During training it is unrolled for $N$ steps on its own predictions, and the loss is
+accumulated over the unrolled steps,
+\begin{equation}
+  \mathcal{L} = \frac{1}{N}\sum_{k=1}^{N} \alpha^{k}\, \ell\big(o'_{t+k},\, o_{t+k}\big),
+  \label{eq:rwm-loss}
+\end{equation}
+where $o'_{t+k}$ is the prediction $k$ steps ahead, $\ell$ a prediction loss and $\alpha$ a decay factor.
+Training on its own predictions exposes the model to the errors it will make at test time, which keeps
+long rollouts stable.
+
+\paragraph{Uncertainty-aware RWM (\rwmu{})}
+\rwmu{}~\cite{li2025rwmu} keeps one recurrent feature extractor (a two-layer GRU with 256 units) and
+attaches $B=5$ small MLP heads. Each head predicts a Gaussian over the next observation,
+$\mathcal{N}(\mu^{b}_{t+1}, (\sigma^{b}_{t+1})^2)$, and the loss is averaged over heads. During a rollout,
+the ensemble's average is used as the next observation, and the spread of the heads' means is the
+uncertainty:
+\begin{equation}
+  o'_{t+1} = \mathbb{E}_b\big[\mu^{b}_{t+1}\big], \qquad
+  u_{t+1} = \operatorname{Var}_b\big[\mu^{b}_{t+1}\big].
+  \label{eq:rwmu-u}
+\end{equation}
+Since only $u$ is attributed to the model's lack of data (epistemic uncertainty), we call it the paper's
+uncertainty. The paper does not specify any data resampling per head or how the per-dimension variance is
+reduced to one number; we sum it over normalized dimensions.
+
+\paragraph{MOPO-PPO}
+The policy is trained with PPO~\cite{schulman2017ppo} on imagined rollouts that start from histories
+sampled from $\mathcal{D}$. Following MOPO, each imagined reward is reduced in proportion to the
+uncertainty,
+\begin{equation}
+  \tilde r_t = r_t - \lambda\, u_t .
+  \label{eq:mopo-ppo}
+\end{equation}
+The paper uses $\lambda=1$ with 4096 parallel imagined rollouts of 100 steps, and reports that a smaller
+$\lambda$ leads to exploitation and a larger one to overly cautious policies. Its evidence for the
+uncertainty itself is one figure on ANYmal~D in which average uncertainty and average error both grow over
+a rollout.
+
+% =============================================================================
+\section{Method: Extensions}
+\label{sec:method-ours}
+
+\subsection{Tasks, data and evaluation}
+\paragraph{Tasks}
+We use Hopper, Walker2d, HalfCheetah and Ant from Gymnasium (v5)~\cite{todorov2012mujoco}. Hopper and
+Walker2d fall over easily and an episode ends when they do; HalfCheetah cannot fall; Ant ends an episode
+when it flips. For Ant we remove the 78 contact-force dimensions from the observation, which matches the
+paper's ANYmal observation (no contact forces); with them, our world model's error one step ahead was
+61$\times$ its uncertainty and no Ant result was usable. Ant is trained, as in the paper, on a
+velocity-tracking reward, $\exp(-((v_x - v^\ast)^2 + v_y^2)/\sigma^2)$ with $v^\ast$ the medium data's mean
+forward speed and $\sigma = 0.25\,v^\ast$; the other tasks use the benchmark reward, predicted by the model.
+
+\paragraph{Data}
+Policies trained on medium-quality data alone fell in states the data never shows, so every task uses one
+dataset of about 2.5M transitions with three sources: the Minari~\cite{minari} \texttt{medium} dataset
+(1M), the full replay buffer of a PPO agent trained from scratch (1M; mostly poor, frequently falling
+behavior), and \emph{noisy-medium} (0.5M), in which a behavior-cloned copy of the medium policy is started
+from recorded medium states and perturbed with action noise and bursts of random actions, tuned so that
+30--60\% of episodes end in a fall. The fraction of episodes ending in a fall is 48 / 66 / 99\% (medium /
+noisy / replay) on Hopper, 6 / 57 / 100\% on Walker2d and 9 / 40 / 96\% on Ant. Ten percent of each
+source's episodes are held out.
+
+\paragraph{World model}
+We follow \rwmu{}: a shared two-layer GRU (256 units), five MLP heads (128 units) predicting a Gaussian
+over the change in the normalized observation and the reward, history $M=32$, training horizon $N=8$,
+20{,}000 iterations with batch 1024.
+
+\paragraph{Policy training}
+PPO trains on 2048 parallel imagined rollouts of 50 steps from recorded states for 1000 iterations.
+Rewards are divided by their standard deviation in the data. The paper's $\lambda=1$ (``paper as
+published'') is applied to the raw variance, which in our units makes the penalty 1--2\% of the reward.
+Since the right scale differs between models and tasks, every other penalty is divided by its average
+value on recorded data, $\tilde r_t = r_t/\sigma_r - \lambda\, u_t/\bar u$, and $\lambda$ is swept.
+
+\paragraph{Evaluation}
+A policy's score is its return over full 1000-step episodes in the real simulator (10 episodes), as a
+percentage of the medium data's average return. For every method we sweep
+$\lambda\in\{0.03,0.1,0.3,1,3,10,30,100\}$ on two seeds, pick the $\lambda$ with the best mean score, and
+train three more seeds at that $\lambda$. We report the interquartile mean (IQM) over the five seeds with
+95\% percentile-bootstrap intervals~\cite{agarwal2021precipice}. Because $\lambda$ is selected on two of the
+five seeds, we also check the mean of the three seeds not used for selection. Behavior cloning (BC) on the
+full data and on the medium data alone serve as baselines.
+
+\subsection{Measuring the uncertainty}
+On held-out episodes, each world model predicts 100 steps ahead from a recorded history with the recorded
+actions. We measure: \emph{coverage}, the share of per-dimension errors inside the $\pm1\sigma$ band of the
+paper's uncertainty (68\% if it is the right size); the ratio of the real error to the uncertainty at each
+step; \emph{ranking}, the Spearman correlation between uncertainty and squared error across predictions at
+the same step; and \emph{shift detection}, the AUROC for telling held-out data from Minari's
+\texttt{simple} and \texttt{expert} data. To test the uncertainty where it matters, on the states a
+trained policy visits, we roll out final policies in the real simulator from 32 recorded states, replay
+their trajectories through the model with the real actions, and measure: coverage on these trajectories;
+\emph{fall warning}, the AUROC of the uncertainty at a real state for ``the robot falls within 10 steps'';
+\emph{risky-vs-safe actions}, at 16 states per policy, the Spearman correlation between uncertainty and
+10-step error across 8 actions of growing deviation from the policy's; and whether the uncertainty
+\emph{ranks policies} by how much the model over-predicts their reward, compared with the model's true state
+error (an ``oracle'' no penalty can use).
+
+\subsection{Fixing the uncertainty: rollout modes and ensemble design}
+\Cref{eq:rwmu-u} feeds the ensemble mean back as the next observation, so all heads always start each step
+from the same state and their disagreement only reflects one step. We test \emph{re-synced} rollouts in
+which every head follows its own predictions and is reset to the ensemble mean only every $K\in\{5,10,25\}$
+steps, and rollouts in which heads never re-sync. Because re-synced uncertainty grows with the step, these
+policies use a step-matched penalty, dividing $u_t$ by its value at the same step on recorded data. We also
+vary the ensemble: 2 or 10 heads, independent networks instead of a shared trunk, data resampling per head
+(bootstrap), and training with each head on its own predictions or re-synced every 4 steps.
+
+\subsection{Other penalties and fixes}
+Besides the paper's signal we test: the largest distance between two heads' predictions; the heads' own
+predicted variance (aleatoric); the \emph{distance to the data}, the Euclidean distance from the current
+normalized (state, action) to its nearest neighbor among 20{,}000 recorded pairs, as in
+SUMO~\cite{qiao2024sumo}; the same distance for the last 8 steps taken together; disagreement in predicted
+reward; and, as a non-uncertainty baseline, an \emph{action penalty}, the squared distance between the
+policy's action and a BC policy's. We also test longer imagined rollouts (100, 200, 300 steps), computing the
+reward from the predicted state as \rwmu{} does, and two fixes for a loophole we observed: an imagined fall
+ends the rollout and with it all future penalty, so we either charge the remaining discounted penalty at
+a fall or never end imagined rollouts.
+
+\subsection{Data mix and coverage}
+To separate the effect of the data from the penalty, we train world models on medium only, medium +
+noisy, and medium + replay, and train policies on each with the paper's signal and the distance to the
+data. To see where policies go, we compare the states they visit in the real simulator with the data:
+a state counts as \emph{inside the data} if its nearest recorded state is no farther than the 95th
+percentile of held-out recorded states.
+
+% =============================================================================
+\section{Results}
+\label{sec:results}
+
+\subsection{The uncertainty is too small (H1)}
+\Cref{fig:error,tab:uncertainty} reject H1. On held-out data the paper's uncertainty grows little over
+the rollout while the real error grows steadily. Already one step ahead the real error per dimension is
+1.7--4.7$\times$ the uncertainty; at 100 steps it is 8--20$\times$. Only 14--18\% of errors fall inside
+the $\pm1\sigma$ band. On the policies' own trajectories it is no better: 11--24\% coverage 50 steps
+ahead. The uncertainty does rank errors (Spearman 0.45--0.80 at a fixed step) and separates expert from
+medium data (AUROC 0.75--0.98), in line with~\cite{singh2026ranking}, and it gives some warning before a fall
+on Hopper and Walker2d (AUROC 0.68 and 0.83), but not on Ant (0.50). It barely distinguishes a risky action
+from a safe one at the same state (0.25--0.51). The model mostly misses falls: in 300-step rollouts from
+recorded states, final Hopper and Walker2d policies fell in 82\% and 95\% of rollouts, while the model
+predicted a fall in 32\% and 25\%.
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{error_vs_uncertainty.pdf}
+  \caption{Real error vs.\ the paper's uncertainty over a 100-step prediction on held-out data, per
+  observation dimension (log scale; shading: 95\% bootstrap intervals over 20{,}000 windows from five world
+  models). The real error grows over the rollout; the uncertainty barely does.}
+  \label{fig:error}
+\end{figure*}
+
+\begin{table}[t]
+  \centering
+  \caption{Quality of the paper's uncertainty (main world models, paper's rollouts). Coverage: share of
+  errors inside $\pm1\sigma$ (honest = 68\%). Where two values are given, the second is the distance to
+  the data. AUROC 0.5 = chance.}
+  \label{tab:uncertainty}
+  \footnotesize
+  \setlength{\tabcolsep}{2.2pt}
+  \begin{tabular}{lcccc}
+    \toprule
+    & Hopper & Walker2d & HalfCh. & Ant \\
+    \midrule
+    Coverage, held-out (\%)              & 17 & 16 & 14 & 18 \\
+    Error / uncertainty, 1 step          & 1.7 & 2.9 & 4.7 & 3.2 \\
+    Error / uncertainty, 100 steps       & 20 & 12 & 8.8 & 7.9 \\
+    Coverage, policy traj., 50 steps (\%) & 11 & 16 & 20 & 24 \\
+    Ranks errors, fixed step ($\rho$) & .45 & .79 & .80 & .61 \\
+    Detects expert data (AUROC)          & .98 & .89 & .79 & .75 \\
+    \midrule
+    Fall within 10 steps (AUROC)         & .68/.68 & .83/.87 & -- & .50/.35 \\
+    Risky vs.\ safe action ($\rho$)       & .48/.36 & .51/.39 & .44/.17 & .25/.20 \\
+    Ranks policies' over-pred.\ ($\rho$) & .46/.45 & .51/.67 & .38/$-$.10 & .31/.18 \\
+    \quad oracle: true model error       & .46 & .70 & .88 & .68 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsection{Re-syncing makes it honest, not useful (H2, H3)}
+The ensemble design is not the main cause (H2 rejected). Coverage moves by a few points with 2 or 10
+heads, independent networks or bootstrapping (e.g.\ Hopper: 10\% with 2 heads, 20\% with 10 heads, 21\%
+independent, 16\% bootstrapped, vs.\ 17\%). The rollout is the cause: letting the heads follow their own
+predictions makes the uncertainty steadily more honest (\cref{fig:calib}), reaching 86\% on Hopper and 70\%
+on Walker2d when they never re-sync; 1- and 10-step errors are unchanged. Training the model with re-synced
+rollouts does not help; it makes the model more confident (Hopper 15\%).
+
+The better uncertainty does not give better policies (H3 rejected). On Hopper, policies with re-synced
+rollouts and the step-matched penalty score 35--44\%, within noise of the paper's signal in the paper's
+rollout (36\%, interval 33--45); on Walker2d all modes score 5--6\%. The heads' disagreement ranks which
+policies the model over-predicts about as well as the model's true error on Hopper (0.46 vs.\ 0.46), and
+still the penalty fails.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\columnwidth]{calibration.pdf}
+  \caption{Share of errors inside the $\pm1\sigma$ band of the uncertainty on held-out data, for the
+  paper's rollout (ensemble mean fed back) and rollouts in which heads follow their own predictions and
+  are re-synced every 5, 10 or 25 steps or never. Mean over five world models, 95\% bootstrap intervals.}
+  \label{fig:calib}
+\end{figure}
+
+\subsection{Penalties and their scale}
+\Cref{fig:main} summarizes the main comparison and \cref{fig:lambda} the effect of $\lambda$. With the
+paper's penalty as published, policies score 26\% on Hopper and at most 0\% on the other tasks, no better than
+no penalty (24\% on Hopper). Tuning $\lambda$ for the paper's signal helps only on Hopper (36\%, at
+$\lambda=1$; the scale is right in a narrow range, and too strong a penalty makes falling the cheapest
+option). The distance to the data is the one penalty that works: 125\% on Hopper (interval 114--125; also
+125\% on the three seeds not used to choose $\lambda$), level with BC on medium data (119\%) and far above BC
+on the same data (39\%). On Hopper, the 8-step sequence distance (91\%) and reward disagreement (79\%) come
+next, but vary strongly across seeds. On Walker2d, HalfCheetah and Ant nothing works: the best of about 50
+variants reaches 9\%, 0\% and 7\% respectively, while BC on medium data reaches 104--107\%. Longer imagined
+rollouts (36--42\% on Hopper), rewards computed from the predicted state (44\%) and both fall fixes
+(39\%, 44\%) change little.
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{main_results.pdf}
+  \caption{Real return over full episodes as \% of the medium data's, each method at its best $\lambda$
+  (IQM over five seeds, 95\% bootstrap intervals). ``Paper (as published)'' is \rwmu{}'s penalty with
+  $\lambda=1$; ``paper's signal, tuned'' is the same uncertainty rescaled and swept.}
+  \label{fig:main}
+\end{figure*}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{lambda_sweep.pdf}
+  \caption{Real return vs.\ penalty strength $\lambda$ (penalty divided by its average on recorded data).
+  Lines: mean over seeds (two seeds; five at the selected $\lambda$); shading: range across seeds.}
+  \label{fig:lambda}
+\end{figure*}
+
+\subsection{Short-term vs.\ full-episode success}
+Imagined rollouts last 50 steps but an episode lasts 1000. \Cref{fig:horizon} shows that on Hopper all
+policies match the medium data for the first 100 steps, including those without any penalty. They separate
+afterwards: without a penalty, or with the paper's, policies fall between steps 100 and 300 and none
+finishes an episode, while 94\% of the distance-to-data policies stay up for the whole episode. On Walker2d
+the paper's signal does help in the short term: from recorded states, over 100 steps, it reaches 89\% of the
+data's return (no penalty: 57\%), but it falls soon after. HalfCheetah policies started from recorded medium
+states collect 70\% over 50 steps and 45\% over 100, then stop; from a reset they never get going.
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{horizon.pdf}
+  \caption{Return collected from a reset over the first $k$ steps, as \% of what the medium data collects
+  over its first $k$ steps (IQM over five seeds; shading: 95\% bootstrap intervals). The dotted line marks
+  the 50-step imagined rollouts used in training.}
+  \label{fig:horizon}
+\end{figure*}
+
+\subsection{What the data must contain (H4)}
+\Cref{tab:data} varies the data. On Hopper, falls from medium-like states matter most: with medium data
+alone the distance penalty reaches 50\%, with noisy-medium added 123\% (though more variable across seeds:
+86\% on the seeds not used for selection), with replay added 66\%, and with everything 125\%. With medium data
+alone, policies leave the data: only 5--11\% of their states are inside it on Walker2d, HalfCheetah and Ant
+with the paper's signal. Adding replay brings them inside (83--100\%) but does not make them succeed. On
+HalfCheetah, policies trained without any replay data are still closest to replay states, so the replay data
+is not what pulls them into poor behavior. H4 holds on Hopper: given falls near good states, a penalty that
+measures closeness to the data keeps the policy where the model is right. It does not explain the other
+three tasks, where model-based policies end up in poor behavior whatever the data and penalty.
+
+\begin{table}[t]
+  \centering
+  \caption{Real return (\% of medium data, IQM over five seeds) by training data, with the share of the
+  policy's real states inside the data in parentheses. ``Paper'': paper's signal, tuned $\lambda$;
+  ``Dist.'': distance to the data.}
+  \label{tab:data}
+  \footnotesize
+  \setlength{\tabcolsep}{2.5pt}
+  \begin{tabular}{llcccc}
+    \toprule
+    Data & & Hopper & Walker2d & HalfCh. & Ant \\
+    \midrule
+    \multirow{2}{*}{Medium}          & Paper & 35 (56) & 5 (11) & $-$2.5 (5) & 0 (7) \\
+                                     & Dist. & 50 (85) & 9 (45) & $-$0.7 (16) & 0 (6) \\
+    \multirow{2}{*}{+ noisy}         & Paper & 66 (58) & 5 (17) & $-$3.0 (73) & 0 (38) \\
+                                     & Dist. & 123 (91) & 9 (39) & $-$0.7 (97) & 0 (9) \\
+    \multirow{2}{*}{+ replay}        & Paper & 36 (45) & 6 (83) & $-$1.6 (87) & 0 (100) \\
+                                     & Dist. & 66 (98) & 5 (70) & $-$1.3 (91) & 0 (100) \\
+    \multirow{2}{*}{All}             & Paper & 36 (44) & 5 (87) & $-$0.5 (93) & 0 (100) \\
+                                     & Dist. & 125 (98) & 0 (85) & $-$1.1 (98) & 0 (100) \\
+    \midrule
+    \multicolumn{2}{l}{BC, medium only} & 119 & 104 & 107 & 107 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+% =============================================================================
+\section{Discussion}
+\label{sec:discussion}
+
+\paragraph{Why the uncertainty is too small}
+MOPO's guarantee needs a penalty that upper-bounds the model's error~\cite{yu2020mopo}; the paper's
+uncertainty is 2--20$\times$ below it. Most of the gap comes from the rollout, not the ensemble: when every
+head restarts each step from the ensemble mean, their disagreement measures one step of divergence, while
+the error compounds over all steps. Letting the heads drift apart restores an honest size. This matches
+the overconfidence Singh found on ANYmal~\cite{singh2026ranking,singh2026audit}, now on four more tasks.
+
+\paragraph{Why honest uncertainty is not enough}
+A good penalty must be large exactly where the policy can gain by exploiting the model. The heads' spread
+ranks errors across predictions, but it barely separates risky from safe actions at the same state (0.25--0.51),
+which is what the policy's optimizer actually compares. And many errors are shared by all heads: the model
+predicts few of the falls that end real episodes, so no measure of disagreement can flag them. Distance to
+the data measures something different, whether the policy is in familiar territory, and is the one signal
+that helped. On Hopper it is worse than the paper's signal at ranking over-prediction yet gives a far better
+policy, so ranking quality is a poor guide to a useful penalty. Like Wang~\cite{wang2026worldfeedback}, we
+find that dynamics uncertainty is a weak proxy for the risk the policy actually faces.
+
+\paragraph{Why the paper's results are better}
+Our tasks differ from \rwmu{}'s in ways that favor the paper. ANYmal and G1 take joint position targets
+tracked by a low-level controller, so they are stable at rest, while Hopper and Walker2d take torques and
+fall without constant correction, so small model errors become falls. The paper's reward tracks a commanded
+velocity with penalties on tilting and jerky motion, which leaves little to gain from exploiting the model.
+Its data comes from velocity-tracking policies under heavy randomization, with random commands given to the
+policy, and its baselines are model-based methods without the penalty, never behavior cloning. Against no
+penalty, we too see gains on Hopper (36\% vs.\ 24\% with the paper's signal, 125\% with distance to the data);
+against BC, which our study adds, model-based policies win nowhere.
+
+\paragraph{Why the other tasks fail}
+On Walker2d, HalfCheetah and Ant, BC on medium data succeeds, but every model-based policy settles into poor
+behavior, whatever the penalty and data. The short-term results point to a horizon problem: policies trained
+on 50-step imagined rollouts from recorded states are competitive over those 50 steps (Walker2d, 89\%;
+HalfCheetah, 70\%) but cannot carry the behavior through a full episode, even with rollouts of up to 300
+steps. Where the model is accurate enough over long horizons, as on Hopper, a data-based penalty closes the
+gap; where it is not, no penalty we tried does.
+
+% =============================================================================
+\section{Conclusion, Limitations and Future Work}
+\label{sec:conclusion}
+
+\paragraph{Conclusion}
+We tested \rwmu{}'s claim that ensemble uncertainty, used as a reward penalty, makes offline MBRL work.
+The uncertainty ranks errors but is 2--20$\times$ too small, mainly because of how rollouts feed the
+ensemble mean back into the model. Making it honest did not improve policies. What worked, on one of four
+tasks, was a different signal, distance to the data, together with data containing falls from good states;
+there it matched the best behavior-cloning policy and beat the paper's penalty five-fold. What surprised us
+most is how weakly the quality of the uncertainty predicted the quality of the policy, and how strong a
+baseline behavior cloning was: it was the best method on three of four tasks.
+
+\paragraph{Limitations}
+We study MuJoCo tasks, not real robots, with torque control rather than the paper's position targets, and
+with fewer data than the paper's 6M transitions. Our world model follows the paper's architecture but not
+every hyperparameter, and our imagined rollouts are 50 steps instead of 100 (100--300 did not help). $\lambda$
+was selected on two of five seeds, which may favor the selected setting; the seeds not used for selection
+agree on our main result but not for medium + noisy data on Hopper. We excluded Ant with contact forces,
+on which our model failed.
+
+\paragraph{Future work}
+The most direct test of our explanation for the paper's success is to repeat the study with position-
+controlled robots, for example a MuJoCo ANYmal. Penalties that measure closeness to the data could be
+combined with uncertainty-based rollout truncation~\cite{zymla2026truncation,frauenknecht2024macura} or with
+horizon-calibrated models~\cite{wan2026hauwm}. Finally, comparing offline MBRL methods against behavior
+cloning on the same data should be standard: here it changed the conclusion.
+
+\bibliographystyle{IEEEtran}
+\bibliography{refs}
+
+\end{document}
