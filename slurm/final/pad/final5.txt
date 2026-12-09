@@ -1,0 +1,150 @@
+walker2d_none_s2|walker2d_main_s2|--penalty none --seed 2 --reset-frac 0.25|
+walker2d_none_s3|walker2d_main_s3|--penalty none --seed 3 --reset-frac 0.25|
+walker2d_none_s4|walker2d_main_s4|--penalty none --seed 4 --reset-frac 0.25|
+walker2d_paper_s2|walker2d_main_s2|--penalty epi --lam 1 --raw --seed 2 --reset-frac 0.25|
+walker2d_paper_s3|walker2d_main_s3|--penalty epi --lam 1 --raw --seed 3 --reset-frac 0.25|
+walker2d_paper_s4|walker2d_main_s4|--penalty epi --lam 1 --raw --seed 4 --reset-frac 0.25|
+walker2d_epi_lam@LAM@_s2|walker2d_main_s2|--penalty epi --lam @LAM@ --seed 2 --reset-frac 0.25|walker2d|epi
+walker2d_epi_lam@LAM@_s3|walker2d_main_s3|--penalty epi --lam @LAM@ --seed 3 --reset-frac 0.25|walker2d|epi
+walker2d_epi_lam@LAM@_s4|walker2d_main_s4|--penalty epi --lam @LAM@ --seed 4 --reset-frac 0.25|walker2d|epi
+walker2d_pair_lam@LAM@_s2|walker2d_main_s2|--penalty pair --lam @LAM@ --seed 2 --reset-frac 0.25|walker2d|pair
+walker2d_pair_lam@LAM@_s3|walker2d_main_s3|--penalty pair --lam @LAM@ --seed 3 --reset-frac 0.25|walker2d|pair
+walker2d_pair_lam@LAM@_s4|walker2d_main_s4|--penalty pair --lam @LAM@ --seed 4 --reset-frac 0.25|walker2d|pair
+walker2d_ale_lam@LAM@_s2|walker2d_main_s2|--penalty ale --lam @LAM@ --seed 2 --reset-frac 0.25|walker2d|ale
+walker2d_ale_lam@LAM@_s3|walker2d_main_s3|--penalty ale --lam @LAM@ --seed 3 --reset-frac 0.25|walker2d|ale
+walker2d_ale_lam@LAM@_s4|walker2d_main_s4|--penalty ale --lam @LAM@ --seed 4 --reset-frac 0.25|walker2d|ale
+walker2d_knn_lam@LAM@_s2|walker2d_main_s2|--penalty knn --lam @LAM@ --seed 2 --reset-frac 0.25|walker2d|knn
+walker2d_knn_lam@LAM@_s3|walker2d_main_s3|--penalty knn --lam @LAM@ --seed 3 --reset-frac 0.25|walker2d|knn
+walker2d_knn_lam@LAM@_s4|walker2d_main_s4|--penalty knn --lam @LAM@ --seed 4 --reset-frac 0.25|walker2d|knn
+walker2d_seq8_lam@LAM@_s2|walker2d_main_s2|--penalty knn_seq --seq-k 8 --lam @LAM@ --seed 2 --reset-frac 0.25|walker2d|seq8
+walker2d_seq8_lam@LAM@_s3|walker2d_main_s3|--penalty knn_seq --seq-k 8 --lam @LAM@ --seed 3 --reset-frac 0.25|walker2d|seq8
+walker2d_seq8_lam@LAM@_s4|walker2d_main_s4|--penalty knn_seq --seq-k 8 --lam @LAM@ --seed 4 --reset-frac 0.25|walker2d|seq8
+walker2d_rew_lam@LAM@_s2|walker2d_main_s2|--penalty rew --lam @LAM@ --seed 2 --reset-frac 0.25|walker2d|rew
+walker2d_rew_lam@LAM@_s3|walker2d_main_s3|--penalty rew --lam @LAM@ --seed 3 --reset-frac 0.25|walker2d|rew
+walker2d_rew_lam@LAM@_s4|walker2d_main_s4|--penalty rew --lam @LAM@ --seed 4 --reset-frac 0.25|walker2d|rew
+walker2d_act_lam@LAM@_s2|walker2d_main_s2|--penalty none --bc-coef @LAM@ --seed 2 --reset-frac 0.25|walker2d|act
+walker2d_act_lam@LAM@_s3|walker2d_main_s3|--penalty none --bc-coef @LAM@ --seed 3 --reset-frac 0.25|walker2d|act
+walker2d_act_lam@LAM@_s4|walker2d_main_s4|--penalty none --bc-coef @LAM@ --seed 4 --reset-frac 0.25|walker2d|act
+walker2d_epih100_lam@LAM@_s2|walker2d_main_s2|--penalty epi --lam @LAM@ --horizon 100 --seed 2 --reset-frac 0.25|walker2d|epih100
+walker2d_epih100_lam@LAM@_s3|walker2d_main_s3|--penalty epi --lam @LAM@ --horizon 100 --seed 3 --reset-frac 0.25|walker2d|epih100
+walker2d_epih100_lam@LAM@_s4|walker2d_main_s4|--penalty epi --lam @LAM@ --horizon 100 --seed 4 --reset-frac 0.25|walker2d|epih100
+walker2d_nonesync10_s2|walker2d_main_s2|--penalty none --rollout sync10 --seed 2 --reset-frac 0.25|
+walker2d_nonesync10_s3|walker2d_main_s3|--penalty none --rollout sync10 --seed 3 --reset-frac 0.25|
+walker2d_nonesync10_s4|walker2d_main_s4|--penalty none --rollout sync10 --seed 4 --reset-frac 0.25|
+walker2d_nonemember_s2|walker2d_main_s2|--penalty none --rollout member --seed 2 --reset-frac 0.25|
+walker2d_nonemember_s3|walker2d_main_s3|--penalty none --rollout member --seed 3 --reset-frac 0.25|
+walker2d_nonemember_s4|walker2d_main_s4|--penalty none --rollout member --seed 4 --reset-frac 0.25|
+walker2d_chargefall_lam@LAM@_s2|walker2d_main_s2|--penalty epi --lam @LAM@ --fall-fix charge --seed 2 --reset-frac 0.25|walker2d|chargefall
+walker2d_chargefall_lam@LAM@_s3|walker2d_main_s3|--penalty epi --lam @LAM@ --fall-fix charge --seed 3 --reset-frac 0.25|walker2d|chargefall
+walker2d_chargefall_lam@LAM@_s4|walker2d_main_s4|--penalty epi --lam @LAM@ --fall-fix charge --seed 4 --reset-frac 0.25|walker2d|chargefall
+walker2d_notermfall_lam@LAM@_s2|walker2d_main_s2|--penalty epi --lam @LAM@ --fall-fix noterm --seed 2 --reset-frac 0.25|walker2d|notermfall
+walker2d_notermfall_lam@LAM@_s3|walker2d_main_s3|--penalty epi --lam @LAM@ --fall-fix noterm --seed 3 --reset-frac 0.25|walker2d|notermfall
+walker2d_notermfall_lam@LAM@_s4|walker2d_main_s4|--penalty epi --lam @LAM@ --fall-fix noterm --seed 4 --reset-frac 0.25|walker2d|notermfall
+walker2d_nonestate_s2|walker2d_main_s2|--penalty none --reward state --seed 2 --reset-frac 0.25|
+walker2d_nonestate_s3|walker2d_main_s3|--penalty none --reward state --seed 3 --reset-frac 0.25|
+walker2d_nonestate_s4|walker2d_main_s4|--penalty none --reward state --seed 4 --reset-frac 0.25|
+walker2d_epistate_lam@LAM@_s2|walker2d_main_s2|--penalty epi --lam @LAM@ --reward state --seed 2 --reset-frac 0.25|walker2d|epistate
+walker2d_epistate_lam@LAM@_s3|walker2d_main_s3|--penalty epi --lam @LAM@ --reward state --seed 3 --reset-frac 0.25|walker2d|epistate
+walker2d_epistate_lam@LAM@_s4|walker2d_main_s4|--penalty epi --lam @LAM@ --reward state --seed 4 --reset-frac 0.25|walker2d|epistate
+walker2d_modemean_lam@LAM@_s2|walker2d_main_s2|--penalty epi --lam @LAM@ --rollout mean --step-ref --seed 2 --reset-frac 0.25|walker2d|modemean
+walker2d_modemean_lam@LAM@_s3|walker2d_main_s3|--penalty epi --lam @LAM@ --rollout mean --step-ref --seed 3 --reset-frac 0.25|walker2d|modemean
+walker2d_modemean_lam@LAM@_s4|walker2d_main_s4|--penalty epi --lam @LAM@ --rollout mean --step-ref --seed 4 --reset-frac 0.25|walker2d|modemean
+walker2d_modesync5_lam@LAM@_s2|walker2d_main_s2|--penalty epi --lam @LAM@ --rollout sync5 --step-ref --seed 2 --reset-frac 0.25|walker2d|modesync5
+walker2d_modesync5_lam@LAM@_s3|walker2d_main_s3|--penalty epi --lam @LAM@ --rollout sync5 --step-ref --seed 3 --reset-frac 0.25|walker2d|modesync5
+walker2d_modesync5_lam@LAM@_s4|walker2d_main_s4|--penalty epi --lam @LAM@ --rollout sync5 --step-ref --seed 4 --reset-frac 0.25|walker2d|modesync5
+walker2d_modesync10_lam@LAM@_s2|walker2d_main_s2|--penalty epi --lam @LAM@ --rollout sync10 --step-ref --seed 2 --reset-frac 0.25|walker2d|modesync10
+walker2d_modesync10_lam@LAM@_s3|walker2d_main_s3|--penalty epi --lam @LAM@ --rollout sync10 --step-ref --seed 3 --reset-frac 0.25|walker2d|modesync10
+walker2d_modesync10_lam@LAM@_s4|walker2d_main_s4|--penalty epi --lam @LAM@ --rollout sync10 --step-ref --seed 4 --reset-frac 0.25|walker2d|modesync10
+walker2d_modesync25_lam@LAM@_s2|walker2d_main_s2|--penalty epi --lam @LAM@ --rollout sync25 --step-ref --seed 2 --reset-frac 0.25|walker2d|modesync25
+walker2d_modesync25_lam@LAM@_s3|walker2d_main_s3|--penalty epi --lam @LAM@ --rollout sync25 --step-ref --seed 3 --reset-frac 0.25|walker2d|modesync25
+walker2d_modesync25_lam@LAM@_s4|walker2d_main_s4|--penalty epi --lam @LAM@ --rollout sync25 --step-ref --seed 4 --reset-frac 0.25|walker2d|modesync25
+walker2d_modemember_lam@LAM@_s2|walker2d_main_s2|--penalty epi --lam @LAM@ --rollout member --step-ref --seed 2 --reset-frac 0.25|walker2d|modemember
+walker2d_modemember_lam@LAM@_s3|walker2d_main_s3|--penalty epi --lam @LAM@ --rollout member --step-ref --seed 3 --reset-frac 0.25|walker2d|modemember
+walker2d_modemember_lam@LAM@_s4|walker2d_main_s4|--penalty epi --lam @LAM@ --rollout member --step-ref --seed 4 --reset-frac 0.25|walker2d|modemember
+walker2d_noneh200_s2|walker2d_main_s2|--penalty none --horizon 200 --seed 2 --reset-frac 0.25|
+walker2d_noneh200_s3|walker2d_main_s3|--penalty none --horizon 200 --seed 3 --reset-frac 0.25|
+walker2d_noneh200_s4|walker2d_main_s4|--penalty none --horizon 200 --seed 4 --reset-frac 0.25|
+walker2d_epih200_lam@LAM@_s2|walker2d_main_s2|--penalty epi --lam @LAM@ --horizon 200 --seed 2 --reset-frac 0.25|walker2d|epih200
+walker2d_epih200_lam@LAM@_s3|walker2d_main_s3|--penalty epi --lam @LAM@ --horizon 200 --seed 3 --reset-frac 0.25|walker2d|epih200
+walker2d_epih200_lam@LAM@_s4|walker2d_main_s4|--penalty epi --lam @LAM@ --horizon 200 --seed 4 --reset-frac 0.25|walker2d|epih200
+walker2d_sync10h200_lam@LAM@_s2|walker2d_main_s2|--penalty epi --lam @LAM@ --horizon 200 --rollout sync10 --step-ref --seed 2 --reset-frac 0.25|walker2d|sync10h200
+walker2d_sync10h200_lam@LAM@_s3|walker2d_main_s3|--penalty epi --lam @LAM@ --horizon 200 --rollout sync10 --step-ref --seed 3 --reset-frac 0.25|walker2d|sync10h200
+walker2d_sync10h200_lam@LAM@_s4|walker2d_main_s4|--penalty epi --lam @LAM@ --horizon 200 --rollout sync10 --step-ref --seed 4 --reset-frac 0.25|walker2d|sync10h200
+walker2d_noneh300_s2|walker2d_main_s2|--penalty none --horizon 300 --seed 2 --reset-frac 0.25|
+walker2d_noneh300_s3|walker2d_main_s3|--penalty none --horizon 300 --seed 3 --reset-frac 0.25|
+walker2d_noneh300_s4|walker2d_main_s4|--penalty none --horizon 300 --seed 4 --reset-frac 0.25|
+walker2d_epih300_lam@LAM@_s2|walker2d_main_s2|--penalty epi --lam @LAM@ --horizon 300 --seed 2 --reset-frac 0.25|walker2d|epih300
+walker2d_epih300_lam@LAM@_s3|walker2d_main_s3|--penalty epi --lam @LAM@ --horizon 300 --seed 3 --reset-frac 0.25|walker2d|epih300
+walker2d_epih300_lam@LAM@_s4|walker2d_main_s4|--penalty epi --lam @LAM@ --horizon 300 --seed 4 --reset-frac 0.25|walker2d|epih300
+walker2d_sync10h300_lam@LAM@_s2|walker2d_main_s2|--penalty epi --lam @LAM@ --horizon 300 --rollout sync10 --step-ref --seed 2 --reset-frac 0.25|walker2d|sync10h300
+walker2d_sync10h300_lam@LAM@_s3|walker2d_main_s3|--penalty epi --lam @LAM@ --horizon 300 --rollout sync10 --step-ref --seed 3 --reset-frac 0.25|walker2d|sync10h300
+walker2d_sync10h300_lam@LAM@_s4|walker2d_main_s4|--penalty epi --lam @LAM@ --horizon 300 --rollout sync10 --step-ref --seed 4 --reset-frac 0.25|walker2d|sync10h300
+walker2d_nonetrack_s2|walker2d_main_s2|--penalty none --reward track --seed 2 --reset-frac 0.25|
+walker2d_nonetrack_s3|walker2d_main_s3|--penalty none --reward track --seed 3 --reset-frac 0.25|
+walker2d_nonetrack_s4|walker2d_main_s4|--penalty none --reward track --seed 4 --reset-frac 0.25|
+walker2d_epitrack_lam@LAM@_s2|walker2d_main_s2|--penalty epi --lam @LAM@ --reward track --seed 2 --reset-frac 0.25|walker2d|epitrack
+walker2d_epitrack_lam@LAM@_s3|walker2d_main_s3|--penalty epi --lam @LAM@ --reward track --seed 3 --reset-frac 0.25|walker2d|epitrack
+walker2d_epitrack_lam@LAM@_s4|walker2d_main_s4|--penalty epi --lam @LAM@ --reward track --seed 4 --reset-frac 0.25|walker2d|epitrack
+walker2d_wmindepnone_s2|walker2d_indep_s2|--penalty none --seed 2 --reset-frac 0.25|
+walker2d_wmindepnone_s3|walker2d_indep_s0|--penalty none --seed 3 --reset-frac 0.25|
+walker2d_wmindepnone_s4|walker2d_indep_s1|--penalty none --seed 4 --reset-frac 0.25|
+walker2d_wmindepepi_lam@LAM@_s2|walker2d_indep_s2|--penalty epi --lam @LAM@ --seed 2 --reset-frac 0.25|walker2d|wmindepepi
+walker2d_wmindepepi_lam@LAM@_s3|walker2d_indep_s0|--penalty epi --lam @LAM@ --seed 3 --reset-frac 0.25|walker2d|wmindepepi
+walker2d_wmindepepi_lam@LAM@_s4|walker2d_indep_s1|--penalty epi --lam @LAM@ --seed 4 --reset-frac 0.25|walker2d|wmindepepi
+walker2d_wmh2none_s2|walker2d_h2_s2|--penalty none --seed 2 --reset-frac 0.25|
+walker2d_wmh2none_s3|walker2d_h2_s0|--penalty none --seed 3 --reset-frac 0.25|
+walker2d_wmh2none_s4|walker2d_h2_s1|--penalty none --seed 4 --reset-frac 0.25|
+walker2d_wmh2epi_lam@LAM@_s2|walker2d_h2_s2|--penalty epi --lam @LAM@ --seed 2 --reset-frac 0.25|walker2d|wmh2epi
+walker2d_wmh2epi_lam@LAM@_s3|walker2d_h2_s0|--penalty epi --lam @LAM@ --seed 3 --reset-frac 0.25|walker2d|wmh2epi
+walker2d_wmh2epi_lam@LAM@_s4|walker2d_h2_s1|--penalty epi --lam @LAM@ --seed 4 --reset-frac 0.25|walker2d|wmh2epi
+walker2d_wmh10none_s2|walker2d_h10_s2|--penalty none --seed 2 --reset-frac 0.25|
+walker2d_wmh10none_s3|walker2d_h10_s0|--penalty none --seed 3 --reset-frac 0.25|
+walker2d_wmh10none_s4|walker2d_h10_s1|--penalty none --seed 4 --reset-frac 0.25|
+walker2d_wmh10epi_lam@LAM@_s2|walker2d_h10_s2|--penalty epi --lam @LAM@ --seed 2 --reset-frac 0.25|walker2d|wmh10epi
+walker2d_wmh10epi_lam@LAM@_s3|walker2d_h10_s0|--penalty epi --lam @LAM@ --seed 3 --reset-frac 0.25|walker2d|wmh10epi
+walker2d_wmh10epi_lam@LAM@_s4|walker2d_h10_s1|--penalty epi --lam @LAM@ --seed 4 --reset-frac 0.25|walker2d|wmh10epi
+walker2d_wmbootnone_s2|walker2d_boot_s2|--penalty none --seed 2 --reset-frac 0.25|
+walker2d_wmbootnone_s3|walker2d_boot_s0|--penalty none --seed 3 --reset-frac 0.25|
+walker2d_wmbootnone_s4|walker2d_boot_s1|--penalty none --seed 4 --reset-frac 0.25|
+walker2d_wmbootepi_lam@LAM@_s2|walker2d_boot_s2|--penalty epi --lam @LAM@ --seed 2 --reset-frac 0.25|walker2d|wmbootepi
+walker2d_wmbootepi_lam@LAM@_s3|walker2d_boot_s0|--penalty epi --lam @LAM@ --seed 3 --reset-frac 0.25|walker2d|wmbootepi
+walker2d_wmbootepi_lam@LAM@_s4|walker2d_boot_s1|--penalty epi --lam @LAM@ --seed 4 --reset-frac 0.25|walker2d|wmbootepi
+walker2d_wmfbmembernone_s2|walker2d_fbmember_s2|--penalty none --seed 2 --reset-frac 0.25|
+walker2d_wmfbmembernone_s3|walker2d_fbmember_s0|--penalty none --seed 3 --reset-frac 0.25|
+walker2d_wmfbmembernone_s4|walker2d_fbmember_s1|--penalty none --seed 4 --reset-frac 0.25|
+walker2d_wmfbmemberepi_lam@LAM@_s2|walker2d_fbmember_s2|--penalty epi --lam @LAM@ --seed 2 --reset-frac 0.25|walker2d|wmfbmemberepi
+walker2d_wmfbmemberepi_lam@LAM@_s3|walker2d_fbmember_s0|--penalty epi --lam @LAM@ --seed 3 --reset-frac 0.25|walker2d|wmfbmemberepi
+walker2d_wmfbmemberepi_lam@LAM@_s4|walker2d_fbmember_s1|--penalty epi --lam @LAM@ --seed 4 --reset-frac 0.25|walker2d|wmfbmemberepi
+walker2d_wmfbsync4none_s2|walker2d_fbsync4_s2|--penalty none --seed 2 --reset-frac 0.25|
+walker2d_wmfbsync4none_s3|walker2d_fbsync4_s0|--penalty none --seed 3 --reset-frac 0.25|
+walker2d_wmfbsync4none_s4|walker2d_fbsync4_s1|--penalty none --seed 4 --reset-frac 0.25|
+walker2d_wmfbsync4epi_lam@LAM@_s2|walker2d_fbsync4_s2|--penalty epi --lam @LAM@ --seed 2 --reset-frac 0.25|walker2d|wmfbsync4epi
+walker2d_wmfbsync4epi_lam@LAM@_s3|walker2d_fbsync4_s0|--penalty epi --lam @LAM@ --seed 3 --reset-frac 0.25|walker2d|wmfbsync4epi
+walker2d_wmfbsync4epi_lam@LAM@_s4|walker2d_fbsync4_s1|--penalty epi --lam @LAM@ --seed 4 --reset-frac 0.25|walker2d|wmfbsync4epi
+walker2d_datamediumnone_s2|walker2d_datamedium_s2|--penalty none --seed 2 --reset-frac 0.25|
+walker2d_datamediumnone_s3|walker2d_datamedium_s0|--penalty none --seed 3 --reset-frac 0.25|
+walker2d_datamediumnone_s4|walker2d_datamedium_s1|--penalty none --seed 4 --reset-frac 0.25|
+walker2d_datamediumepi_lam@LAM@_s2|walker2d_datamedium_s2|--penalty epi --lam @LAM@ --seed 2 --reset-frac 0.25|walker2d|datamediumepi
+walker2d_datamediumepi_lam@LAM@_s3|walker2d_datamedium_s0|--penalty epi --lam @LAM@ --seed 3 --reset-frac 0.25|walker2d|datamediumepi
+walker2d_datamediumepi_lam@LAM@_s4|walker2d_datamedium_s1|--penalty epi --lam @LAM@ --seed 4 --reset-frac 0.25|walker2d|datamediumepi
+walker2d_datamediumknn_lam@LAM@_s2|walker2d_datamedium_s2|--penalty knn --lam @LAM@ --seed 2 --reset-frac 0.25|walker2d|datamediumknn
+walker2d_datamediumknn_lam@LAM@_s3|walker2d_datamedium_s0|--penalty knn --lam @LAM@ --seed 3 --reset-frac 0.25|walker2d|datamediumknn
+walker2d_datamediumknn_lam@LAM@_s4|walker2d_datamedium_s1|--penalty knn --lam @LAM@ --seed 4 --reset-frac 0.25|walker2d|datamediumknn
+walker2d_datamedrepnone_s2|walker2d_datamedrep_s2|--penalty none --seed 2 --reset-frac 0.25|
+walker2d_datamedrepnone_s3|walker2d_datamedrep_s0|--penalty none --seed 3 --reset-frac 0.25|
+walker2d_datamedrepnone_s4|walker2d_datamedrep_s1|--penalty none --seed 4 --reset-frac 0.25|
+walker2d_datamedrepepi_lam@LAM@_s2|walker2d_datamedrep_s2|--penalty epi --lam @LAM@ --seed 2 --reset-frac 0.25|walker2d|datamedrepepi
+walker2d_datamedrepepi_lam@LAM@_s3|walker2d_datamedrep_s0|--penalty epi --lam @LAM@ --seed 3 --reset-frac 0.25|walker2d|datamedrepepi
+walker2d_datamedrepepi_lam@LAM@_s4|walker2d_datamedrep_s1|--penalty epi --lam @LAM@ --seed 4 --reset-frac 0.25|walker2d|datamedrepepi
+walker2d_datamedrepknn_lam@LAM@_s2|walker2d_datamedrep_s2|--penalty knn --lam @LAM@ --seed 2 --reset-frac 0.25|walker2d|datamedrepknn
+walker2d_datamedrepknn_lam@LAM@_s3|walker2d_datamedrep_s0|--penalty knn --lam @LAM@ --seed 3 --reset-frac 0.25|walker2d|datamedrepknn
+walker2d_datamedrepknn_lam@LAM@_s4|walker2d_datamedrep_s1|--penalty knn --lam @LAM@ --seed 4 --reset-frac 0.25|walker2d|datamedrepknn
+walker2d_datamednoisynone_s2|walker2d_datamednoisy_s2|--penalty none --seed 2 --reset-frac 0.25|
+walker2d_datamednoisynone_s3|walker2d_datamednoisy_s0|--penalty none --seed 3 --reset-frac 0.25|
+walker2d_datamednoisynone_s4|walker2d_datamednoisy_s1|--penalty none --seed 4 --reset-frac 0.25|
+walker2d_datamednoisyepi_lam@LAM@_s2|walker2d_datamednoisy_s2|--penalty epi --lam @LAM@ --seed 2 --reset-frac 0.25|walker2d|datamednoisyepi
+walker2d_datamednoisyepi_lam@LAM@_s3|walker2d_datamednoisy_s0|--penalty epi --lam @LAM@ --seed 3 --reset-frac 0.25|walker2d|datamednoisyepi
+walker2d_datamednoisyepi_lam@LAM@_s4|walker2d_datamednoisy_s1|--penalty epi --lam @LAM@ --seed 4 --reset-frac 0.25|walker2d|datamednoisyepi
+walker2d_datamednoisyknn_lam@LAM@_s2|walker2d_datamednoisy_s2|--penalty knn --lam @LAM@ --seed 2 --reset-frac 0.25|walker2d|datamednoisyknn
+walker2d_datamednoisyknn_lam@LAM@_s3|walker2d_datamednoisy_s0|--penalty knn --lam @LAM@ --seed 3 --reset-frac 0.25|walker2d|datamednoisyknn
+walker2d_datamednoisyknn_lam@LAM@_s4|walker2d_datamednoisy_s1|--penalty knn --lam @LAM@ --seed 4 --reset-frac 0.25|walker2d|datamednoisyknn

@@ -57,6 +57,7 @@ def main(argv=None):
     # the episode split uses a fixed seed so every run of the grid sees the same held-out episodes
     train_eps, test_eps = split_episodes(eps, a.test_frac, seed=12345)
     norm = Normalizer(train_eps)                    # statistics of the real data, before any padding
+    test_raw = test_eps                             # evaluation (split.pkl) always uses the unpadded episodes
     if a.pad_starts:
         train_eps, test_eps = pad_starts(train_eps, a.hist), pad_starts(test_eps, a.hist)
     W = WindowSet(train_eps, norm, a.hist, a.horizon)
@@ -114,7 +115,7 @@ def main(argv=None):
     with open(out / "norm.pkl", "wb") as f:
         pickle.dump(norm.state_dict(), f)
     with open(out / "split.pkl", "wb") as f:
-        pickle.dump(dict(test_eps=test_eps), f)
+        pickle.dump(dict(test_eps=test_raw), f)
     (out / "train_log.json").write_text(json.dumps(log))
 
 

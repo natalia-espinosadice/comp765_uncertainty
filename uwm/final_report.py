@@ -16,6 +16,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import re
 import subprocess
 import sys
@@ -26,7 +27,7 @@ import pandas as pd
 
 ENVS = ("hopper", "walker2d", "halfcheetah", "antnc", "ant")
 NAME = re.compile(r"^(hopper|walker2d|halfcheetah|antnc|ant)_(.+?)(?:_lam([0-9.]+))?_s(\d+)$")
-GRID = Path(__file__).resolve().parent.parent / "slurm" / "final" / "wm.txt"
+GRID = Path(os.environ.get("WM_GRID") or Path(__file__).resolve().parent.parent / "slurm" / "final" / "wm.txt")
 SWEEP_SEEDS = (0, 1)
 N_BOOT = 2000
 

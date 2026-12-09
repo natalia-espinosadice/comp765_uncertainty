@@ -1,0 +1,32 @@
+walker2d_main_s0|final:SCRATCH/final_data/walker2d.npz|--trunk shared --bootstrap none --members 5 --seed 0 --pad-starts|mean,sync5,sync10,sync25,member
+walker2d_main_s1|final:SCRATCH/final_data/walker2d.npz|--trunk shared --bootstrap none --members 5 --seed 1 --pad-starts|mean,sync5,sync10,sync25,member
+walker2d_main_s2|final:SCRATCH/final_data/walker2d.npz|--trunk shared --bootstrap none --members 5 --seed 2 --pad-starts|mean,sync5,sync10,sync25,member
+walker2d_main_s3|final:SCRATCH/final_data/walker2d.npz|--trunk shared --bootstrap none --members 5 --seed 3 --pad-starts|mean,sync5,sync10,sync25,member
+walker2d_main_s4|final:SCRATCH/final_data/walker2d.npz|--trunk shared --bootstrap none --members 5 --seed 4 --pad-starts|mean,sync5,sync10,sync25,member
+walker2d_indep_s0|final:SCRATCH/final_data/walker2d.npz|--trunk independent --bootstrap none --members 5 --seed 0 --pad-starts|mean
+walker2d_indep_s1|final:SCRATCH/final_data/walker2d.npz|--trunk independent --bootstrap none --members 5 --seed 1 --pad-starts|mean
+walker2d_indep_s2|final:SCRATCH/final_data/walker2d.npz|--trunk independent --bootstrap none --members 5 --seed 2 --pad-starts|mean
+walker2d_h2_s0|final:SCRATCH/final_data/walker2d.npz|--trunk shared --bootstrap none --members 2 --seed 0 --pad-starts|mean
+walker2d_h2_s1|final:SCRATCH/final_data/walker2d.npz|--trunk shared --bootstrap none --members 2 --seed 1 --pad-starts|mean
+walker2d_h2_s2|final:SCRATCH/final_data/walker2d.npz|--trunk shared --bootstrap none --members 2 --seed 2 --pad-starts|mean
+walker2d_h10_s0|final:SCRATCH/final_data/walker2d.npz|--trunk shared --bootstrap none --members 10 --seed 0 --pad-starts|mean
+walker2d_h10_s1|final:SCRATCH/final_data/walker2d.npz|--trunk shared --bootstrap none --members 10 --seed 1 --pad-starts|mean
+walker2d_h10_s2|final:SCRATCH/final_data/walker2d.npz|--trunk shared --bootstrap none --members 10 --seed 2 --pad-starts|mean
+walker2d_boot_s0|final:SCRATCH/final_data/walker2d.npz|--trunk shared --bootstrap poisson --members 5 --seed 0 --pad-starts|mean
+walker2d_boot_s1|final:SCRATCH/final_data/walker2d.npz|--trunk shared --bootstrap poisson --members 5 --seed 1 --pad-starts|mean
+walker2d_boot_s2|final:SCRATCH/final_data/walker2d.npz|--trunk shared --bootstrap poisson --members 5 --seed 2 --pad-starts|mean
+walker2d_fbmember_s0|final:SCRATCH/final_data/walker2d.npz|--trunk shared --bootstrap none --members 5 --feedback member --seed 0 --pad-starts|mean,member
+walker2d_fbmember_s1|final:SCRATCH/final_data/walker2d.npz|--trunk shared --bootstrap none --members 5 --feedback member --seed 1 --pad-starts|mean,member
+walker2d_fbmember_s2|final:SCRATCH/final_data/walker2d.npz|--trunk shared --bootstrap none --members 5 --feedback member --seed 2 --pad-starts|mean,member
+walker2d_fbsync4_s0|final:SCRATCH/final_data/walker2d.npz|--trunk shared --bootstrap none --members 5 --feedback sync4 --seed 0 --pad-starts|mean,sync4
+walker2d_fbsync4_s1|final:SCRATCH/final_data/walker2d.npz|--trunk shared --bootstrap none --members 5 --feedback sync4 --seed 1 --pad-starts|mean,sync4
+walker2d_fbsync4_s2|final:SCRATCH/final_data/walker2d.npz|--trunk shared --bootstrap none --members 5 --feedback sync4 --seed 2 --pad-starts|mean,sync4
+walker2d_datamedium_s0|final:SCRATCH/final_data/walker2d.npz@medium|--trunk shared --bootstrap none --members 5 --seed 0 --pad-starts|mean
+walker2d_datamedium_s1|final:SCRATCH/final_data/walker2d.npz@medium|--trunk shared --bootstrap none --members 5 --seed 1 --pad-starts|mean
+walker2d_datamedium_s2|final:SCRATCH/final_data/walker2d.npz@medium|--trunk shared --bootstrap none --members 5 --seed 2 --pad-starts|mean
+walker2d_datamedrep_s0|final:SCRATCH/final_data/walker2d.npz@medium,replay|--trunk shared --bootstrap none --members 5 --seed 0 --pad-starts|mean
+walker2d_datamedrep_s1|final:SCRATCH/final_data/walker2d.npz@medium,replay|--trunk shared --bootstrap none --members 5 --seed 1 --pad-starts|mean
+walker2d_datamedrep_s2|final:SCRATCH/final_data/walker2d.npz@medium,replay|--trunk shared --bootstrap none --members 5 --seed 2 --pad-starts|mean
+walker2d_datamednoisy_s0|final:SCRATCH/final_data/walker2d.npz@medium,noisy|--trunk shared --bootstrap none --members 5 --seed 0 --pad-starts|mean
+walker2d_datamednoisy_s1|final:SCRATCH/final_data/walker2d.npz@medium,noisy|--trunk shared --bootstrap none --members 5 --seed 1 --pad-starts|mean
+walker2d_datamednoisy_s2|final:SCRATCH/final_data/walker2d.npz@medium,noisy|--trunk shared --bootstrap none --members 5 --seed 2 --pad-starts|mean
