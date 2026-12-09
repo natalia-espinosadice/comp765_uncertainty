@@ -1,0 +1,54 @@
+[
+ {
+  "env": "hopper",
+  "source": "medium",
+  "episodes": 1327,
+  "steps": 999404,
+  "mean_return": 2817.7890625,
+  "pct_of_medium": 100.0,
+  "fall_pct": 48.30444611906557,
+  "mean_fall_step": 488.9297971918877,
+  "prefall_transitions": 32050,
+  "prefall_trainable": 32050,
+  "prefall_dist_vs_medium": 1.546936776262811
+ },
+ {
+  "env": "hopper",
+  "source": "replay",
+  "episodes": 6057,
+  "steps": 1012291,
+  "mean_return": 505.9658203125,
+  "pct_of_medium": 17.956128336433984,
+  "fall_pct": 98.59666501568434,
+  "mean_fall_step": 155.27310783657066,
+  "prefall_transitions": 250733,
+  "prefall_trainable": 207693,
+  "prefall_dist_vs_medium": 8.389208573738141
+ },
+ {
+  "env": "hopper",
+  "source": "noisy",
+  "episodes": 878,
+  "steps": 528204,
+  "mean_return": 2183.25732421875,
+  "pct_of_medium": 77.4812193458413,
+  "fall_pct": 66.05922551252847,
+  "mean_fall_step": 349.9758620689655,
+  "prefall_transitions": 28950,
+  "prefall_trainable": 28217,
+  "prefall_dist_vs_medium": 1.6938783820270578
+ },
+ {
+  "env": "hopper",
+  "source": "all",
+  "episodes": 8262,
+  "steps": 2539899,
+  "mean_return": 1055.5240478515625,
+  "pct_of_medium": 37.45929962958547,
+  "fall_pct": 87.06124425078673,
+  "mean_fall_step": 200.7063812039483,
+  "prefall_transitions": 311733,
+  "prefall_trainable": 267960,
+  "prefall_dist_vs_medium": 7.138104920208469
+ }
+]

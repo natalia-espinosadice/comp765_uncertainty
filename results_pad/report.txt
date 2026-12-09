@@ -1,0 +1,410 @@
+=== Real score (% of medium data return) at the best lambda, 5 seeds ===
+     env           method  lam  n_seeds    iqm  ci_lo  ci_hi  mean_unseen_seeds   mean  std    min    max  p_beats_bc  p_beats_bc_medium  p_beats_none  exploitation_gap
+walker2d         bcmedium             5 104.27 103.93 105.62             104.59 104.59 0.87 103.83 106.29        1.00                0.5          1.00             -1.19
+walker2d       modesync25    1        5   8.61   1.72  12.24               5.61   7.63 4.63  -0.40  12.71        0.60                0.0          0.80              2.97
+walker2d       notermfall   30        5   8.13   5.24   8.65               6.64   7.44 1.71   4.13   8.68        0.80                0.0          1.00              2.34
+walker2d       sync10h300    1        5   8.08   7.18   8.30               7.74   7.88 0.54   6.84   8.32        0.92                0.0          1.00              4.58
+walker2d    datamedrepknn  0.1        5   8.01   4.24  12.62               7.76   8.24 3.59   3.32  13.88        0.60                0.0          1.00              3.33
+walker2d          epih300    3        5   7.60   2.88  10.74               6.90   7.14 3.57   0.93  12.00        0.72                0.0          0.96              4.39
+walker2d    datamedrepepi    1        5   7.33   3.25   8.72               5.86   6.50 2.55   1.78   8.73        0.56                0.0          0.96              1.74
+walker2d         wmh10epi    3        5   7.16   1.86   9.68               4.67   6.36 3.51   0.05  10.28        0.60                0.0          0.92              2.48
+walker2d        modesync5    3        5   7.09   6.14   7.89               6.62   7.08 0.77   6.06   8.09        0.60                0.0          1.00              2.23
+walker2d       sync10h200    1        5   6.93   2.87   7.55               4.92   5.92 2.51   0.94   7.85        0.60                0.0          0.96              4.80
+walker2d       modemember    1        5   6.82   1.94  11.41               7.53   6.94 4.18   1.28  12.93        0.60                0.0          0.96              2.65
+walker2d               bc             5   6.79   6.64   7.09               6.83   6.83 0.21   6.63   7.13        0.50                0.0          1.00              1.71
+walker2d         epistate    3        5   6.40   2.70   7.41               4.69   5.59 2.37   0.99   7.78        0.28                0.0          0.96              2.86
+walker2d          wmh2epi    1        5   6.39   5.15   8.07               7.01   6.55 1.28   4.90   8.69        0.40                0.0          1.00              2.90
+walker2d          epih200    3        5   6.29   3.30   8.26               5.32   5.91 2.20   2.30   8.36        0.40                0.0          1.00              3.68
+walker2d       modesync10    3        5   6.29   5.10   7.82               6.29   6.40 1.27   4.98   8.15        0.40                0.0          1.00              2.51
+walker2d              epi    3        5   6.16   2.30  16.78               9.12   8.06 6.95   0.70  21.13        0.40                0.0          0.92              2.32
+walker2d        wmbootepi    3        5   6.15   2.01   6.95               4.46   5.16 2.62   0.00   7.35        0.20                0.0          0.92              2.87
+walker2d     wmfbsync4epi  0.3        5   5.10   0.48  14.94               3.90   6.46 6.48  -0.52  17.54        0.40                0.0          0.80              3.40
+walker2d    wmfbmemberepi  100        5   4.96   4.88   5.46               5.17   5.08 0.31   4.86   5.69        0.00                0.0          1.00              2.20
+walker2d       chargefall   30        5   4.89   1.35   8.11               3.82   4.85 2.96   0.27   9.30        0.20                0.0          0.92              2.98
+walker2d              rew    1        5   4.83   1.82   6.89               5.44   4.36 2.62  -0.05   7.39        0.20                0.0          0.92              3.30
+walker2d       wmindepepi  0.1        5   4.76   3.69  10.17               6.43   5.97 3.18   3.67  11.90        0.32                0.0          1.00              2.69
+walker2d              act    3        5   4.31   0.01   6.72               2.10   3.97 3.23  -0.03   6.97        0.12                0.0          0.84              2.89
+walker2d    datamediumknn    1        5   4.28   0.32   8.50               2.45   4.47 3.54  -0.07   9.58        0.20                0.0          0.88              3.51
+walker2d         modemean  100        5   3.98   0.11   6.52               1.92   3.73 2.96   0.06   6.65        0.04                0.0          0.84              3.01
+walker2d  datamednoisyknn    1        5   3.15   0.59   8.33               5.62   3.76 3.58   0.54   8.80        0.40                0.0          0.80              4.04
+walker2d              knn 0.03        5   2.21  -0.15   8.37               4.94   3.33 3.87  -0.17  10.19        0.20                0.0          0.80              4.83
+walker2d  datamednoisyepi    3        5   2.10  -0.24   6.01               2.10   2.48 2.98  -0.29   6.40        0.00                0.0          0.68              5.27
+walker2d             pair  100        5   1.67  -0.09   5.83               1.66   2.21 2.83  -0.10   6.16        0.00                0.0          0.76              3.90
+walker2d          epih100   10        5   1.66   0.06   5.32               0.13   2.14 2.48   0.03   5.68        0.00                0.0          0.76              3.48
+walker2d             seq8  0.3        5   1.65  -0.30   5.52               3.44   2.13 2.61  -0.39   6.12        0.00                0.0          0.64              4.42
+walker2d    wmfbsync4none             5   1.58  -0.28   5.16               1.97   1.97 2.50  -0.42   5.50        0.00                0.0          0.64              4.41
+walker2d        nonestate             5   1.26   0.14   3.43               1.48   1.48 1.57   0.11   3.49        0.00                0.0          0.76              5.08
+walker2d    datamediumepi  0.3        5   1.11  -0.18  10.68               5.23   3.59 5.69  -0.18  14.81        0.20                0.0          0.72              5.35
+walker2d         wmh2none             5   1.00  -0.16  12.52               4.07   4.07 6.80  -0.19  17.53        0.20                0.0          0.72              4.70
+walker2d            paper             5   0.89   0.17  11.45               3.81   3.81 6.38  -0.17  16.53        0.20                0.0          0.72              4.57
+walker2d   datamedrepnone             5   0.70   0.07   3.14               1.26   1.26 1.57  -0.14   4.33        0.00                0.0          0.72              4.08
+walker2d              ale  0.3        5   0.18  -0.35   2.36              -0.20   0.65 1.33  -0.50   3.21        0.00                0.0          0.56              4.58
+walker2d             none             5   0.15  -0.27   1.55               0.41   0.41 0.85  -0.29   1.90        0.00                0.0          0.50              4.79
+walker2d         epitrack    3        5   0.10   0.01   0.46               0.23   0.20 0.26   0.00   0.68        0.00                0.0          0.60              0.50
+walker2d   wmfbmembernone             5   0.01  -0.11   0.44               0.10   0.10 0.26  -0.11   0.57        0.00                0.0          0.60              5.31
+walker2d        nonetrack             5   0.00   0.00   0.00               0.00   0.00 0.00   0.00   0.01        0.00                0.0          0.60              0.67
+walker2d       nonesync10             5  -0.12  -0.41   3.49               0.88   0.88 2.21  -0.53   5.28        0.00                0.0          0.52              5.15
+walker2d         noneh200             5  -0.13  -0.45   3.48               0.85   0.85 2.21  -0.58   5.25        0.00                0.0          0.52              7.16
+walker2d       wmbootnone             5  -0.14  -0.18   1.02               0.20   0.20 0.69  -0.18   1.58        0.00                0.0          0.52              5.34
+walker2d         noneh300             5  -0.17  -0.39   0.27              -0.11  -0.11 0.29  -0.42   0.41        0.00                0.0          0.32              8.35
+walker2d        wmh10none             5  -0.19  -0.31   3.85               0.99   0.99 2.42  -0.31   5.82        0.00                0.0          0.40              5.18
+walker2d   datamediumnone             5  -0.20  -0.35   4.75               1.24   1.24 2.97  -0.38   7.17        0.20                0.0          0.40              6.20
+walker2d      wmindepnone             5  -0.31  -0.46   0.10              -0.24  -0.24 0.27  -0.54   0.24        0.00                0.0          0.20              5.60
+walker2d       nonemember             5  -0.41  -0.95   1.81               0.08   0.08 1.38  -1.10   2.76        0.00                0.0          0.32              4.91
+walker2d datamednoisynone             5  -0.42  -0.50  -0.19              -0.38  -0.38 0.14  -0.51  -0.13        0.00                0.0          0.12              6.79
+
+=== Figure-1 metrics at the best lambda (IQM over 5 seeds): (1) uncertainty vs data, (2) predicted / real reward %, (3) real score ===
+     env           method  real_pct  paired_u_rel  pred_vs_real_pct  paired_real_fall  paired_model_fall
+walker2d              act      4.31          4.35            123.95              0.46               0.00
+walker2d              ale      0.18          1.04            132.49              0.34               0.00
+walker2d               bc      6.79          0.42             96.30              0.00               0.03
+walker2d         bcmedium    104.27          0.95             99.50              0.00               0.00
+walker2d       chargefall      4.89          0.29            100.68              0.05               0.03
+walker2d    datamediumepi      1.11          0.77            108.24              0.24               0.00
+walker2d    datamediumknn      4.28          0.83            100.47              0.14               0.00
+walker2d   datamediumnone     -0.20          4.63            130.29              0.52               0.00
+walker2d  datamednoisyepi      2.10          0.31            110.50              0.18               0.00
+walker2d  datamednoisyknn      3.15          0.72            104.89              0.08               0.00
+walker2d datamednoisynone     -0.42          1.65            125.12              0.52               0.00
+walker2d    datamedrepepi      7.33          0.41            108.76              0.11               0.00
+walker2d    datamedrepknn      8.01          2.76            154.29              0.25               0.00
+walker2d   datamedrepnone      0.70          3.59            173.10              0.42               0.00
+walker2d              epi      6.16          0.23            102.33              0.11               0.01
+walker2d          epih100      1.66          0.50            109.13              0.43               0.20
+walker2d          epih200      6.29          0.22            102.43              0.10               0.02
+walker2d          epih300      7.60          0.23            102.56              0.07               0.03
+walker2d         epistate      6.40          0.21            103.52              0.09               0.03
+walker2d         epitrack      0.10          0.29            107.78              0.15               0.03
+walker2d              knn      2.21          3.50            182.23              0.48               0.00
+walker2d         modemean      3.98          0.45            108.21              0.36               0.19
+walker2d       modemember      6.82          0.43            103.73              0.04               0.00
+walker2d       modesync10      6.29          0.29            100.93              0.04               0.03
+walker2d       modesync25      8.61          0.48            105.43              0.01               0.00
+walker2d        modesync5      7.09          0.29            102.16              0.06               0.00
+walker2d             none      0.15          4.39            180.27              0.47               0.00
+walker2d         noneh200     -0.13          4.92            199.53              0.61               0.00
+walker2d         noneh300     -0.17          4.70            195.48              0.48               0.00
+walker2d       nonemember     -0.41          5.99            143.29              0.18               0.00
+walker2d        nonestate      1.26          5.13            203.60              0.54               0.00
+walker2d       nonesync10     -0.12          6.50            177.41              0.49               0.00
+walker2d        nonetrack      0.00          4.16            172.54              0.45               0.01
+walker2d       notermfall      8.13          0.26            100.94              0.06               0.00
+walker2d             pair      1.67          0.43            108.08              0.70               0.59
+walker2d            paper      0.89          2.16            152.95              0.38               0.00
+walker2d              rew      4.83          1.31            108.50              0.15               0.00
+walker2d             seq8      1.65          2.40            135.60              0.24               0.00
+walker2d       sync10h200      6.93          0.52            106.56              0.16               0.00
+walker2d       sync10h300      8.08          0.41            102.65              0.07               0.02
+walker2d        wmbootepi      6.15          0.26            101.93              0.05               0.05
+walker2d       wmbootnone     -0.14          5.24            172.92              0.28               0.00
+walker2d    wmfbmemberepi      4.96          0.42            115.48              0.39               0.24
+walker2d   wmfbmembernone      0.01         13.27            172.23              0.74               0.00
+walker2d     wmfbsync4epi      5.10          0.50            107.20              0.11               0.00
+walker2d    wmfbsync4none      1.58          9.44            162.85              0.42               0.00
+walker2d         wmh10epi      7.16          0.26            103.91              0.03               0.00
+walker2d        wmh10none     -0.19          2.81            175.41              0.48               0.00
+walker2d          wmh2epi      6.39          0.35            115.23              0.09               0.00
+walker2d         wmh2none      1.00          4.35            157.21              0.44               0.00
+walker2d       wmindepepi      4.76          1.92            123.38              0.16               0.00
+walker2d      wmindepnone     -0.31          3.93            159.10              0.51               0.00
+
+=== World-model uncertainty on held-out data (coverage: honest = 0.68) ===
+     env      variant   mode  test_set  cov1_epi  cov1  spearman_within_mean  rmse@10  rmse@100
+walker2d         boot   mean        id     0.159 0.637                 0.803    0.216     1.129
+walker2d         boot   mean id_medium     0.265 0.768                 0.654    0.145       NaN
+walker2d         boot   mean  id_noisy     0.301 0.818                 0.781    0.208       NaN
+walker2d         boot   mean id_replay     0.133 0.757                 0.569    0.426       NaN
+walker2d   datamedium   mean        id     0.147 0.567                 0.639    0.196     0.955
+walker2d datamednoisy   mean        id     0.162 0.598                 0.691    0.205     0.867
+walker2d datamednoisy   mean id_medium     0.252 0.755                 0.649    0.196       NaN
+walker2d datamednoisy   mean  id_noisy     0.293 0.805                 0.782    0.267       NaN
+walker2d   datamedrep   mean        id     0.140 0.616                 0.750    0.214     1.244
+walker2d   datamedrep   mean id_medium     0.266 0.769                 0.652    0.138       NaN
+walker2d   datamedrep   mean id_replay     0.127 0.756                 0.574    0.387       NaN
+walker2d     fbmember   mean        id     0.089 0.620                 0.810    0.221     1.014
+walker2d     fbmember   mean id_medium     0.151 0.772                 0.627    0.147       NaN
+walker2d     fbmember   mean  id_noisy     0.169 0.815                 0.770    0.212       NaN
+walker2d     fbmember   mean id_replay     0.066 0.749                 0.547    0.440       NaN
+walker2d     fbmember member        id     0.374 0.726                 0.658    0.221     0.971
+walker2d     fbmember member id_medium     0.332 0.798                 0.632    0.147       NaN
+walker2d     fbmember member  id_noisy     0.360 0.837                 0.764    0.212       NaN
+walker2d     fbmember member id_replay     0.160 0.757                 0.656    0.439       NaN
+walker2d      fbsync4   mean        id     0.110 0.633                 0.830    0.217     1.186
+walker2d      fbsync4   mean id_medium     0.180 0.768                 0.658    0.145       NaN
+walker2d      fbsync4   mean  id_noisy     0.196 0.819                 0.797    0.210       NaN
+walker2d      fbsync4   mean id_replay     0.089 0.750                 0.508    0.429       NaN
+walker2d      fbsync4  sync4        id     0.173 0.642                 0.834    0.217     1.188
+walker2d      fbsync4  sync4 id_medium     0.263 0.777                 0.668    0.145       NaN
+walker2d      fbsync4  sync4  id_noisy     0.290 0.826                 0.795    0.210       NaN
+walker2d      fbsync4  sync4 id_replay     0.131 0.754                 0.579    0.429       NaN
+walker2d          h10   mean        id     0.186 0.629                 0.814    0.214     1.046
+walker2d          h10   mean id_medium     0.311 0.774                 0.676    0.144       NaN
+walker2d          h10   mean  id_noisy     0.352 0.814                 0.811    0.209       NaN
+walker2d          h10   mean id_replay     0.164 0.750                 0.572    0.423       NaN
+walker2d           h2   mean        id     0.094 0.589                 0.745    0.221     1.106
+walker2d           h2   mean id_medium     0.156 0.727                 0.569    0.150       NaN
+walker2d           h2   mean  id_noisy     0.178 0.787                 0.704    0.215       NaN
+walker2d           h2   mean id_replay     0.091 0.715                 0.449    0.433       NaN
+walker2d        indep   mean        id     0.216 0.576                 0.783    0.208     0.828
+walker2d        indep   mean id_medium     0.330 0.728                 0.675    0.140       NaN
+walker2d        indep   mean  id_noisy     0.360 0.791                 0.808    0.194       NaN
+walker2d        indep   mean id_replay     0.225 0.714                 0.617    0.408       NaN
+walker2d         main   mean        id     0.161 0.628                 0.811    0.213     1.129
+walker2d         main   mean id_medium     0.267 0.764                 0.656    0.144       NaN
+walker2d         main   mean  id_noisy     0.302 0.812                 0.790    0.206       NaN
+walker2d         main   mean id_replay     0.142 0.758                 0.548    0.424       NaN
+walker2d         main member        id     0.690 0.861                 0.807    0.216     1.405
+walker2d         main member id_medium     0.676 0.882                 0.601    0.148       NaN
+walker2d         main member  id_noisy     0.718 0.911                 0.722    0.207       NaN
+walker2d         main member id_replay     0.450 0.820                 0.646    0.427       NaN
+walker2d         main sync10        id     0.386 0.687                 0.809    0.216     1.150
+walker2d         main sync10 id_medium     0.539 0.826                 0.632    0.148       NaN
+walker2d         main sync10  id_noisy     0.587 0.861                 0.761    0.207       NaN
+walker2d         main sync10 id_replay     0.331 0.790                 0.619    0.427       NaN
+walker2d         main sync25        id     0.527 0.758                 0.781    0.216     1.184
+walker2d         main sync25 id_medium     0.676 0.882                 0.601    0.148       NaN
+walker2d         main sync25  id_noisy     0.718 0.911                 0.722    0.207       NaN
+walker2d         main sync25 id_replay     0.450 0.820                 0.646    0.427       NaN
+walker2d         main  sync5        id     0.292 0.655                 0.815    0.214     1.143
+walker2d         main  sync5 id_medium     0.449 0.800                 0.649    0.146       NaN
+walker2d         main  sync5  id_noisy     0.497 0.840                 0.775    0.206       NaN
+walker2d         main  sync5 id_replay     0.260 0.776                 0.601    0.425       NaN
+
+Shift detection (AUROC, held-out vs simple / expert data):
+     env      variant   mode test_set  auroc_u_sum@1  auroc_u_sum@100  auroc_oracle_err@100
+walker2d         boot   mean   expert          0.843            0.894                 0.922
+walker2d         boot   mean   simple          0.853            0.912                 0.960
+walker2d   datamedium   mean   expert          0.859            0.988                 0.996
+walker2d   datamedium   mean   simple          0.879            0.984                 0.992
+walker2d datamednoisy   mean   expert          0.876            0.971                 0.987
+walker2d datamednoisy   mean   simple          0.888            0.978                 0.987
+walker2d   datamedrep   mean   expert          0.837            0.911                 0.877
+walker2d   datamedrep   mean   simple          0.856            0.903                 0.961
+walker2d     fbmember   mean   expert          0.848            0.917                 0.947
+walker2d     fbmember   mean   simple          0.855            0.870                 0.975
+walker2d     fbmember member   expert          0.848            0.978                 0.945
+walker2d     fbmember member   simple          0.855            0.955                 0.977
+walker2d      fbsync4   mean   expert          0.838            0.871                 0.916
+walker2d      fbsync4   mean   simple          0.867            0.862                 0.948
+walker2d      fbsync4  sync4   expert          0.838            0.935                 0.916
+walker2d      fbsync4  sync4   simple          0.867            0.917                 0.949
+walker2d          h10   mean   expert          0.819            0.846                 0.915
+walker2d          h10   mean   simple          0.834            0.863                 0.966
+walker2d           h2   mean   expert          0.807            0.855                 0.942
+walker2d           h2   mean   simple          0.822            0.870                 0.965
+walker2d        indep   mean   expert          0.847            0.930                 0.971
+walker2d        indep   mean   simple          0.858            0.943                 0.982
+walker2d         main   mean   expert          0.818            0.859                 0.905
+walker2d         main   mean   simple          0.839            0.876                 0.972
+walker2d         main member   expert          0.818            0.902                 0.895
+walker2d         main member   simple          0.839            0.935                 0.960
+walker2d         main sync10   expert          0.818            0.926                 0.914
+walker2d         main sync10   simple          0.839            0.939                 0.971
+walker2d         main sync25   expert          0.818            0.931                 0.910
+walker2d         main sync25   simple          0.839            0.949                 0.969
+walker2d         main  sync5   expert          0.818            0.916                 0.911
+walker2d         main  sync5   simple          0.839            0.924                 0.971
+
+=== Fig. 3 averaged over held-out windows: real error / uncertainty ===
+     env  step   rmse  epi_std   ratio
+walker2d     1 0.1438   0.0481  2.9905
+walker2d    10 0.2134   0.0448  4.7687
+walker2d    50 0.4857   0.0561  8.6526
+walker2d   100 1.1367   0.0766 14.8309
+
+=== Which uncertainty signal tracks the model's error (all policies) ===
+722 policies, 1000 bootstrap resamples of policies
+
+rho = Spearman correlation of the signal with the model's over-prediction (predicted - real reward/step)
+_pol: per-policy means; _start: every (policy, start) pair; [lo, hi] 95% bootstrap interval;
+p_better: fraction of resamples where the signal beats the paper's (epi); u_*: signal / its value on data
+rho_score: Spearman of the policy's mean signal with its real score (negative = lower signal, better robot)
+oracle = the model's true state error (upper bound for any signal)
+
+     env  signal  rho_pol  rho_pol_lo  rho_pol_hi  d_pol_vs_paper  p_pol_better  rho_start  rho_start_lo  rho_start_hi  p_start_better  rho_score  u_bc_copy  u_trained_median  u_knn_trained  u_worst10pct
+walker2d     epi     0.62        0.57        0.67            0.00           0.0       0.56          0.53          0.59            0.00      -0.54       0.73              0.87           2.00          3.80
+walker2d    pair     0.67        0.62        0.72            0.05           1.0       0.57          0.54          0.60            1.00      -0.55       0.78              0.99           1.39          2.23
+walker2d     ale     0.70        0.66        0.74            0.08           1.0       0.54          0.51          0.57            0.02      -0.51       0.81              0.92           1.09          1.86
+walker2d  member     0.79        0.75        0.81            0.16           1.0       0.64          0.61          0.67            1.00      -0.46       0.80              1.33           2.58          9.20
+walker2d     knn     0.71        0.66        0.75            0.08           1.0       0.59          0.57          0.62            1.00      -0.61       0.75              1.63           1.80          2.90
+walker2d   knn_s     0.72        0.67        0.76            0.09           1.0       0.61          0.58          0.64            1.00      -0.60       0.75              1.77           1.96          3.65
+walker2d    seq4     0.70        0.65        0.74            0.07           1.0       0.58          0.55          0.61            0.98      -0.61       0.74              1.38           1.52          2.22
+walker2d    seq8     0.71        0.67        0.74            0.08           1.0       0.57          0.54          0.59            0.84      -0.60       0.77              1.32           1.46          2.09
+walker2d rew_epi     0.76        0.72        0.79            0.13           1.0       0.60          0.57          0.62            1.00      -0.52       0.78              1.93           3.08          5.42
+walker2d ret_mem     0.71        0.67        0.74            0.08           1.0       0.49          0.47          0.52            0.00      -0.29       0.92              1.54           2.63          4.71
+walker2d  oracle     0.72        0.68        0.76            0.10           1.0       0.49          0.46          0.52            0.00      -0.54       0.78              5.43          10.02         12.18
+
+over-prediction (reward/step): copy, knn-trained, worst 10%:
+     env  over_bc_copy  over_knn_trained  over_worst10pct
+walker2d         -0.09              0.74             2.53
+
+-> signal_test.csv (all columns), signal_runs.csv (one row per policy)
+
+=== Short-term vs full-episode success (% of the medium data over the same steps; IQM) ===
+                                 score_reset@50  standing_reset@50  score_reset@100  standing_reset@100  score_reset@200  standing_reset@200  score_reset@300  standing_reset@300  score_reset@500  standing_reset@500  score_reset@1000  standing_reset@1000  score_data@50  standing_data@50  score_data@100  standing_data@100
+env      method           lam_s                                                                                                                                                                                                                                                                                                  
+walker2d act              3                53.2                0.7             34.3                 0.7             30.0                 0.0             17.5                 0.0              9.3                 0.0               4.3                  0.0           80.0               0.5            46.8                0.0
+         ale              0.3              -3.8                0.1             -0.3                 0.0              1.2                 0.0              0.7                 0.0              0.4                 0.0               0.2                  0.0           94.4               0.8            63.8                0.1
+         bc                                95.9                1.0             60.7                 1.0             47.2                 0.0             27.6                 0.0             14.6                 0.0               6.7                  0.0          100.6               1.0            99.6                1.0
+         bcmedium                         104.8                1.0            104.1                 1.0            104.6                 1.0            104.6                 1.0            104.2                 1.0             104.2                  1.0          100.8               1.0            99.2                1.0
+         chargefall       30               76.1                1.0             37.9                 1.0             27.5                 0.7             17.5                 0.1             10.2                 0.0               4.7                  0.0           96.7               1.0            84.9                0.8
+         datamediumepi    0.3              36.7                0.7             18.1                 0.7              7.9                 0.3              4.4                 0.0              2.3                 0.0               1.1                  0.0           97.9               0.7            66.4                0.2
+         datamediumknn    1                78.5                1.0             49.8                 0.7             29.6                 0.0             17.3                 0.0              9.2                 0.0               4.2                  0.0          100.7               0.9            82.0                0.5
+         datamediumnone                     2.2                1.0             -4.0                 0.0             -1.3                 0.0             -0.8                 0.0             -0.4                 0.0              -0.2                  0.0           92.3               0.5            54.4                0.1
+         datamednoisyepi  3                46.4                1.0             15.1                 0.3              7.8                 0.0              5.3                 0.0              3.8                 0.0               1.8                  0.0          100.8               0.8            73.1                0.2
+         datamednoisyknn  1                62.0                1.0             35.1                 0.5             22.7                 0.0             13.2                 0.0              7.0                 0.0               3.2                  0.0          100.8               0.9            81.1                0.5
+         datamednoisynone                  16.7                1.0             -7.6                 0.0             -3.0                 0.0             -1.7                 0.0             -0.9                 0.0              -0.4                  0.0           92.6               0.5            54.2                0.0
+         datamedrepepi    1                76.8                1.0             48.2                 1.0             47.3                 0.6             29.9                 0.0             15.9                 0.0               7.3                  0.0           98.9               0.9            82.5                0.6
+         datamedrepknn    0.1              72.1                1.0             44.2                 1.0             33.0                 0.8             24.0                 0.1             13.6                 0.1               6.8                  0.1           86.2               0.5            48.4                0.0
+         datamedrepnone                    59.8                0.7             17.8                 0.3              5.0                 0.0              2.9                 0.0              1.5                 0.0               0.7                  0.0           83.6               0.5            48.0                0.0
+         epi              3                79.9                1.0             44.0                 1.0             34.6                 0.3             25.2                 0.0             13.6                 0.0               6.3                  0.0           98.7               0.9            85.7                0.6
+         epih100          10               39.4                0.4             18.1                 0.3             11.7                 0.0              6.9                 0.0              3.6                 0.0               1.7                  0.0           89.1               0.6            58.5                0.1
+         epih200          3                78.5                1.0             42.5                 1.0             36.6                 0.4             25.2                 0.0             13.4                 0.0               6.2                  0.0           99.8               0.9            80.0                0.4
+         epih300          3                76.4                1.0             39.6                 1.0             35.1                 1.0             29.7                 0.0             16.2                 0.0               7.5                  0.0           99.1               0.9            83.7                0.5
+         epistate         3                75.8                1.0             38.6                 1.0             32.4                 0.6             27.2                 0.0             14.5                 0.0               6.7                  0.0          100.2               0.9            83.2                0.4
+         epitrack         3                 0.7                0.6              0.0                 0.3              0.1                 0.0              0.0                 0.0              0.0                 0.0               0.0                  0.0          110.3               0.9           101.9                0.7
+         knn              0.03             -0.6                0.5              5.2                 0.4              7.0                 0.1              4.8                 0.1              3.3                 0.1               2.4                  0.1           87.3               0.6            51.5                0.0
+         modemean         100              68.8                1.0             26.8                 0.7             22.7                 0.3             16.2                 0.0              8.6                 0.0               4.0                  0.0           85.2               0.5            53.8                0.1
+         modemember       1                75.9                1.0             39.6                 1.0             33.9                 0.9             26.9                 0.0             14.5                 0.0               6.7                  0.0           96.9               0.9            81.1                0.6
+         modesync10       3                78.6                1.0             43.4                 1.0             36.8                 0.3             25.5                 0.0             13.5                 0.0               6.2                  0.0           98.6               1.0            91.2                0.9
+         modesync25       1                78.8                1.0             42.1                 1.0             38.2                 1.0             32.6                 0.0             19.0                 0.0               9.1                  0.0           98.0               1.0            85.6                0.6
+         modesync5        3                79.6                1.0             46.5                 1.0             44.1                 0.4             28.8                 0.0             15.3                 0.0               7.0                  0.0           99.1               0.8            83.2                0.6
+         none                              17.5                1.0              3.1                 0.0              1.0                 0.0              0.6                 0.0              0.3                 0.0               0.1                  0.0           82.5               0.4            47.4                0.0
+         noneh200                          -7.4                0.3             -2.8                 0.0             -0.9                 0.0             -0.5                 0.0             -0.3                 0.0              -0.1                  0.0           82.5               0.4            44.8                0.0
+         noneh300                          -5.9                0.7             -3.7                 0.0             -1.2                 0.0             -0.7                 0.0             -0.4                 0.0              -0.2                  0.0           80.6               0.4            46.1                0.0
+         nonemember                         2.2                1.0             -8.3                 0.2             -2.9                 0.0             -1.7                 0.0             -0.9                 0.0              -0.4                  0.0           92.8               0.8            64.6                0.1
+         nonestate                         36.4                1.0             12.9                 0.4              4.7                 0.1              3.3                 0.1              2.2                 0.1               1.3                  0.0           78.1               0.4            43.0                0.0
+         nonesync10                        -5.4                0.7             -2.4                 0.0             -0.8                 0.0             -0.5                 0.0             -0.3                 0.0              -0.1                  0.0           85.5               0.5            47.8                0.0
+         nonetrack                          0.0                0.7              0.0                 0.0              0.0                 0.0              0.0                 0.0              0.0                 0.0               0.0                  0.0          108.6               0.8            65.5                0.1
+         notermfall       30               78.5                1.0             42.3                 1.0             40.9                 1.0             33.3                 0.0             17.7                 0.0               8.1                  0.0           94.7               0.9            76.6                0.5
+         pair             100              20.8                0.3             11.8                 0.3             10.6                 0.0              6.8                 0.0              3.6                 0.0               1.7                  0.0           66.9               0.4            41.1                0.0
+         paper                             34.1                1.0             14.8                 0.0              6.2                 0.0              3.6                 0.0              1.9                 0.0               0.9                  0.0           91.7               0.6            53.6                0.0
+         rew              1                58.1                0.8             29.3                 0.8             23.2                 0.3             16.5                 0.1              8.9                 0.0               4.1                  0.0           93.0               0.7            58.4                0.0
+         seq8             0.3              43.9                0.7             17.5                 0.3              9.4                 0.0              6.6                 0.0              4.3                 0.0               2.2                  0.0           95.9               0.7            62.8                0.1
+         sync10h200       1                80.0                1.0             43.9                 1.0             42.3                 0.3             28.2                 0.0             15.0                 0.0               6.9                  0.0           97.3               0.7            70.7                0.2
+         sync10h300       1                80.3                1.0             45.6                 1.0             46.5                 0.9             32.4                 0.0             17.4                 0.0               8.0                  0.0           98.3               0.8            71.3                0.2
+         wmbootepi        3                80.4                1.0             45.2                 1.0             42.7                 0.0             25.0                 0.0             13.3                 0.0               6.1                  0.0           98.3               0.9            89.4                0.7
+         wmbootnone                        -0.4                1.0              0.9                 0.3             -0.8                 0.0             -0.5                 0.0             -0.3                 0.0              -0.1                  0.0           89.9               0.6            53.7                0.0
+         wmfbmemberepi    100              81.7                1.0             46.2                 1.0             34.4                 0.0             20.1                 0.0             10.7                 0.0               4.9                  0.0           72.8               0.5            43.7                0.0
+         wmfbmembernone                     0.7                0.0              0.2                 0.0              0.1                 0.0              0.0                 0.0              0.0                 0.0               0.0                  0.0           85.5               0.5            52.1                0.0
+         wmfbsync4epi     0.3              65.5                1.0             33.9                 0.8             21.9                 0.8             17.5                 0.0             11.8                 0.0               5.7                  0.0           98.7               0.8            76.3                0.3
+         wmfbsync4none                     21.4                0.7             18.0                 0.3             11.5                 0.0              6.7                 0.0              3.6                 0.0               1.7                  0.0           85.6               0.5            47.3                0.0
+         wmh10epi         3                62.7                1.0             44.0                 1.0             47.0                 0.1             29.2                 0.0             15.5                 0.0               7.1                  0.0           99.3               1.0            87.3                0.7
+         wmh10none                         -6.0                0.7             -3.9                 0.0             -1.3                 0.0             -0.8                 0.0             -0.4                 0.0              -0.2                  0.0           83.5               0.4            45.5                0.0
+         wmh2epi          1                78.0                1.0             42.5                 1.0             34.2                 0.4             21.7                 0.0             13.1                 0.0               6.2                  0.0           97.5               0.8            71.4                0.1
+         wmh2none                          45.1                0.7             15.8                 0.0              7.4                 0.0              4.3                 0.0              2.3                 0.0               1.1                  0.0           88.6               0.6            52.5                0.0
+         wmindepepi       0.1              77.0                1.0             62.0                 1.0             38.8                 0.4             27.9                 0.0             15.1                 0.0               6.9                  0.0           97.8               0.8            73.8                0.3
+         wmindepnone                       -7.8                0.7             -6.4                 0.0             -2.1                 0.0             -1.2                 0.0             -0.7                 0.0              -0.3                  0.0           94.9               0.7            60.2                0.1
+-> horizon.csv
+
+=== What the uncertainty misses (final policies, 300-step paired rollouts) ===
+260 policies, 300-step paired rollouts from 32 recorded states each
+
+                           real_fall_rate  model_fall_rate  real_fall_step  model_fall_step  falls_seen  u_before_fall_vs_early  u_before_fall_vs_data  pred_1_50  real_1_50  pred_51_T  real_51_T
+env      setting                                                                                                                                                                                  
+walker2d ale λ=0.3                   1.00             0.00           73.34              NaN        0.00                    0.85                   1.01       4.61       3.85       6.55       3.49
+         epi λ=0.1                   0.99             0.00           94.98              NaN        0.00                    0.90                   1.41       4.59       4.07       6.70       4.02
+         epi λ=0.3                   0.98             0.00           84.69              NaN        0.00                    1.48                   0.82       5.14       4.91       6.13       3.82
+         epi λ=1.0                   0.97             0.16          123.08           142.23        0.04                   52.45                   5.82       4.03       3.82       5.48       3.41
+         epi λ=10.0                  0.99             0.82           68.95            78.15        0.51                    3.76                   1.56       3.84       3.83       3.41       2.63
+         epi λ=100.0                 0.99             0.97           70.73            78.80        0.55                  187.87                  25.99       3.59       3.66       2.52       2.88
+         epi λ=3.0                   0.96             0.20          111.58            95.01        0.12                    2.02                   0.56       3.89       3.80       4.88       3.95
+         epi λ=30.0                  0.91             0.23          125.32           113.98        0.16                    2.58                   0.76       3.87       3.87       4.16       3.53
+         knn λ=0.03                  0.94             0.24           57.61           255.32        0.00                    0.68                   2.30       4.87       3.43       7.45       1.61
+         knn λ=0.1                   0.88             0.03           94.16           237.12        0.00                    1.36                   3.04       4.08       2.87       7.42       1.59
+         knn λ=1.0                   1.00             0.00           97.91              NaN        0.00                    0.71                   0.35       5.87       5.84       6.46       5.91
+         knn_seq λ=0.3               0.92             0.05           83.06           262.50        0.00                    0.63                   1.57       4.79       3.89       7.30       2.31
+         no penalty                  0.91             0.25           64.14           210.91        0.02                    4.13                   8.36       4.71       3.72       6.34       2.76
+         pair λ=100.0                1.00             0.95           40.57            58.62        0.69                    7.61                   1.33       4.20       4.25       4.19       4.44
+         paper (unscaled)            0.93             0.24           65.23           253.62        0.00                    0.84                   1.61       4.93       3.68       7.34       2.43
+         rew λ=1.0                   0.95             0.16          102.58           148.27        0.04                    1.97                   2.14       4.02       3.89       4.02       2.67
+
+On the policies' own real trajectories (coverage: honest = 0.68; AUROC: 0.5 = no warning):
+env                  walker2d
+cov_epi@1                0.47
+cov_epi@10               0.21
+cov_epi@25               0.17
+cov_epi@50               0.16
+cov_tot@1                0.81
+cov_tot@10               0.55
+cov_tot@25               0.52
+cov_tot@50               0.49
+fall_auroc_epi10@10      0.81
+fall_auroc_epi10@20      0.80
+fall_auroc_epi10@50      0.70
+fall_auroc_epi1@10       0.79
+fall_auroc_epi1@20       0.77
+fall_auroc_epi1@50       0.68
+fall_auroc_knn@10        0.86
+fall_auroc_knn@20        0.85
+fall_auroc_knn@50        0.76
+rho_err@1                0.44
+rho_err@10               0.46
+rho_err@25               0.47
+rho_err@50               0.52
+step_rank_epi            0.47
+step_rank_knn            0.38
+
+Which part of the state is the model wrong about? Mean |error| (normalised units), top 5 dims
+  walker2d     step 10: foot R vel 0.59, vz 0.58, leg L vel 0.56, foot L vel 0.47, torso ang vel 0.46 | error / epistemic std worst: leg L x7, foot R x7, foot L x7
+  walker2d     step 25: vz 0.95, leg L vel 0.69, foot R vel 0.68, torso ang vel 0.66, foot R 0.65 | error / epistemic std worst: z x12, leg L x12, thigh R x10
+  walker2d     step 50: vz 1.48, z 1.35, leg L 1.11, foot R 0.90, torso ang vel 0.89 | error / epistemic std worst: z x14, leg L x12, torso angle x11
+
+-> diagnose.csv
+
+=== Coverage map coverage_walker2d ===
+     env                        method  n_policies  n_states  covered  dist_all  imag_covered  prefall_share  dist_medium  dist_noisy  dist_replay  prefall_covered  prefall_dist_all  prefall_dist_to_data_falls
+walker2d             walker2d_act_lam3           5      2529     0.44      6.92          0.11           0.54         9.99       19.28         2.72             0.14              9.75                       10.25
+walker2d           walker2d_ale_lam0.3           5      2448     0.39      6.53          0.62           0.61         8.07       16.99         2.87             0.23              7.67                        8.12
+walker2d                   walker2d_bc           5      7241     1.00      0.76          0.76           0.11         1.16        2.19         2.84             0.98              3.04                        2.82
+walker2d             walker2d_bcmedium           5      9600     0.95      2.43          0.83           0.00         2.56        5.31         2.62              NaN               NaN                         NaN
+walker2d     walker2d_chargefall_lam30           5      4835     0.85      2.80          0.76           0.29         6.04       15.68         1.50             0.69              4.41                        4.71
+walker2d walker2d_datamediumepi_lam0.3           5      2244     0.26      7.27          0.83           0.70         9.63       18.38         2.72             0.22              7.60                        7.74
+walker2d   walker2d_datamediumknn_lam1           5      3076     0.52      5.49          0.96           0.52         6.25       13.04         2.67             0.32              7.09                        7.33
+walker2d       walker2d_datamediumnone           5      1773     0.14      8.64          0.25           0.81        12.02       22.74         2.95             0.12              8.64                        8.75
+walker2d walker2d_datamednoisyepi_lam3           5      2195     0.35      6.80          0.78           0.65         8.54       16.96         2.70             0.22              7.50                        7.69
+walker2d walker2d_datamednoisyknn_lam1           5      3386     0.50      5.73          0.97           0.47         6.89       13.68         2.61             0.31              6.96                        7.23
+walker2d     walker2d_datamednoisynone           5      1820     0.14      8.37          0.08           0.81        11.93       22.89         2.91             0.12              8.49                        8.47
+walker2d   walker2d_datamedrepepi_lam1           5      4298     0.72      3.10          0.98           0.35         6.31       14.85         2.32             0.41              6.28                        6.74
+walker2d walker2d_datamedrepknn_lam0.1           5      3858     0.39      6.63          0.14           0.34         9.71       19.08         2.48             0.20              8.77                        9.26
+walker2d       walker2d_datamedrepnone           5      2477     0.23      9.07          0.07           0.54        11.53       22.14         3.25             0.12             10.49                       10.75
+walker2d             walker2d_epi_lam3           5      4532     0.82      2.69          0.88           0.33         5.95       13.45         2.36             0.55              5.36                        5.82
+walker2d        walker2d_epih100_lam10           5      2352     0.79      2.71          0.36           0.60         6.79       16.27         1.09             0.67              3.90                        4.53
+walker2d         walker2d_epih200_lam3           5      3529     0.79      2.98          0.82           0.45         6.84       15.47         1.82             0.57              5.27                        5.57
+walker2d         walker2d_epih300_lam3           5      3997     0.82      2.96          0.87           0.39         6.38       15.24         2.22             0.59              5.14                        5.69
+walker2d        walker2d_epistate_lam3           5      3661     0.80      2.78          0.81           0.44         6.54       15.47         1.97             0.58              5.17                        5.39
+walker2d        walker2d_epitrack_lam3           5      3593     0.79      3.33          0.89           0.42         5.86       13.32         2.57             0.54              5.40                        6.36
+walker2d          walker2d_knn_lam0.03           5      2359     0.12      8.87          0.17           0.55        11.81       23.27         3.11             0.12              9.42                        9.60
+walker2d      walker2d_modemean_lam100           5      2579     0.86      2.35          0.28           0.55         6.55       15.91         0.96             0.76              3.63                        3.75
+walker2d      walker2d_modemember_lam1           5      5075     0.74      3.47          0.42           0.31         6.92       15.30         1.97             0.50              5.74                        5.96
+walker2d      walker2d_modesync10_lam3           5      4521     0.89      2.57          0.90           0.31         5.86       13.93         2.26             0.72              3.90                        3.95
+walker2d      walker2d_modesync25_lam1           5      4807     0.71      4.10          0.94           0.31         6.94       15.06         2.29             0.41              6.33                        6.56
+walker2d       walker2d_modesync5_lam3           5      4232     0.81      2.57          0.93           0.37         6.27       15.02         2.33             0.51              5.69                        6.24
+walker2d                 walker2d_none           5      1986     0.16      9.25          0.07           0.69        11.89       22.48         3.33             0.08              9.71                       10.02
+walker2d             walker2d_noneh200           5      1923     0.16      9.02          0.03           0.67        11.67       22.72         3.20             0.10              9.91                        9.84
+walker2d             walker2d_noneh300           5      1730     0.12      9.36          0.04           0.76        12.09       23.28         3.28             0.08              9.94                        9.80
+walker2d           walker2d_nonemember           5      2808     0.19      8.37          0.12           0.55        12.35       24.09         3.01             0.10              9.08                        8.89
+walker2d            walker2d_nonestate           5      2281     0.11     10.01          0.03           0.57        12.80       24.79         3.41             0.08             10.97                       11.03
+walker2d           walker2d_nonesync10           5      2184     0.11      9.51          0.05           0.62        12.22       23.26         3.28             0.09              9.95                        9.85
+walker2d            walker2d_nonetrack           5      2186     0.15      8.48          0.20           0.57        11.56       23.44         3.22             0.12              9.51                        9.61
+walker2d     walker2d_notermfall_lam30           5      4313     0.74      3.17          0.92           0.35         6.78       15.66         2.07             0.44              6.28                        6.46
+walker2d          walker2d_pair_lam100           5      1399     0.82      2.50          0.21           0.73         6.48       15.73         2.17             0.75              3.53                        4.15
+walker2d                walker2d_paper           5      2676     0.14      8.42          0.43           0.51        10.83       22.62         3.13             0.13              9.44                        9.52
+walker2d             walker2d_rew_lam1           5      3661     0.69      4.55          0.61           0.41         8.47       17.11         1.59             0.34              6.97                        7.09
+walker2d          walker2d_seq8_lam0.3           5      3280     0.42      6.69          0.69           0.43         9.24       19.12         2.72             0.20              8.39                        8.62
+walker2d      walker2d_sync10h200_lam1           5      3511     0.66      3.83          0.50           0.44         7.18       15.50         1.99             0.36              6.64                        6.74
+walker2d      walker2d_sync10h300_lam1           5      3588     0.65      3.86          0.54           0.44         7.30       15.76         1.97             0.32              7.13                        7.72
+walker2d       walker2d_wmbootepi_lam3           5      4240     0.84      2.55          0.77           0.35         6.14       15.31         2.19             0.60              4.87                        5.38
+walker2d           walker2d_wmbootnone           5      2398     0.15      8.49          0.27           0.60        10.67       21.72         3.07             0.09              8.98                        9.22
+walker2d walker2d_wmfbmemberepi_lam100           5      2231     0.90      1.35          0.24           0.60         6.61       15.84         0.51             0.83              3.07                        3.22
+walker2d       walker2d_wmfbmembernone           5      1588     0.17      8.95          0.07           0.77        12.74       23.05         3.35             0.16              9.05                        9.54
+walker2d  walker2d_wmfbsync4epi_lam0.3           5      3649     0.70      2.90          0.97           0.42         6.41       15.24         1.97             0.38              6.92                        6.98
+walker2d        walker2d_wmfbsync4none           5      2294     0.14      9.95          0.06           0.60        12.72       23.85         3.56             0.09             10.72                       10.97
+walker2d        walker2d_wmh10epi_lam3           5      4193     0.73      3.35          0.93           0.37         5.94       13.17         2.55             0.33              6.64                        7.22
+walker2d            walker2d_wmh10none           5      1769     0.19      8.72          0.18           0.74        10.85       21.81         3.20             0.14              9.25                        9.37
+walker2d         walker2d_wmh2epi_lam1           5      3825     0.64      4.38          0.96           0.41         8.02       16.05         2.02             0.28              7.99                        8.83
+walker2d             walker2d_wmh2none           5      2340     0.24      7.88          0.08           0.55        11.90       23.33         2.96             0.18              9.18                        9.12
+walker2d    walker2d_wmindepepi_lam0.1           5      3174     0.34      7.07          0.76           0.47         9.37       17.79         2.90             0.14              8.34                        8.59
+walker2d          walker2d_wmindepnone           5      1846     0.26      8.63          0.35           0.73        11.06       21.67         3.29             0.17              9.58                        9.50
+
+-> results_pad/

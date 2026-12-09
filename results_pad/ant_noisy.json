@@ -1,0 +1,27 @@
+{
+ "env": "ant",
+ "bc_loss": 0.02084261178970337,
+ "bc_from_reset_return": 5858.90185546875,
+ "bc_from_reset_fall_rate": 0.16666666666666666,
+ "clean_bc_return": 5732.36669921875,
+ "clean_bc_fall_rate": 0.16666666666666666,
+ "medium_return": 5765.255859375,
+ "scale": 0.25,
+ "pilots": [
+  {
+   "scale": 0.25,
+   "fall_rate": 0.5,
+   "ret": 4227.28564453125
+  }
+ ],
+ "episodes": 649,
+ "steps": 500531,
+ "fall_rate": 0.40061633281972264,
+ "fall_rate_per_level": {
+  "0.5": 0.25806451612903225,
+  "1.0": 0.37962962962962965,
+  "2.0": 0.5648148148148148
+ },
+ "mean_return_after_branch": 4544.17724609375,
+ "mean_steps_after_branch": 771.2342064714946
+}

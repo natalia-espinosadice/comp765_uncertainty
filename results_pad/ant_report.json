@@ -1,0 +1,54 @@
+[
+ {
+  "env": "ant",
+  "source": "medium",
+  "episodes": 1047,
+  "steps": 999116,
+  "mean_return": 5765.255859375,
+  "pct_of_medium": 100.0,
+  "fall_pct": 8.691499522445081,
+  "mean_fall_step": 473.8021978021978,
+  "prefall_transitions": 4510,
+  "prefall_trainable": 4342,
+  "prefall_dist_vs_medium": 1.1071585829557862
+ },
+ {
+  "env": "ant",
+  "source": "replay",
+  "episodes": 11709,
+  "steps": 1014819,
+  "mean_return": -39.218997955322266,
+  "pct_of_medium": -0.6802646562779595,
+  "fall_pct": 95.90058929028952,
+  "mean_fall_step": 47.62837296286401,
+  "prefall_transitions": 387015,
+  "prefall_trainable": 164312,
+  "prefall_dist_vs_medium": 7.684819768662069
+ },
+ {
+  "env": "ant",
+  "source": "noisy",
+  "episodes": 649,
+  "steps": 520650,
+  "mean_return": 4544.17724609375,
+  "pct_of_medium": 78.82004471153472,
+  "fall_pct": 40.06163328197226,
+  "mean_fall_step": 428.9653846153846,
+  "prefall_transitions": 12979,
+  "prefall_trainable": 12733,
+  "prefall_dist_vs_medium": 0.977886369972335
+ },
+ {
+  "env": "ant",
+  "source": "all",
+  "episodes": 13405,
+  "steps": 2534585,
+  "mean_return": 636.044677734375,
+  "pct_of_medium": 11.032375548434503,
+  "fall_pct": 86.38567698619917,
+  "mean_fall_step": 59.53937823834197,
+  "prefall_transitions": 404504,
+  "prefall_trainable": 181387,
+  "prefall_dist_vs_medium": 7.561893869972651
+ }
+]

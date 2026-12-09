@@ -1,0 +1,27 @@
+{
+ "env": "walker2d",
+ "bc_loss": 0.03008607029914856,
+ "bc_from_reset_return": 6081.912109375,
+ "bc_from_reset_fall_rate": 0.0,
+ "clean_bc_return": 6575.15380859375,
+ "clean_bc_fall_rate": 0.0,
+ "medium_return": 5701.642578125,
+ "scale": 0.25,
+ "pilots": [
+  {
+   "scale": 0.25,
+   "fall_rate": 0.5,
+   "ret": 4444.06103515625
+  }
+ ],
+ "episodes": 737,
+ "steps": 500164,
+ "fall_rate": 0.5698778833107191,
+ "fall_rate_per_level": {
+  "0.5": 0.3780487804878049,
+  "1.0": 0.556910569105691,
+  "2.0": 0.7755102040816326
+ },
+ "mean_return_after_branch": 4361.6044921875,
+ "mean_steps_after_branch": 678.6485753052917
+}
